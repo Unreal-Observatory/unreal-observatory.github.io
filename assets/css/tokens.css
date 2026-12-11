@@ -1,0 +1,72 @@
+/* bustacell.github.io — Shared Design Tokens & Accessibility Primitives
+ * Single source of truth for palette, typography, radii, focus rings, and skip links.
+ */
+:root {
+  /* Surfaces */
+  --bg: #05070c;
+  --bg-2: #0a0e16;
+  --bg-alt: #080c14;
+  --panel: #0e131d;
+  --panel-2: #131a27;
+  --surface: #0e131d;
+  --surface-2: #131a27;
+  --surface-glass: rgba(11, 16, 28, 0.8);
+
+  /* Borders */
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.15);
+
+  /* Ink */
+  --text: #eef1f7;
+  --muted: #98a3b8;
+  --dim: #667085;
+
+  /* Brand & semantic accents */
+  --gold: #f4b740;
+  --gold-2: #ffd97d;
+  --gold-glow: rgba(244, 183, 64, 0.28);
+  --cyan: #52d3ff;
+  --cyan-2: #a8e8ff;
+  --cyan-glow: rgba(82, 211, 255, 0.24);
+  --red: #ff5a48;
+  --rose: #ff4f79;
+  --green: #3ddc97;
+  --violet: #a78bfa;
+  --blue: #4a8cff;
+
+  /* Geometry & motion */
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-lg: 22px;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+
+  /* Typography */
+  --display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+
+  color-scheme: dark;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 10px;
+  z-index: 200;
+  background: var(--gold);
+  color: #120c00;
+  font: 600 13px/1 var(--body);
+  padding: 9px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.skip:focus {
+  left: 16px;
+}
