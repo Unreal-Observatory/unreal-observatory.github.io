@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UT99 Bot Yearbook &amp; Mind Lab — Inside the Class of 1999</title>
+  <meta name="description" content="Explore all 67 Unreal Tournament (1999) bots in real-time 3D WebGL with original animations and skins, watch real DDMind AI telemetry replays on DM-Deck16][, and test the actual UnrealScript Nerve Test &amp; Shock Combo formulas.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UT99 Bot Yearbook &amp; Mind Lab — Inside the Class of 1999">
+  <meta property="og:description" content="Interactive 3D WebGL Bot Studio for all 67 UT99 characters, real DDMind telemetry replay (Loque vs Xan on Deck16][), and interactive UnrealScript AI Brain Lab.">
+  <meta property="og:url" content="https://bustacell.github.io/bots/">
+  <meta property="og:image" content="https://bustacell.github.io/bots/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#05070c">
+  <link rel="canonical" href="https://bustacell.github.io/bots/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070c'/%3E%3Ccircle cx='32' cy='26' r='13' fill='none' stroke='%23f4b740' stroke-width='3'/%3E%3Crect x='22' y='23' width='20' height='5' rx='2.5' fill='%2352d3ff'/%3E%3Cpath d='M14 54 C16 42 24 39 32 39 C40 39 48 42 50 54' fill='none' stroke='%23f4b740' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#top">Skip to content</a>
+
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="UT99 Bot Yearbook and Mind Lab">
+        <span class="brand-pulse" aria-hidden="true"></span>
+        <span class="brand-title">UT99 <span class="brand-sep">/</span> BOT LAB</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#studio">3D Studio</a>
+        <a href="#mind-replay">Mind Replay</a>
+        <a href="#brain-lab">Brain Lab</a>
+        <a href="#yearbook">All 67 Bots</a>
+        <a href="#versus">Comparator</a>
+        <a href="#film">The Film</a>
+      </nav>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost btn-sm" href="../">← UT99 AI Toolkit</a>
+        <button class="btn btn-ghost btn-sm" id="btnRandomTop" type="button" title="Load a random UT99 bot">✦ Random</button>
+        <a class="btn btn-gold btn-sm" href="https://youtu.be/q_0QLPgdxqE" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          Watch Film
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="hero-glow hero-glow-gold"></div>
+        <div class="hero-glow hero-glow-cyan"></div>
+      </div>
+
+      <div class="wrap hero-grid-layout">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="pill-live">UT99 CLASS OF 1999</span>
+            <span class="eyebrow-text">REAL 3D MESHES · LIVE DDMIND TELEMETRY · 67 BOTS</span>
+          </div>
+
+          <h1 class="hero-title">
+            INSIDE THE<br>
+            <span class="title-accent">BOT MIND.</span>
+          </h1>
+
+          <p class="hero-lead">
+            Inspect every original 1999 Unreal Tournament character in live interactive 3D with their real animations and skins, watch <strong>Loque vs. Xan Kriegor</strong> think in real time across <code>DM-Deck16][</code>, and test the exact UnrealScript equations that decide when a bot attacks, gambles on a shock combo, or breaks in fear.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-gold btn-lg" href="#studio">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M12 22V12m0 0 9-5m-9 5L3 7"/></svg>
+              Enter 3D Bot Studio
+            </a>
+            <a class="btn btn-glass btn-lg" href="#mind-replay">
+              Watch Live Mind Replay ↓
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#yearbook">
+              Browse 67-Bot Yearbook
+            </a>
+          </div>
+
+          <div class="hero-stats" aria-label="Archive summary">
+            <div class="stat-tile">
+              <div class="stat-label">3D Roster</div>
+              <div class="stat-val stat-gold">67</div>
+              <div class="stat-sub">5 LodMeshes · real skins</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Live Animations</div>
+              <div class="stat-val stat-cyan">9</div>
+              <div class="stat-sub">Taunt, Victory, Flip &amp; more</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Mind Samples</div>
+              <div class="stat-val" id="heroMindSamples">1,532</div>
+              <div class="stat-sub">Real DDMind duel · Deck16</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Practice AI Profiles</div>
+              <div class="stat-val">32<span class="stat-plus">+1</span></div>
+              <div class="stat-sub">ChallengeBotInfo + Xan</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE INTERACTIVE 3D HERO STAGE -->
+        <div class="hero-stage-card">
+          <div class="hero-stage-hud-top">
+            <div class="hs-id">
+              <span class="ping"><i></i></span>
+              <div>
+                <div class="hs-kicker">LIVE WEBGL SPECIMEN</div>
+                <div class="hs-name" id="heroBotName">Xan Kriegor</div>
+              </div>
+            </div>
+            <span class="hs-chip" id="heroBotMeta">TBossBot · Corrupt</span>
+          </div>
+
+          <div class="hero-canvas-wrap">
+            <canvas id="heroCanvas" aria-label="Interactive 3D UT99 character showcase"></canvas>
+            <div class="hero-reticle" aria-hidden="true">
+              <span class="ret-tl"></span><span class="ret-tr"></span>
+              <span class="ret-bl"></span><span class="ret-br"></span>
+            </div>
+            <div class="hero-hitbox-readout" aria-hidden="true">
+              <span>COLLISION CYLINDER</span>
+              <code>r=17 uu · h=78 uu · HS &gt; 62%</code>
+            </div>
+          </div>
+
+          <div class="hero-stage-bar">
+            <div class="hero-specimen-pills" id="heroSpecimens" role="tablist" aria-label="Featured 3D bots"></div>
+            <button class="btn btn-ghost btn-xs" id="btnHeroHitbox" type="button" title="Toggle real Unreal collision cylinder &amp; headshot zone">Hitbox X-Ray</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 01: 3D BOT STUDIO & DOSSIER ==================== -->
+    <section class="section" id="studio">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">01 · INTERACTIVE 3D BOT STUDIO &amp; DOSSIER</div>
+            <h2 class="section-title">Inspect Any of the 67 Bots in Live 3D</h2>
+          </div>
+          <p class="section-note">
+            Every triangle, UV coordinate, skin texture, and vertex animation below is loaded directly from UT99's five core <code>LodMesh</code> models. Drag to orbit 360°, switch shaders from Studio lighting to Hologram or Sniper Hitbox X-Ray, or fire their classic 1999 taunts.
+          </p>
+        </div>
+
+        <!-- Quick Bot Switcher Strip -->
+        <div class="studio-picker-bar">
+          <div class="quick-nav-btns">
+            <button class="btn btn-ghost btn-sm" id="btnPrevBot" type="button" title="Previous bot (←)">← Prev</button>
+            <button class="btn btn-ghost btn-sm" id="btnNextBot" type="button" title="Next bot (→)">Next →</button>
+            <button class="btn btn-glass btn-sm" id="btnRandomStudio" type="button">✦ Random Bot</button>
+          </div>
+
+          <div class="quick-select-wrap">
+            <label for="studioBotSelect" class="qs-label">JUMP TO ANY OF 67 BOTS</label>
+            <select id="studioBotSelect" class="qs-select" aria-label="Select any UT99 bot"></select>
+          </div>
+        </div>
+
+        <div class="studio-grid">
+          <!-- LEFT: LIVE WEBGL VIEWPORT -->
+          <div class="stage-shell">
+            <div class="stage-hud-top">
+              <div class="stage-bot-id">
+                <span class="yearbook-num" id="studioNum">#01</span>
+                <div>
+                  <div class="stage-bot-name" id="studioName">Xan</div>
+                  <div class="stage-bot-sub" id="studioSub">Corrupt · Tournament Champion · Boss Mesh</div>
+                </div>
+              </div>
+
+              <div class="stage-mode-switch" id="shaderGroup" role="group" aria-label="3D render shader">
+                <button class="seg-btn active" data-mode="0" type="button">Studio</button>
+                <button class="seg-btn" data-mode="1" type="button">Hologram</button>
+                <button class="seg-btn" data-mode="2" type="button">Wireframe</button>
+                <button class="seg-btn" data-mode="3" type="button">Hitbox X-Ray</button>
+                <button class="seg-btn" data-mode="4" type="button">1999 Crisp</button>
+              </div>
+            </div>
+
+            <div class="studio-canvas-wrap">
+              <canvas id="studioCanvas" aria-label="Interactive 3D UT99 bot viewer"></canvas>
+
+              <div class="stage-loading" id="studioLoading" hidden>
+                <div class="loader-ring"></div>
+                <span>Loading 3D mesh &amp; skin…</span>
+              </div>
+
+              <div class="stage-float-tools">
+                <button class="float-tool active" id="btnTurntable" type="button" title="Toggle auto-turntable">↻</button>
+                <button class="float-tool" id="btnHitboxOverlay" type="button" title="Overlay real UT99 collision cylinder &amp; headshot zone">⌖</button>
+                <button class="float-tool" id="btnResetOrbit" type="button" title="Reset 3D camera (R)">◎</button>
+                <button class="float-tool" id="btnSnapshotStudio" type="button" title="Save 3D viewport snapshot as PNG">⬇</button>
+              </div>
+
+              <div class="hitbox-legend" id="hitboxLegend" hidden>
+                <span><i class="hl-cyan"></i> Collision Cylinder (r=17 uu, h=78 uu)</span>
+                <span><i class="hl-rose"></i> Sniper Headshot Zone (&gt;62% height)</span>
+                <span><i class="hl-gold"></i> Eye-Height Gaze Vector</span>
+              </div>
+
+              <div class="canvas-hint">Drag to orbit 360° · Scroll to zoom · Double-click to reset · ←/→ arrows cycle roster</div>
+            </div>
+
+            <!-- ANIMATION & TEAM TINT DECK -->
+            <div class="transport-deck">
+              <div class="deck-row">
+                <span class="ctrl-label">ANIMATION</span>
+                <div class="anim-pills" id="animPills" role="group" aria-label="Character animation"></div>
+              </div>
+
+              <div class="deck-row deck-row-split">
+                <div class="ctrl-group">
+                  <button class="ctrl-btn ctrl-play" id="btnAnimPlay" type="button">❚❚ Pause</button>
+                  <span class="ctrl-label">SPEED</span>
+                  <div class="pill-group" id="animSpeedGroup">
+                    <button class="pill-btn" data-speed="0.25" type="button">0.25×</button>
+                    <button class="pill-btn" data-speed="0.5" type="button">0.5×</button>
+                    <button class="pill-btn active" data-speed="1" type="button">1×</button>
+                    <button class="pill-btn" data-speed="1.5" type="button">1.5×</button>
+                  </div>
+                </div>
+
+                <div class="ctrl-group">
+                  <span class="ctrl-label">TEAM ARMOR</span>
+                  <div class="team-swatches" id="teamTintGroup" role="group" aria-label="Armor team tint">
+                    <button class="swatch-btn active" data-team="default" type="button" title="Default skin">Orig</button>
+                    <button class="swatch-btn sw-red" data-team="red" type="button" title="Red Team">Red</button>
+                    <button class="swatch-btn sw-blue" data-team="blue" type="button" title="Blue Team">Blue</button>
+                    <button class="swatch-btn sw-green" data-team="green" type="button" title="Green Team">Grn</button>
+                    <button class="swatch-btn sw-gold" data-team="gold" type="button" title="Gold Team">Gold</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: EDITORIAL YEARBOOK DOSSIER -->
+          <aside class="dossier-panel" aria-label="Selected bot dossier">
+            <div class="dossier-head">
+              <div>
+                <span class="team-pill" id="dosTeamPill">Corrupt</span>
+                <h3 class="dos-name" id="dosName">Xan</h3>
+                <p class="dos-alias" id="dosAlias" hidden></p>
+              </div>
+              <button class="btn btn-glass btn-xs" id="btnSendToVs" type="button" title="Compare this bot head-to-head">Compare VS →</button>
+            </div>
+
+            <blockquote class="dos-taunt" id="dosTaunt">
+              <span class="taunt-kicker">VOICE COMM · <span id="dosVoice">Boss (Xan)</span></span>
+              <p id="dosTauntText">“I am the Alpha and the Omega.”</p>
+            </blockquote>
+
+            <div class="dos-block">
+              <div class="dos-kicker">OFFICIAL 1999 GOTY BIO</div>
+              <p class="dos-bio" id="dosBio"></p>
+            </div>
+
+            <div class="dos-specs" id="dosSpecs"></div>
+
+            <div class="dos-block dos-radar-block">
+              <div class="dos-kicker">
+                <span>AI PERSONALITY PROFILE</span>
+                <span class="dos-ai-src" id="dosAiSrc">RatedMatchChal4</span>
+              </div>
+              <div class="radar-wrap" id="dosRadarWrap"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 02: LIVE INSIDE THE MIND REPLAY ==================== -->
+    <section class="section section-alt" id="mind-replay">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">02 · LIVE DDMIND TELEMETRY REPLAY · DM-DECK16][</div>
+            <h2 class="section-title">Watch Loque vs. Xan Think in Real Time</h2>
+          </div>
+          <p class="section-note">
+            This is not a simulation — it is a real 5-minute Godlike bot duel recorded with <code>DDMind.u</code> inside Unreal Tournament and projected onto the real <code>DM-Deck16][</code> BSP floor plan. Watch <strong>Belief Ghosts</strong> diverge from reality and watch the <strong>Nerve Test</strong> flip bots into <code>FEAR</code>.
+          </p>
+        </div>
+
+        <!-- KEY MOMENTS BAR -->
+        <div class="moments-strip" id="momentsStrip" aria-label="Curated match moments"></div>
+
+        <div class="mind-grid">
+          <!-- LEFT: LIVE DECK16 MIND CANVAS -->
+          <div class="stage-shell">
+            <div class="stage-hud-top mind-hud-top">
+              <div class="score-bug">
+                <div class="sb-side sb-loque">
+                  <span class="sb-dot"></span>
+                  <span class="sb-name">LOQUE</span>
+                  <strong class="sb-pts" id="mindScoreP1">0</strong>
+                </div>
+                <span class="sb-vs">VS</span>
+                <div class="sb-side sb-xan">
+                  <strong class="sb-pts" id="mindScoreP2">0</strong>
+                  <span class="sb-name">XAN</span>
+                  <span class="sb-dot"></span>
+                </div>
+              </div>
+
+              <div class="mind-clock-box">
+                <span class="clock-label">MATCH CLOCK</span>
+                <span class="clock-val" id="mindClock">00:00.0</span>
+                <span class="clock-sub" id="mindSourceMeta">DM-Deck16][ · Skill 3.0</span>
+              </div>
+            </div>
+
+            <div class="mind-canvas-wrap">
+              <canvas id="mindCanvas" aria-label="Live top-down bot mind telemetry replay on DM-Deck16]["></canvas>
+              <div class="mind-banner" id="mindEventBanner" hidden></div>
+              <div class="mind-legend">
+                <span><i class="ml-cyan"></i> Loque (Real)</span>
+                <span><i class="ml-gold"></i> Xan (Real)</span>
+                <span><i class="ml-ghost"></i> LastSeenPos Belief Ghost</span>
+                <span><i class="ml-fear"></i> Fear State (att=0)</span>
+              </div>
+            </div>
+
+            <div class="transport-deck">
+              <div class="scrubber-row">
+                <div class="scrubber-track" id="mindScrubber" role="slider" tabindex="0" aria-label="Duel timeline scrubber" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <div class="scrubber-markers" id="mindMarkers"></div>
+                  <div class="scrubber-fill" id="mindScrubFill"></div>
+                  <div class="scrubber-thumb" id="mindScrubThumb"></div>
+                </div>
+                <div class="scrubber-bounds">
+                  <span>0:00</span>
+                  <span class="scrubber-mid">Red ticks = Frags · Gold = Shock Combo / Goal</span>
+                  <span id="mindDuration">5:07</span>
+                </div>
+              </div>
+
+              <div class="deck-row deck-row-split">
+                <div class="ctrl-group">
+                  <button class="ctrl-btn ctrl-play" id="btnMindPlay" type="button">❚❚ Pause</button>
+                  <button class="ctrl-btn" id="btnMindRestart" type="button">↺ Restart</button>
+                  <div class="pill-group" id="mindSpeedGroup">
+                    <button class="pill-btn" data-speed="0.25" type="button">0.25×</button>
+                    <button class="pill-btn" data-speed="0.5" type="button">0.5×</button>
+                    <button class="pill-btn active" data-speed="1" type="button">1×</button>
+                    <button class="pill-btn" data-speed="2" type="button">2×</button>
+                  </div>
+                </div>
+
+                <div class="ctrl-group">
+                  <button class="lchip active" data-mlayer="ghosts" type="button">Belief Ghosts</button>
+                  <button class="lchip active" data-mlayer="cones" type="button">View Cones</button>
+                  <button class="lchip active" data-mlayer="trails" type="button">Trails</button>
+                  <button class="lchip active" data-mlayer="dest" type="button">Destinations</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: LIVE DUAL NERVE TEST & THOUGHT FEED -->
+          <aside class="mind-sidebar" aria-label="Live bot mental telemetry">
+            <!-- Loque Brain Card -->
+            <div class="brain-card brain-p1" id="brainCardP1">
+              <div class="bc-head">
+                <div class="bc-id">
+                  <img src="img/portraits/commando-goth-grail.webp" alt="Loque" class="bc-thumb">
+                  <div>
+                    <div class="bc-name">Loque <span class="bc-sub">(Skill 3 · Acc 1.0)</span></div>
+                    <div class="bc-state-row">
+                      <span class="state-badge" id="p1State">ROAMING</span>
+                      <span class="att-badge" id="p1Att">HATE</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="bc-hp-box">
+                  <strong id="p1Hp">100</strong><span>HP</span>
+                </div>
+              </div>
+              <div class="bc-meta">
+                <span>Weapon: <strong id="p1Wp">—</strong></span>
+                <span>Ghost Error: <strong id="p1GhostErr">—</strong></span>
+              </div>
+              <div class="nerve-meter">
+                <div class="nm-head">
+                  <span>NERVE TEST (RS vs Threshold <code id="p1Thresh">0.32</code>)</span>
+                  <strong id="p1Rs">0.00</strong>
+                </div>
+                <div class="nm-track">
+                  <div class="nm-fear-zone" id="p1FearZone"></div>
+                  <div class="nm-thresh" id="p1ThreshLine"></div>
+                  <div class="nm-marker" id="p1RsMarker"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Xan Brain Card -->
+            <div class="brain-card brain-p2" id="brainCardP2">
+              <div class="bc-head">
+                <div class="bc-id">
+                  <img src="img/portraits/boss-boss-xan.webp" alt="Xan Kriegor" class="bc-thumb">
+                  <div>
+                    <div class="bc-name">Xan Kriegor <span class="bc-sub">(Skill 3 · Jumpy)</span></div>
+                    <div class="bc-state-row">
+                      <span class="state-badge" id="p2State">ROAMING</span>
+                      <span class="att-badge" id="p2Att">HATE</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="bc-hp-box">
+                  <strong id="p2Hp">100</strong><span>HP</span>
+                </div>
+              </div>
+              <div class="bc-meta">
+                <span>Weapon: <strong id="p2Wp">—</strong></span>
+                <span>Ghost Error: <strong id="p2GhostErr">—</strong></span>
+              </div>
+              <div class="nerve-meter">
+                <div class="nm-head">
+                  <span>NERVE TEST (RS vs Threshold <code id="p2Thresh">0.40</code>)</span>
+                  <strong id="p2Rs">0.00</strong>
+                </div>
+                <div class="nm-track">
+                  <div class="nm-fear-zone" id="p2FearZone"></div>
+                  <div class="nm-thresh" id="p2ThreshLine"></div>
+                  <div class="nm-marker" id="p2RsMarker"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Synchronized Thought / Event Log -->
+            <div class="thought-log-card">
+              <div class="tl-head">
+                <span>LIVE THOUGHT &amp; EVENT LOG</span>
+                <span class="tl-hint">Click event to jump</span>
+              </div>
+              <div class="thought-list" id="mindEventList"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 03: INTERACTIVE AI BRAIN LAB ==================== -->
+    <section class="section" id="brain-lab">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">03 · INTERACTIVE UNREALSCRIPT AI BRAIN LAB</div>
+            <h2 class="section-title">Reverse-Engineering 1999 Bot Intelligence</h2>
+          </div>
+          <p class="section-note">
+            Unreal Tournament's bots weren't neural networks — they were razor-sharp 1999 UnrealScript math. Drag the sliders below to test the exact formulas inside <code>DeathMatchPlus.uc</code>, <code>ShockRifle.uc</code>, and <code>Bot.uc</code>.
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <!-- LAB 1: NERVE TEST -->
+          <article class="lab-card">
+            <div class="lab-card-head">
+              <span class="lab-tag">DEATHMATCHPLUS.UC · ASSESSBOTATTITUDE()</span>
+              <h3>The Nerve Test Simulator</h3>
+              <p>A bot flips from <strong>HATE</strong> (fight) to <strong>FEAR</strong> (retreat) the instant the enemy's <code>RelativeStrength</code> crosses its courage threshold.</p>
+            </div>
+
+            <div class="formula-box">
+              <code>FearThreshold = Aggressiveness + 0.20 − Skill × 0.06</code>
+            </div>
+
+            <div class="lab-sliders">
+              <div class="slider-row">
+                <label for="simSkill">Bot Skill (0=Novice … 3=Godlike)</label>
+                <span class="slider-readout" id="simSkillVal">3.0</span>
+                <input type="range" id="simSkill" min="0" max="3" step="0.25" value="3">
+              </div>
+              <div class="slider-row">
+                <label for="simAggr">Aggressiveness</label>
+                <span class="slider-readout" id="simAggrVal">0.38</span>
+                <input type="range" id="simAggr" min="0" max="1" step="0.02" value="0.38">
+              </div>
+              <div class="slider-row">
+                <label for="simRs">Enemy RelativeStrength (Weapons + HP Advantage)</label>
+                <span class="slider-readout" id="simRsVal">+0.55</span>
+                <input type="range" id="simRs" min="-1" max="1.8" step="0.05" value="0.55">
+              </div>
+            </div>
+
+            <div class="nerve-verdict" id="nerveVerdict">
+              <div class="nv-pill" id="nvPill">ATTITUDE: FEAR</div>
+              <div class="nv-detail" id="nvDetail">RS +0.55 &gt; Threshold +0.40 → Bot breaks &amp; retreats</div>
+            </div>
+
+            <div class="lab-svg-box" id="nerveSvgBox"></div>
+          </article>
+
+          <!-- LAB 2: SHOCK COMBO GAMBLING -->
+          <article class="lab-card">
+            <div class="lab-card-head">
+              <span class="lab-tag">SHOCKRIFLE.UC · COMBOMOVE()</span>
+              <h3>Shock Combo Gamble Simulator</h3>
+              <p>Every time a bot fires an alt-fire shock core, UnrealScript rolls a random die scaled by skill to decide whether it attempts the mid-air combo detonation.</p>
+            </div>
+
+            <div class="formula-box">
+              <code>if (FRand() &lt; 0.30 + 0.35 * Bot.Skill) → ComboMove</code>
+            </div>
+
+            <div class="lab-sliders">
+              <div class="slider-row">
+                <label for="comboSkill">Bot Skill Level</label>
+                <span class="slider-readout" id="comboSkillVal">1.5 (Skilled)</span>
+                <input type="range" id="comboSkill" min="0" max="3" step="0.1" value="1.5">
+              </div>
+            </div>
+
+            <div class="combo-odds-row">
+              <div class="combo-big">
+                <span class="cb-num" id="comboPct">82.5%</span>
+                <span class="cb-lbl">COMBO ATTEMPT PROBABILITY</span>
+              </div>
+              <button class="btn btn-gold btn-sm" id="btnRollCombos" type="button">⚡ Fire 40 Shock Balls</button>
+            </div>
+
+            <div class="combo-grid" id="comboGrid" aria-label="40 simulated shock balls"></div>
+            <p class="combo-foot" id="comboSummary">At Skill ≥ 2.0, the formula hits 100% — Masterful &amp; Godlike bots attempt a combo on every single eligible core.</p>
+          </article>
+        </div>
+
+        <!-- LAB 3: BOT.UC FINITE STATE MACHINE -->
+        <article class="lab-card lab-card-wide">
+          <div class="lab-wide-head">
+            <div>
+              <span class="lab-tag">BOT.UC · FINITE STATE MACHINE · REAL DECK16 DISTRIBUTION</span>
+              <h3>How UT99 Bots Spend Their Lives</h3>
+            </div>
+            <span class="lab-hint">Click any AI state to inspect its UnrealScript trigger &amp; behavior</span>
+          </div>
+
+          <div class="fsm-layout">
+            <div class="fsm-nodes" id="fsmNodes" role="tablist" aria-label="Bot AI states"></div>
+            <div class="fsm-detail" id="fsmDetail"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 04: 67-BOT YEARBOOK GALLERY ==================== -->
+    <section class="section section-alt" id="yearbook">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">04 · THE CLASS OF 1999 · COMPLETE CORE YEARBOOK</div>
+            <h2 class="section-title">All 67 Official UT99 Characters</h2>
+          </div>
+          <p class="section-note">
+            Every character-select portrait from retail Unreal Tournament (1999), preserving official GOTY typography (including classics like <em>Malcom</em> and <em>Idina</em>). Click any portrait to beam them into the live 3D Studio above, or click <strong>VS</strong> to compare stats.
+          </p>
+        </div>
+
+        <div class="yearbook-toolbar">
+          <div class="scope-tabs" id="teamFilterTabs" role="tablist" aria-label="Filter bots by team"></div>
+          <div class="yb-filters">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input type="search" id="ybSearch" placeholder="Search bot, alias, weapon…" autocomplete="off">
+              <button class="search-clear" id="ybSearchClear" type="button" hidden aria-label="Clear search">×</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="trait-bar">
+          <div class="quick-pills" id="meshFilterPills">
+            <button class="qpill active" data-mesh="ALL" type="button">All 5 Meshes</button>
+            <button class="qpill" data-mesh="Boss" type="button">Boss (1)</button>
+            <button class="qpill" data-mesh="Soldier" type="button">Soldier (19)</button>
+            <button class="qpill" data-mesh="SGirl" type="button">SGirl (21)</button>
+            <button class="qpill" data-mesh="Commando" type="button">Commando (12)</button>
+            <button class="qpill" data-mesh="FCommando" type="button">FCommando (14)</button>
+            <button class="qpill" data-mesh="AI" type="button">Has Practice AI Stats</button>
+          </div>
+          <span class="gallery-count" id="ybCount">Showing 67 of 67 bots</span>
+        </div>
+
+        <div class="yearbook-grid" id="yearbookGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 05: COMPARATOR & PRACTICE LEDGER ==================== -->
+    <section class="section" id="versus">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">05 · HEAD-TO-HEAD COMPARATOR &amp; CHALLENGEBOTINFO LEDGER</div>
+            <h2 class="section-title">Pit Any Two Bots &amp; Audit the 32 Practice AIs</h2>
+          </div>
+          <p class="section-note">
+            Compare any two bots' real Unreal Tournament personality parameters, or sort the complete 32-slot <code>User.ini</code> practice roster — complete with Epic's famous 1999 face/name mismatches (like <strong>Loque</strong> wearing Grail's Necris face and <strong>Necroth</strong> wearing Malcom's).
+          </p>
+        </div>
+
+        <!-- HEAD-TO-HEAD COMPARATOR -->
+        <div class="vs-shell">
+          <div class="vs-pickers">
+            <div class="vs-pick vs-pick-a">
+              <label for="vsSelectA">FIGHTER A (GOLD)</label>
+              <select id="vsSelectA" class="qs-select"></select>
+            </div>
+            <button class="vs-swap-btn" id="btnVsSwap" type="button" title="Swap fighters">⇄ VS</button>
+            <div class="vs-pick vs-pick-b">
+              <label for="vsSelectB">FIGHTER B (CYAN)</label>
+              <select id="vsSelectB" class="qs-select"></select>
+            </div>
+          </div>
+
+          <div class="vs-arena" id="vsArena"></div>
+        </div>
+
+        <!-- 32-BOT PRACTICE ROSTER LEDGER -->
+        <div class="ledger-header-row">
+          <div>
+            <div class="card-kicker">DEFUSER.INI · [BOTPACK.CHALLENGEBOTINFO]</div>
+            <h3 class="ledger-sub-title">All 32 Practice-Session Bots (+ Xan Kriegor)</h3>
+          </div>
+          <span class="ledger-tip">Click column headers to sort · Amber badges flag official GOTY face/name mismatches</span>
+        </div>
+
+        <div class="table-shell">
+          <table class="ledger-table" id="practiceTable">
+            <thead>
+              <tr>
+                <th class="sortable active-sort" data-sort="slot"># <i class="sort-ic">▲</i></th>
+                <th class="sortable" data-sort="name">Practice Name <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="face">Face Worn <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="accuracy">Accuracy <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="combatStyle">Style <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="strafing">Strafe <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="camping">Camp <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="alertness">Alert <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="jumpy">Jumpy <i class="sort-ic"></i></th>
+                <th class="sortable" data-sort="favWeapon">Favorite Weapon <i class="sort-ic"></i></th>
+                <th>Inspect</th>
+              </tr>
+            </thead>
+            <tbody id="practiceBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 06: COMPANION FILM & DDMIND TOOLKIT ==================== -->
+    <section class="section section-alt venue-section" id="film">
+      <div class="venue-glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="venue-grid">
+          <div class="venue-copy">
+            <div class="kicker">06 · THE FILM &amp; HOW THE DATA WAS EXTRACTED</div>
+            <h2 class="venue-title">Watch What UT99 Bots<br><span>Actually Think.</span></h2>
+            <p class="venue-desc">
+              Every 3D model, texture, bio, voice line, and millisecond of duel telemetry on this page was extracted directly from Unreal Tournament (1999) using <code>DDMind.u</code> and the open-source <strong>UT99 AI Toolkit</strong>. Watch the companion YouTube breakdown or capture your own bot mind telemetry.
+            </p>
+
+            <div class="video-facade" id="videoFacade">
+              <img src="https://i.ytimg.com/vi/q_0QLPgdxqE/maxresdefault.jpg" alt="What Unreal Tournament Bots Actually Think — YouTube film" class="facade-img" loading="lazy">
+              <div class="facade-scrim"></div>
+              <button class="play-orb" id="playYoutubeBtn" type="button" aria-label="Play What Unreal Tournament Bots Actually Think on YouTube">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+              <div class="facade-caption">
+                <span class="facade-badge">YOUTUBE · 05:30</span>
+                <span class="facade-title">What Unreal Tournament Bots Actually Think</span>
+              </div>
+            </div>
+
+            <div class="venue-ctas">
+              <a class="btn btn-gold btn-lg" href="https://youtu.be/q_0QLPgdxqE" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                Watch on YouTube ↗
+              </a>
+              <a class="btn btn-glass btn-lg" href="https://github.com/bustacell/ut99-ai-toolkit/blob/main/docs/INSIDE-THE-MIND.md" target="_blank" rel="noopener">
+                INSIDE-THE-MIND Docs ↗
+              </a>
+              <a class="btn btn-ghost btn-lg" href="../">← UT99 AI Toolkit</a>
+            </div>
+          </div>
+
+          <aside class="ticket" aria-label="DDMind capture commands">
+            <div class="ticket-radar" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+
+            <div class="ticket-head">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>OPEN SOURCE · MIT LICENSE · DDMIND.U</span>
+            </div>
+
+            <div class="ticket-brand">ut99-ai-toolkit<em> · mind</em></div>
+            <div class="ticket-mode">Log live Botpack.Bot decision variables from any UT99 match</div>
+
+            <div class="ticket-ip-k">Record Loque vs Xan on DM-Deck16][</div>
+            <div class="ticket-ip">
+              <code>Run-MindMatch.ps1 -Named Loque,Xan</code>
+              <button class="ticket-copy" type="button" data-copy=".\tools\mind\Run-MindMatch.ps1 -Map 'DM-Deck16][' -Game DM -Named Loque,Xan -Seconds 180">
+                <span data-copy-label>Copy</span>
+              </button>
+            </div>
+
+            <div class="ub" role="region" aria-label="Logged telemetry fields">
+              <div class="ub-bar"><span>DDMIND.U · 10 HZ TELEMETRY</span><span>BOTPACK.BOT</span></div>
+              <div class="ub-row">
+                <span class="ub-name">STATE · ENEMY · LastSeenPos · RelativeStrength · Attitude · GoalString · ComboMove</span>
+              </div>
+            </div>
+
+            <div class="ticket-links">
+              <a href="https://github.com/bustacell/ut99-ai-toolkit" target="_blank" rel="noopener">GitHub Repo ↗</a>
+              <a href="https://youtu.be/q_0QLPgdxqE" target="_blank" rel="noopener">YouTube Film ↗</a>
+              <a href="../map-atlas/">UT99 Map Atlas →</a>
+              <a href="../50-caps-one-race/">50 Caps, One Race →</a>
+              <a href="../">← Toolkit Homepage</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-left">
+        <div class="footer-brand">UT99 BOT YEARBOOK &amp; MIND LAB</div>
+        <p class="footer-copy">
+          67 core Unreal Tournament (1999) characters in interactive 3D, real <code>DDMind</code> bot telemetry on <code>DM-Deck16][</code>, and interactive UnrealScript AI labs — built with
+          <a class="inline-link" href="../">UT99 AI Toolkit</a>.
+          Also explore the <a class="inline-link" href="../map-atlas/">UT99 Map Atlas</a> and <a class="inline-link" href="../50-caps-one-race/">50 Caps, One Race</a>.
+          Unreal Tournament (1999) and its characters are copyright Epic Games, Inc. and Digital Extremes. Unofficial fan project.
+        </p>
+      </div>
+      <div class="footer-right">
+        <a class="btn btn-ghost btn-sm" href="../">← UT99 AI Toolkit</a>
+        <a class="btn btn-ghost btn-sm" href="../map-atlas/">Map Atlas</a>
+        <a class="btn btn-ghost btn-sm" href="../50-caps-one-race/">50 Caps</a>
+        <a class="btn btn-gold btn-sm" href="https://youtu.be/q_0QLPgdxqE" target="_blank" rel="noopener">Watch Film ↗</a>
+        <a class="btn btn-ghost btn-sm" href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="webgl.js" defer></script>
+  <script src="app.js" defer></script>
+  <script data-goatcounter="https://bustacell.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
