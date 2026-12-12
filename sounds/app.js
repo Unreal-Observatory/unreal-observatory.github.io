@@ -160,7 +160,7 @@
   /* ==================== BOOT ==================== */
   async function init() {
     try {
-      const res = await fetch('data/sounds.json');
+      const res = await fetch('data/sounds.json?v=2');
       state.data = await res.json();
 
       $('#statTracks').textContent = state.data.stats.tracks;
@@ -485,14 +485,14 @@
       $('#annPads').innerHTML = list.map((a) => {
         const hasDual = !!a.audioFemale;
         const genderBtns = hasDual ? `
-          <span class="ann-g-btn${state.annVoice === 'male' ? ' is-active' : ''}" data-ann-g="${a.id}" data-g="male" role="button" tabindex="0" title="Play Male ${esc(a.label)}">♂</span>
-          <span class="ann-g-btn${state.annVoice === 'female' ? ' is-active' : ''}" data-ann-g="${a.id}" data-g="female" role="button" tabindex="0" title="Play Female ${esc(a.label)}">♀</span>
+          <button class="ann-g-btn${state.annVoice === 'male' ? ' is-active' : ''}" data-ann-g="${a.id}" data-g="male" type="button" title="Play Male ${esc(a.label)}">♂</button>
+          <button class="ann-g-btn${state.annVoice === 'female' ? ' is-active' : ''}" data-ann-g="${a.id}" data-g="female" type="button" title="Play Female ${esc(a.label)}">♀</button>
         ` : '';
         return `
-          <button class="ann-pad" data-ann="${a.id}" type="button">
-            <strong>${esc(a.label)}</strong>
+          <div class="ann-pad" data-ann-wrap="${a.id}">
+            <button class="ann-pad-main" data-ann="${a.id}" type="button"><strong>${esc(a.label)}</strong></button>
             <span class="ann-pad-right">${genderBtns}${a.hotkey ? `<kbd>${a.hotkey}</kbd>` : ''}</span>
-          </button>
+          </div>
         `;
       }).join('');
     };
@@ -515,8 +515,8 @@
 
     const annAudioFor = (clip, forcedVoice = null) => {
       const voice = forcedVoice || state.annVoice;
-      if (clip.audioFemale && voice === 'female') return { url: clip.audioFemale, voiceTag: 'Female' };
-      return { url: clip.audio, voiceTag: clip.audioFemale ? 'Male' : '' };
+      if (clip.audioFemale && voice === 'female') return { url: `${clip.audioFemale}?v=2`, voiceTag: 'Female' };
+      return { url: `${clip.audio}?v=2`, voiceTag: clip.audioFemale ? 'Male' : '' };
     };
 
     const fireAnnouncer = (id, forcedVoice = null) => {
@@ -527,7 +527,7 @@
       const disp = voiceTag ? `${clip.label} (${voiceTag})` : clip.label;
       setNowPlaying('ANNOUNCER.UAX · CALLOUT', disp, true);
       showStreakCallout(clip.label.toUpperCase(), voiceTag ? `ANNOUNCER · ${voiceTag.toUpperCase()} VOICE` : 'DIRECT ANNOUNCER TRIGGER');
-      const pad = $(`.ann-pad[data-ann="${id}"]`);
+      const pad = $(`.ann-pad[data-ann-wrap="${id}"]`);
       if (pad) {
         pad.classList.add('firing');
         setTimeout(() => pad.classList.remove('firing'), 240);
