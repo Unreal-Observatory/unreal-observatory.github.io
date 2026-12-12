@@ -310,6 +310,7 @@ kbd {
   padding: 18px 20px; display: flex; flex-direction: column; gap: 14px;
 }
 .ab-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.ab-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .card-kicker { font: 600 10.5px/1 var(--mono); letter-spacing: 0.11em; color: var(--gold); margin-bottom: 4px; }
 .ab-head h3 { margin: 0; font: 700 20px/1.1 var(--display); }
 .ann-pads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -323,6 +324,15 @@ kbd {
 .ann-pad.firing { border-color: var(--cyan); background: rgba(82, 211, 255, 0.2); transform: scale(0.98); }
 .ann-pad strong { font: 700 13.5px/1.15 var(--display); color: #fff; }
 .ann-pad kbd { color: var(--gold-2); border-color: rgba(244, 183, 64, 0.35); }
+.ann-pad-right { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+.ann-g-btn {
+  padding: 3px 6px; border-radius: 5px; border: 1px solid var(--line-2);
+  background: rgba(5, 7, 12, 0.65); color: var(--muted);
+  font: 700 10.5px/1 var(--mono); cursor: pointer; transition: all 0.14s;
+}
+.ann-g-btn:hover { color: #fff; border-color: rgba(255, 255, 255, 0.4); }
+.ann-g-btn.is-active { background: rgba(244, 183, 64, 0.22); border-color: var(--gold); color: var(--gold-2); }
+.ann-g-btn[data-g="female"].is-active { background: rgba(244, 114, 182, 0.22); border-color: #f472b6; color: #fbcfe8; }
 
 /* ==================== SECTION 03: 5 VOICE PACKS ==================== */
 .vp-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }

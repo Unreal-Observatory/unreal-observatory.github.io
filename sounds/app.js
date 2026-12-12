@@ -143,6 +143,7 @@
     composer: 'ALL',
     trackQuery: '',
     annCat: 'all',
+    annVoice: 'male',
     voicePack: 'all',
     voiceCat: 'all',
     voiceQuery: '',
@@ -481,13 +482,28 @@
 
     const renderPads = () => {
       const list = state.data.announcer.filter((a) => state.annCat === 'all' || a.category === state.annCat);
-      $('#annPads').innerHTML = list.map((a) => `
-        <button class="ann-pad" data-ann="${a.id}" type="button">
-          <strong>${esc(a.label)}</strong>
-          ${a.hotkey ? `<kbd>${a.hotkey}</kbd>` : ''}
-        </button>
-      `).join('');
+      $('#annPads').innerHTML = list.map((a) => {
+        const hasDual = !!a.audioFemale;
+        const genderBtns = hasDual ? `
+          <span class="ann-g-btn${state.annVoice === 'male' ? ' is-active' : ''}" data-ann-g="${a.id}" data-g="male" role="button" tabindex="0" title="Play Male ${esc(a.label)}">♂</span>
+          <span class="ann-g-btn${state.annVoice === 'female' ? ' is-active' : ''}" data-ann-g="${a.id}" data-g="female" role="button" tabindex="0" title="Play Female ${esc(a.label)}">♀</span>
+        ` : '';
+        return `
+          <button class="ann-pad" data-ann="${a.id}" type="button">
+            <strong>${esc(a.label)}</strong>
+            <span class="ann-pad-right">${genderBtns}${a.hotkey ? `<kbd>${a.hotkey}</kbd>` : ''}</span>
+          </button>
+        `;
+      }).join('');
     };
+
+    $('#annVoiceGroup').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-avoice]');
+      if (!btn) return;
+      state.annVoice = btn.dataset.avoice;
+      $$('.pill-btn', $('#annVoiceGroup')).forEach((b) => b.classList.toggle('active', b === btn));
+      renderPads();
+    });
 
     $('#annCatGroup').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-acat]');
@@ -497,12 +513,20 @@
       renderPads();
     });
 
-    const fireAnnouncer = (id) => {
+    const annAudioFor = (clip, forcedVoice = null) => {
+      const voice = forcedVoice || state.annVoice;
+      if (clip.audioFemale && voice === 'female') return { url: clip.audioFemale, voiceTag: 'Female' };
+      return { url: clip.audio, voiceTag: clip.audioFemale ? 'Male' : '' };
+    };
+
+    const fireAnnouncer = (id, forcedVoice = null) => {
       const clip = annById.get(id);
       if (!clip) return;
-      audio.playOneShot(clip.audio, 1.0);
-      setNowPlaying('ANNOUNCER.UAX · CALLOUT', clip.label, true);
-      showStreakCallout(clip.label.toUpperCase(), 'DIRECT ANNOUNCER TRIGGER');
+      const { url, voiceTag } = annAudioFor(clip, forcedVoice);
+      audio.playOneShot(url, 1.0);
+      const disp = voiceTag ? `${clip.label} (${voiceTag})` : clip.label;
+      setNowPlaying('ANNOUNCER.UAX · CALLOUT', disp, true);
+      showStreakCallout(clip.label.toUpperCase(), voiceTag ? `ANNOUNCER · ${voiceTag.toUpperCase()} VOICE` : 'DIRECT ANNOUNCER TRIGGER');
       const pad = $(`.ann-pad[data-ann="${id}"]`);
       if (pad) {
         pad.classList.add('firing');
@@ -511,6 +535,12 @@
     };
 
     $('#annPads').addEventListener('click', (e) => {
+      const gbtn = e.target.closest('[data-ann-g]');
+      if (gbtn) {
+        e.stopPropagation();
+        fireAnnouncer(gbtn.dataset.annG, gbtn.dataset.g);
+        return;
+      }
       const pad = e.target.closest('[data-ann]');
       if (pad) fireAnnouncer(pad.dataset.ann);
     });
@@ -560,7 +590,8 @@
       }
 
       if (annId && annById.has(annId)) {
-        setTimeout(() => audio.playOneShot(annById.get(annId).audio, 1.0), 140);
+        const { url } = annAudioFor(annById.get(annId));
+        setTimeout(() => audio.playOneShot(url, 1.0), 140);
       }
       if (spreeAnn && annById.has(spreeAnn)) {
         setTimeout(() => {

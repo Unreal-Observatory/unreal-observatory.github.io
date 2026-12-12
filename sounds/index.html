@@ -232,14 +232,20 @@
           <div class="announcer-board">
             <div class="ab-head">
               <div>
-                <div class="card-kicker">ANNOUNCER.UAX · 22 CALLOUTS</div>
+                <div class="card-kicker">ANNOUNCER.UAX · 22 CALLOUTS · MALE / FEMALE MULTI-KILLS</div>
                 <h3>Direct Announcer Soundboard</h3>
               </div>
-              <div class="pill-group" id="annCatGroup" role="group" aria-label="Filter announcer clips">
-                <button class="pill-btn active" data-acat="all" type="button">All</button>
-                <button class="pill-btn" data-acat="multi" type="button">Multi</button>
-                <button class="pill-btn" data-acat="spree" type="button">Spree</button>
-                <button class="pill-btn" data-acat="match" type="button">Match</button>
+              <div class="ab-controls">
+                <div class="pill-group" id="annVoiceGroup" role="group" aria-label="Announcer voice for Double, Multi, and Ultra Kill">
+                  <button class="pill-btn active" data-avoice="male" type="button" title="Default 1999 Male Announcer">♂ Male</button>
+                  <button class="pill-btn" data-avoice="female" type="button" title="Female Announcer for Double, Multi &amp; Ultra Kill">♀ Female</button>
+                </div>
+                <div class="pill-group" id="annCatGroup" role="group" aria-label="Filter announcer clips">
+                  <button class="pill-btn active" data-acat="all" type="button">All</button>
+                  <button class="pill-btn" data-acat="multi" type="button">Multi</button>
+                  <button class="pill-btn" data-acat="spree" type="button">Spree</button>
+                  <button class="pill-btn" data-acat="match" type="button">Match</button>
+                </div>
               </div>
             </div>
             <div class="ann-pads" id="annPads"></div>
