@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UT99 Audio Observatory &amp; Sound Lab — Music, Announcer &amp; 5 Voice Packs</title>
+  <meta name="description" content="Play all 27 Unreal Tournament (1999) .umx tracker soundtracks, chain live Announcer Monster Kills in the interactive Kill-Streak Sequencer, and audition every taunt across all 5 UT99 voice packs with real-time Web Audio FFT &amp; Arena Reverb.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UT99 Audio Observatory &amp; Sound Lab — Music, Announcer &amp; Voice Packs">
+  <meta property="og:description" content="27 .umx tracker soundtracks, interactive Kill-Streak Announcer Sequencer, Weapon Foley Bench, and all 5 UT99 Voice Packs with live Web Audio FFT &amp; Arena Reverb.">
+  <meta property="og:url" content="https://bustacell.github.io/sounds/">
+  <meta property="og:image" content="https://bustacell.github.io/sounds/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#05070c">
+  <link rel="canonical" href="https://bustacell.github.io/sounds/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070c'/%3E%3Crect x='13' y='28' width='6' height='18' rx='3' fill='%2352d3ff'/%3E%3Crect x='23' y='16' width='6' height='34' rx='3' fill='%23f4b740'/%3E%3Crect x='33' y='22' width='6' height='26' rx='3' fill='%2352d3ff'/%3E%3Crect x='43' y='12' width='6' height='40' rx='3' fill='%23f4b740'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#top">Skip to content</a>
+
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="UT99 Audio Observatory and Sound Lab">
+        <span class="brand-pulse" aria-hidden="true"></span>
+        <span class="brand-title">UT99 <span class="brand-sep">/</span> AUDIO LAB</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#soundtrack">Soundtrack</a>
+        <a href="#announcer">Kill-Streak Lab</a>
+        <a href="#voices">5 Voice Packs</a>
+        <a href="#foley">Weapon SFX</a>
+        <a href="#films">Sound Films</a>
+      </nav>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost btn-sm" href="../">← UT99 AI Toolkit</a>
+        <button class="btn btn-ghost btn-sm" id="btnRandomTauntTop" type="button" title="Fire a random UT99 taunt">🔊 Random Taunt</button>
+        <button class="btn btn-gold btn-sm" id="btnHeroPlayTop" type="button">▶ Foregone</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO + LIVE FFT CONSOLE ==================== -->
+    <section class="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="hero-glow hero-glow-cyan"></div>
+        <div class="hero-glow hero-glow-gold"></div>
+      </div>
+
+      <div class="wrap hero-grid-layout">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="pill-live">UT99 AUDIO OBSERVATORY</span>
+            <span class="eyebrow-text">27 .UMX TRACKS · ANNOUNCER SEQUENCER · 5 VOICE PACKS</span>
+          </div>
+
+          <h1 class="hero-title">
+            SOUNDS OF<br>
+            <span class="title-accent">UNREAL ’99.</span>
+          </h1>
+
+          <p class="hero-lead">
+            Audition every original 1999 Impulse Tracker <code>.umx</code> soundtrack, trigger live chained <strong>M-M-M-Monster Kill</strong> streaks in the Announcer Sequencer, and fire iconic taunts from all five UT99 Voice Packs through a real-time <strong>Web Audio FFT Analyzer</strong> with optional <strong>1.1× Hardcore Mode</strong> and <strong>Arena Reverb</strong>.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn btn-gold btn-lg" id="btnHeroPlayMain" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              Play Foregone Destruction
+            </button>
+            <a class="btn btn-glass btn-lg" href="#announcer">
+              Launch Kill-Streak Lab ↓
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#voices">
+              Explore 5 Voice Packs
+            </a>
+          </div>
+
+          <div class="hero-stats" aria-label="Audio catalog summary">
+            <div class="stat-tile">
+              <div class="stat-label">Soundtrack</div>
+              <div class="stat-val stat-gold" id="statTracks">27</div>
+              <div class="stat-sub">Original .umx tracker cuts</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Announcer</div>
+              <div class="stat-val stat-cyan" id="statAnnouncer">22</div>
+              <div class="stat-sub">Multi-kills, sprees &amp; CTF</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Voice Codex</div>
+              <div class="stat-val" id="statVoiceLines">193</div>
+              <div class="stat-sub">All 5 official VoicePacks</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Weapon Foley</div>
+              <div class="stat-val" id="statSfx">17</div>
+              <div class="stat-sub">ASMD, Flak, Redeemer &amp; HUD</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE WEB AUDIO FFT & FX DECK -->
+        <div class="deck-card">
+          <div class="deck-head">
+            <div class="deck-id">
+              <span class="ping"><i id="audioStatusDot"></i></span>
+              <div>
+                <div class="deck-kicker" id="nowPlayingType">WEB AUDIO DSP · STANDBY</div>
+                <div class="deck-title" id="nowPlayingTitle">Select any track, taunt, or frag</div>
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-xs" id="btnStopAll" type="button" title="Stop music &amp; clear active voices">■ Stop</button>
+          </div>
+
+          <div class="fft-wrap">
+            <canvas id="fftCanvas" aria-label="Real-time Web Audio FFT spectrum and oscilloscope"></canvas>
+            <div class="fft-overlay-meta" aria-hidden="true">
+              <span id="fftRateTag">SPEED 1.00×</span>
+              <span id="fftReverbTag">REVERB: DRY</span>
+            </div>
+          </div>
+
+          <div class="deck-controls">
+            <div class="deck-ctrl-row">
+              <span class="ctrl-label">SPEED / PITCH</span>
+              <div class="pill-group" id="dspSpeedGroup" role="group" aria-label="Audio playback speed">
+                <button class="pill-btn" data-rate="0.5" type="button" title="Bullet-time slow-mo">0.5×</button>
+                <button class="pill-btn" data-rate="0.85" type="button">0.85×</button>
+                <button class="pill-btn active" data-rate="1" type="button" title="Standard 1999 speed">1.0×</button>
+                <button class="pill-btn" data-rate="1.1" type="button" title="UT99 Hardcore Mode (1.1x game speed)">1.1× HC</button>
+                <button class="pill-btn" data-rate="1.25" type="button">1.25×</button>
+              </div>
+            </div>
+
+            <div class="deck-ctrl-row deck-ctrl-split">
+              <button class="lchip" id="btnReverbToggle" type="button" title="Synthesize live Deck16 stone-hall reverb via Web Audio ConvolverNode">◌ Arena Reverb</button>
+              <label class="vol-wrap">
+                <span class="ctrl-label">MASTER</span>
+                <input type="range" id="masterVol" min="0" max="1" step="0.02" value="0.82" aria-label="Master volume">
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 01: SOUNDTRACK JUKEBOX ==================== -->
+    <section class="section" id="soundtrack">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">01 · COMPLETE 1999 .UMX SOUNDTRACK &amp; TRACKER ATLAS</div>
+            <h2 class="section-title">27 Impulse Tracker Legends, Decoded Live</h2>
+          </div>
+          <p class="section-note">
+            Unreal Tournament shipped 27 unforgettable electronic/industrial anthems inside tiny ~1 MB <code>.umx</code> tracker modules instead of 40 MB CD audio. Audition every track below, click any waveform to scrub, or jump straight to the matching arena in <a class="inline-link" href="../map-atlas/">UT99 Map Atlas</a>.
+          </p>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="scope-tabs" id="composerTabs" role="tablist" aria-label="Filter tracks by composer"></div>
+          <div class="toolbar-right">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input type="search" id="trackSearch" placeholder="Search song, .umx, map…" autocomplete="off">
+              <button class="search-clear" id="trackSearchClear" type="button" hidden aria-label="Clear search">×</button>
+            </div>
+            <button class="btn btn-glass btn-sm" id="btnShuffleTrack" type="button">✦ Shuffle</button>
+          </div>
+        </div>
+
+        <div class="tracks-grid" id="tracksGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 02: ANNOUNCER & KILL-STREAK LAB ==================== -->
+    <section class="section section-alt" id="announcer">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">02 · INTERACTIVE ANNOUNCER &amp; KILL-STREAK SEQUENCER</div>
+            <h2 class="section-title">Build a M-M-M-Monster Kill Live</h2>
+          </div>
+          <p class="section-note">
+            Mash <strong>Score Frag</strong> (or press <code>Space</code>) inside UT99's 4.0-second multi-kill window to chain real weapon impacts into escalating Announcer callouts — or trigger any of the 22 classic Announcer pads directly with keys <code>1</code>–<code>9</code>.
+          </p>
+        </div>
+
+        <div class="streak-grid">
+          <!-- LEFT: INTERACTIVE KILL-STREAK STAGE -->
+          <div class="streak-stage" id="streakStage">
+            <div class="ss-top">
+              <div class="ss-counters">
+                <div class="ss-stat"><span>TOTAL FRAGS</span><strong id="streakTotal">0</strong></div>
+                <div class="ss-stat"><span>MULTI-KILL CHAIN</span><strong id="streakMulti" class="stat-cyan">0×</strong></div>
+                <div class="ss-stat"><span>BEST SPREE</span><strong id="streakBest" class="stat-gold">0</strong></div>
+              </div>
+              <div class="ss-top-actions">
+                <button class="btn btn-glass btn-xs" id="btnDemoRampage" type="button">▶ Auto Rampage</button>
+                <button class="btn btn-ghost btn-xs" id="btnResetStreak" type="button">↺ Reset</button>
+              </div>
+            </div>
+
+            <div class="ss-callout-arena">
+              <div class="ss-callout-kicker" id="streakSub">PRESS SPACE OR CLICK A WEAPON BELOW TO SCORE</div>
+              <div class="ss-callout-text" id="streakCallout">PREPARE TO FIGHT</div>
+              <div class="ss-window-wrap">
+                <div class="ss-window-lbl"><span>4.0s MULTI-KILL WINDOW</span><span id="streakTimerVal">READY</span></div>
+                <div class="ss-window-track"><div class="ss-window-fill" id="streakTimerFill"></div></div>
+              </div>
+            </div>
+
+            <div class="ss-triggers">
+              <button class="btn btn-gold btn-lg ss-main-frag" id="btnScoreFrag" type="button">⚡ SCORE FRAG <kbd>SPACE</kbd></button>
+              <button class="weapon-trig" data-wfrag="shock" type="button"><span>Shock Combo</span><small>ASMD Vapour</small></button>
+              <button class="weapon-trig" data-wfrag="sniper" type="button"><span>Sniper Headshot</span><small>Head Shot!</small></button>
+              <button class="weapon-trig" data-wfrag="flak" type="button"><span>Flak Blast</span><small>Close Range</small></button>
+              <button class="weapon-trig" data-wfrag="redeemer" type="button"><span>Redeemer Nuke</span><small>+3 Instant</small></button>
+            </div>
+
+            <div class="killfeed" id="killFeed" aria-live="polite"></div>
+          </div>
+
+          <!-- RIGHT: 22-PAD ANNOUNCER SOUNDBOARD -->
+          <div class="announcer-board">
+            <div class="ab-head">
+              <div>
+                <div class="card-kicker">ANNOUNCER.UAX · 22 CALLOUTS</div>
+                <h3>Direct Announcer Soundboard</h3>
+              </div>
+              <div class="pill-group" id="annCatGroup" role="group" aria-label="Filter announcer clips">
+                <button class="pill-btn active" data-acat="all" type="button">All</button>
+                <button class="pill-btn" data-acat="multi" type="button">Multi</button>
+                <button class="pill-btn" data-acat="spree" type="button">Spree</button>
+                <button class="pill-btn" data-acat="match" type="button">Match</button>
+              </div>
+            </div>
+            <div class="ann-pads" id="annPads"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 03: 5-VOICE-PACK TAUNT CODEX ==================== -->
+    <section class="section" id="voices">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">03 · ALL 5 OFFICIAL UT99 VOICE PACKS · REAL .UC SUBTITLES</div>
+            <h2 class="section-title">The Complete Taunt &amp; Order Codex</h2>
+          </div>
+          <p class="section-note">
+            Every taunt, tactical order, friendly-fire shout, and battle comm extracted straight from <code>VoiceBoss.uc</code>, <code>VoiceMaleOne.uc</code>, <code>VoiceMaleTwo.uc</code>, <code>VoiceFemaleOne.uc</code>, and <code>VoiceFemaleTwo.uc</code>. Click any line to hear it live — or launch a <strong>Random Taunt Duel</strong>!
+          </p>
+        </div>
+
+        <!-- VOICE PACK SELECTOR CARDS (WITH REAL BOT PORTRAITS) -->
+        <div class="vp-cards" id="vpCards" role="tablist" aria-label="Select UT99 Voice Pack"></div>
+
+        <!-- TAUNT DUEL BANNER -->
+        <div class="duel-bar">
+          <div class="duel-bar-left">
+            <button class="btn btn-gold btn-sm" id="btnTauntDuel" type="button">⚔ Random Taunt Duel</button>
+            <div class="duel-readout" id="duelReadout">Click to pit two random UT99 voice packs roasting each other back-to-back.</div>
+          </div>
+          <div class="duel-bar-right">
+            <div class="pill-group" id="voiceCatGroup" role="group" aria-label="Filter voice category">
+              <button class="pill-btn active" data-vcat="all" type="button">All</button>
+              <button class="pill-btn" data-vcat="taunt" type="button">Taunts</button>
+              <button class="pill-btn" data-vcat="order" type="button">Orders</button>
+              <button class="pill-btn" data-vcat="comm" type="button">Comms</button>
+              <button class="pill-btn" data-vcat="ffire" type="button">FFire</button>
+              <button class="pill-btn" data-vcat="ack" type="button">Acks</button>
+            </div>
+            <div class="search-box search-box-sm">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input type="search" id="voiceSearch" placeholder="Search taunts…" autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <div class="voice-meta-row">
+          <span id="voiceCount">Showing 193 voice lines</span>
+          <span class="voice-tip">Tip: turn on <strong>Arena Reverb</strong> or <strong>1.1× HC</strong> in the top console to transform every taunt</span>
+        </div>
+
+        <div class="voice-grid" id="voiceGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 04: WEAPON & ARENA SFX FOLEY BENCH ==================== -->
+    <section class="section section-alt" id="foley">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">04 · BOTPACK.U WEAPON &amp; ARENA FOLEY BENCH</div>
+            <h2 class="section-title">17 Unmistakable 1999 Sound Effects</h2>
+          </div>
+          <p class="section-note">
+            Polyphonic rapid-fire pads — click fast to layer Shock Combos, Redeemer detonations, CTF flag grabs, and the Killing Spree chime just like a chaotic 16-player match.
+          </p>
+        </div>
+
+        <div class="sfx-grid" id="sfxGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 05: LITERAL VOICE PACKS & SOUND FILMS ==================== -->
+    <section class="section" id="films">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">05 · MADE WITH UT99 AUDIO · YOUTUBE ARCHIVE</div>
+            <h2 class="section-title">Literal Voice Packs &amp; Audio Films</h2>
+          </div>
+          <p class="section-note">
+            Watch bustacell's Blender shorts and remixes built directly around these iconic UT99 voice lines and sound effects — click any thumbnail to watch on YouTube.
+          </p>
+        </div>
+
+        <div class="films-grid" id="filmsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-left">
+        <div class="footer-brand">UT99 AUDIO OBSERVATORY &amp; SOUND LAB</div>
+        <p class="footer-copy">
+          27 original Unreal Tournament (1999) <code>.umx</code> tracker soundtracks, 22 Announcer callouts, 17 weapon &amp; CTF foley clips, and all 5 official Voice Packs — built with
+          <a class="inline-link" href="../">UT99 AI Toolkit</a>.
+          Also explore the <a class="inline-link" href="../map-atlas/">UT99 Map Atlas</a>, <a class="inline-link" href="../50-caps-one-race/">50 Caps, One Race</a>, and <a class="inline-link" href="../bots/">UT99 Bot Lab</a>.
+          Unreal Tournament (1999), its music, and voice assets are copyright Epic Games, Inc. and Digital Extremes. Unofficial fan project.
+        </p>
+      </div>
+      <div class="footer-right">
+        <a class="btn btn-ghost btn-sm" href="../">← UT99 AI Toolkit</a>
+        <a class="btn btn-ghost btn-sm" href="../map-atlas/">Map Atlas</a>
+        <a class="btn btn-ghost btn-sm" href="../50-caps-one-race/">50 Caps</a>
+        <a class="btn btn-ghost btn-sm" href="../bots/">Bot Lab</a>
+        <a class="btn btn-ghost btn-sm" href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- STICKY MINI NOW-PLAYING BAR (appears when music plays & hero scrolled out) -->
+  <div class="mini-player" id="miniPlayer" hidden>
+    <div class="wrap mini-inner">
+      <div class="mp-left">
+        <button class="mp-btn" id="mpPlayPause" type="button" aria-label="Play or pause track">❚❚</button>
+        <div class="mp-meta">
+          <strong id="mpTitle">Foregone Destruction</strong>
+          <span id="mpSub">Michiel van den Bos · Foregone.umx</span>
+        </div>
+      </div>
+      <div class="mp-prog-wrap" id="mpProgWrap">
+        <div class="mp-prog-fill" id="mpProgFill"></div>
+      </div>
+      <div class="mp-right">
+        <span class="mp-time" id="mpTime">0:00 / 0:32</span>
+        <button class="btn btn-ghost btn-xs" id="mpNext" type="button">Next →</button>
+        <button class="btn btn-ghost btn-xs" id="mpStop" type="button">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+  <script data-goatcounter="https://bustacell.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
