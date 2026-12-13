@@ -193,6 +193,13 @@
 
   /* ==================== SECTION 01: 3D BOT STUDIO ==================== */
   function initStudio() {
+    const syncCamUi = ({ isFace, turntable }) => {
+      $$('.pill-btn', $('#camFocusGroup')).forEach((b) =>
+        b.classList.toggle('active', b.dataset.focus === (isFace ? 'face' : 'body'))
+      );
+      $('#btnTurntable').classList.toggle('active', turntable);
+    };
+
     state.studioStage = new window.UTBotStage($('#studioCanvas'), {
       initialYaw: -0.45,
       initialPitch: 0.10,
@@ -200,6 +207,7 @@
       turntable: true,
       turntableSpeed: 0.28,
       preserveDrawingBuffer: true,
+      onCameraChange: syncCamUi,
     });
 
     // Populate quick dropdown grouped by team
@@ -253,12 +261,15 @@
       state.studioStage.speed = Number(btn.dataset.speed);
     });
 
-    // Team armor tint
-    $('#teamTintGroup').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-team]');
+    // Camera framing (Full Body / Face Close-Up)
+    $('#camFocusGroup').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-focus]');
       if (!btn) return;
-      $$('.swatch-btn', $('#teamTintGroup')).forEach((x) => x.classList.toggle('active', x === btn));
-      state.studioStage.setTeam(btn.dataset.team);
+      if (btn.dataset.focus === 'face') {
+        state.studioStage.focusFace(true);
+      } else {
+        state.studioStage.resetCamera(true);
+      }
     });
 
     // Floating viewport tools
@@ -271,7 +282,7 @@
       e.currentTarget.classList.toggle('active', state.studioStage.showHitbox);
       $('#hitboxLegend').hidden = !(state.studioStage.showHitbox || state.studioStage.mode === 3);
     });
-    $('#btnResetOrbit').addEventListener('click', () => state.studioStage.resetCamera());
+    $('#btnResetOrbit').addEventListener('click', () => state.studioStage.resetCamera(true));
     $('#btnSnapshotStudio').addEventListener('click', () => {
       const url = state.studioStage.snapshotDataUrl();
       const a = document.createElement('a');
@@ -302,7 +313,8 @@
       if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
       if (e.key === 'ArrowLeft') stepBot(-1);
       else if (e.key === 'ArrowRight') stepBot(1);
-      else if (e.key.toLowerCase() === 'r') state.studioStage.resetCamera();
+      else if (e.key.toLowerCase() === 'r') state.studioStage.resetCamera(true);
+      else if (e.key.toLowerCase() === 'f') state.studioStage.focusFace(true);
     });
 
     // Initial bot (check ?bot= query param or default to Xan)

@@ -213,10 +213,10 @@
                 <span><i class="hl-gold"></i> Eye-Height Gaze Vector</span>
               </div>
 
-              <div class="canvas-hint">Drag to orbit 360° · Scroll to zoom · Double-click to reset · ←/→ arrows cycle roster</div>
+              <div class="canvas-hint">Drag to orbit 360° · Scroll over face to zoom in · Right/Shift+Drag pan · Double-click reset · ←/→ cycle</div>
             </div>
 
-            <!-- ANIMATION & TEAM TINT DECK -->
+            <!-- ANIMATION & CAMERA DECK -->
             <div class="transport-deck">
               <div class="deck-row">
                 <span class="ctrl-label">ANIMATION</span>
@@ -236,13 +236,10 @@
                 </div>
 
                 <div class="ctrl-group">
-                  <span class="ctrl-label">TEAM ARMOR</span>
-                  <div class="team-swatches" id="teamTintGroup" role="group" aria-label="Armor team tint">
-                    <button class="swatch-btn active" data-team="default" type="button" title="Default skin">Orig</button>
-                    <button class="swatch-btn sw-red" data-team="red" type="button" title="Red Team">Red</button>
-                    <button class="swatch-btn sw-blue" data-team="blue" type="button" title="Blue Team">Blue</button>
-                    <button class="swatch-btn sw-green" data-team="green" type="button" title="Green Team">Grn</button>
-                    <button class="swatch-btn sw-gold" data-team="gold" type="button" title="Gold Team">Gold</button>
+                  <span class="ctrl-label">CAMERA</span>
+                  <div class="pill-group" id="camFocusGroup" role="group" aria-label="Camera framing">
+                    <button class="pill-btn active" data-focus="body" type="button" title="Full-body framing (R)">Full Body</button>
+                    <button class="pill-btn" data-focus="face" type="button" title="Zoom in to face close-up (F)">Face Close-Up</button>
                   </div>
                 </div>
               </div>
@@ -759,8 +756,8 @@
     </div>
   </footer>
 
-  <script src="webgl.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="webgl.js?v=2" defer></script>
+  <script src="app.js?v=2" defer></script>
   <script data-goatcounter="https://bustacell.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 </body>

@@ -414,7 +414,10 @@
       this.yaw = opts.initialYaw ?? -0.45;
       this.pitch = opts.initialPitch ?? 0.12;
       this.dist = opts.initialDist ?? 3.35;
-      this.targetY = opts.targetY ?? 0.86;
+      this.baseTargetY = opts.targetY ?? 0.86;
+      this.targetY = this.baseTargetY;
+      this._camAnim = null;
+      this.onCameraChange = opts.onCameraChange || null;
       this.turntable = opts.turntable ?? true;
       this.turntableSpeed = opts.turntableSpeed ?? 0.34;
       this.mode = opts.mode ?? 0;
@@ -462,10 +465,13 @@
     }
 
     _bindPointer() {
-      let dragging = false, lx = 0, ly = 0;
+      let dragging = false, dragMode = 'orbit', lx = 0, ly = 0;
       const el = this.canvas;
+      el.addEventListener('contextmenu', (e) => e.preventDefault());
       el.addEventListener('pointerdown', (e) => {
+        this._camAnim = null;
         dragging = true;
+        dragMode = (e.button === 2 || e.button === 1 || e.shiftKey) ? 'pan' : 'orbit';
         lx = e.clientX; ly = e.clientY;
         el.setPointerCapture(e.pointerId);
       });
@@ -473,17 +479,80 @@
         if (!dragging) return;
         const dx = e.clientX - lx, dy = e.clientY - ly;
         lx = e.clientX; ly = e.clientY;
-        this.yaw -= dx * 0.0085;
-        this.pitch = Math.max(-0.55, Math.min(0.85, this.pitch + dy * 0.007));
+        if (dragMode === 'pan') {
+          const maxY = (this.mesh?.height || 1.56) * 0.94;
+          const panScale = this.dist * 0.0018;
+          this.targetY = Math.max(0.14, Math.min(maxY, this.targetY + dy * panScale));
+          this._emitCameraChange();
+        } else {
+          this.yaw -= dx * 0.0085;
+          this.pitch = Math.max(-0.85, Math.min(1.15, this.pitch + dy * 0.007));
+        }
       });
       const stop = () => { dragging = false; };
       el.addEventListener('pointerup', stop);
       el.addEventListener('pointercancel', stop);
       el.addEventListener('wheel', (e) => {
         e.preventDefault();
-        this.dist = Math.max(1.35, Math.min(4.8, this.dist + e.deltaY * 0.0022));
+        this._camAnim = null;
+        const oldDist = this.dist;
+        const newDist = Math.max(0.58, Math.min(4.8, oldDist * Math.exp(e.deltaY * 0.0014)));
+        const rect = el.getBoundingClientRect();
+        const ndcY = 1.0 - 2.0 * ((e.clientY - rect.top) / Math.max(1, rect.height));
+        const halfH = oldDist * Math.tan((36 * Math.PI) / 360);
+        const maxY = (this.mesh?.height || 1.56) * 0.93;
+        const minY = 0.14;
+        const cursorY = Math.max(
+          minY,
+          Math.min(maxY, this.targetY + (ndcY * halfH) / Math.max(0.35, Math.cos(this.pitch)))
+        );
+
+        if (newDist < oldDist) {
+          // Zooming in: glide targetY toward whatever height (e.g. face) is under the cursor
+          const zoomFrac = 1 - newDist / oldDist;
+          const pull = Math.min(1, zoomFrac * 2.15);
+          this.targetY = Math.max(minY, Math.min(maxY, this.targetY + (cursorY - this.targetY) * pull));
+        } else if (newDist > oldDist) {
+          // Zooming out: smoothly re-center on full body as distance returns toward default
+          const defaultDist = this.opts.initialDist ?? 3.35;
+          if (newDist >= defaultDist) {
+            this.targetY = this.baseTargetY;
+          } else {
+            const relax = Math.min(1, (newDist - oldDist) / Math.max(0.25, defaultDist - oldDist));
+            this.targetY += (this.baseTargetY - this.targetY) * relax;
+          }
+        }
+        this.dist = newDist;
+        this._emitCameraChange();
       }, { passive: false });
-      el.addEventListener('dblclick', () => this.resetCamera());
+      el.addEventListener('dblclick', () => this.resetCamera(true));
+    }
+
+    _emitCameraChange() {
+      if (!this.onCameraChange) return;
+      const h = this.mesh?.height || 1.56;
+      const isFace = this.dist < 1.55 && this.targetY > h * 0.68;
+      this.onCameraChange({ isFace, turntable: this.turntable, dist: this.dist, targetY: this.targetY });
+    }
+
+    _startCamAnim(goal) {
+      const twoPi = Math.PI * 2;
+      let goalYaw = goal.yaw;
+      if (goalYaw !== undefined) {
+        let diff = ((goalYaw - this.yaw + Math.PI) % twoPi + twoPi) % twoPi - Math.PI;
+        goalYaw = this.yaw + diff;
+      }
+      this._camAnim = {
+        elapsed: 0,
+        dur: 0.34,
+        from: { yaw: this.yaw, pitch: this.pitch, dist: this.dist, targetY: this.targetY },
+        to: {
+          yaw: goalYaw ?? this.yaw,
+          pitch: goal.pitch ?? this.pitch,
+          dist: goal.dist ?? this.dist,
+          targetY: goal.targetY ?? this.targetY,
+        },
+      };
     }
 
     _bindVisibility() {
@@ -495,10 +564,44 @@
       }
     }
 
-    resetCamera() {
-      this.yaw = this.opts.initialYaw ?? -0.45;
-      this.pitch = this.opts.initialPitch ?? 0.12;
-      this.dist = this.opts.initialDist ?? 3.35;
+    resetCamera(animate = false) {
+      const goal = {
+        yaw: this.opts.initialYaw ?? -0.45,
+        pitch: this.opts.initialPitch ?? 0.12,
+        dist: this.opts.initialDist ?? 3.35,
+        targetY: this.baseTargetY,
+      };
+      if (animate) {
+        this._startCamAnim(goal);
+      } else {
+        this._camAnim = null;
+        this.yaw = goal.yaw;
+        this.pitch = goal.pitch;
+        this.dist = goal.dist;
+        this.targetY = goal.targetY;
+      }
+      this._emitCameraChange();
+    }
+
+    focusFace(animate = true) {
+      const h = this.mesh?.height || 1.56;
+      this.turntable = false;
+      const goal = {
+        yaw: -0.14,
+        pitch: 0.04,
+        dist: 0.88,
+        targetY: h * 0.855,
+      };
+      if (animate) {
+        this._startCamAnim(goal);
+      } else {
+        this._camAnim = null;
+        this.yaw = goal.yaw;
+        this.pitch = goal.pitch;
+        this.dist = goal.dist;
+        this.targetY = goal.targetY;
+      }
+      this._emitCameraChange();
     }
 
     setMode(modeIndex) {
@@ -565,9 +668,14 @@
 
     _bindMesh(mesh) {
       const gl = this.gl;
+      const prevH = this.mesh?.height || null;
+      const prevFrac = prevH ? this.targetY / prevH : null;
       this.mesh = mesh;
       this.meshName = mesh.mesh;
-      this.targetY = Math.max(0.75, mesh.height * 0.50);
+      this.baseTargetY = Math.max(0.75, mesh.height * 0.50);
+      this.targetY = prevFrac !== null
+        ? Math.max(0.14, Math.min(mesh.height * 0.93, prevFrac * mesh.height))
+        : this.baseTargetY;
       this.lastFrameA = -1;
       this.lastFrameB = -1;
 
@@ -635,7 +743,22 @@
       this._lastTime = now;
 
       if (this.visible && this.mesh && this.seq) {
-        if (this.turntable) this.yaw += dt * this.turntableSpeed;
+        if (this._camAnim) {
+          this._camAnim.elapsed += dt;
+          const t = Math.min(1, this._camAnim.elapsed / this._camAnim.dur);
+          const e = 1 - Math.pow(1 - t, 3);
+          const { from, to } = this._camAnim;
+          this.yaw = from.yaw + (to.yaw - from.yaw) * e;
+          this.pitch = from.pitch + (to.pitch - from.pitch) * e;
+          this.dist = from.dist + (to.dist - from.dist) * e;
+          this.targetY = from.targetY + (to.targetY - from.targetY) * e;
+          if (t >= 1) {
+            this._camAnim = null;
+            this._emitCameraChange();
+          }
+        } else if (this.turntable) {
+          this.yaw += dt * this.turntableSpeed;
+        }
         if (this.playing) {
           this.animCursor += dt * this.seq.fps * this.speed;
           const n = this.seq.frames.length;
@@ -658,7 +781,7 @@
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
       const aspect = this.canvas.width / Math.max(1, this.canvas.height);
-      const proj = mat4Perspective(36 * Math.PI / 180, aspect, 0.1, 30);
+      const proj = mat4Perspective(36 * Math.PI / 180, aspect, 0.05, 30);
       const camX = Math.sin(this.yaw) * Math.cos(this.pitch) * this.dist;
       const camY = this.targetY + Math.sin(this.pitch) * this.dist;
       const camZ = Math.cos(this.yaw) * Math.cos(this.pitch) * this.dist;
