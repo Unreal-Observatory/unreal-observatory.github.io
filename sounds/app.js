@@ -122,7 +122,7 @@
       }
       if (this.currentTrack?.id !== track.id) {
         this.currentTrack = track;
-        this.musicEl.src = track.audio;
+        this.musicEl.src = `${track.audio}?v=3`;
         this.musicEl.playbackRate = this.rate;
         if ('preservesPitch' in this.musicEl) this.musicEl.preservesPitch = false;
       }
@@ -160,7 +160,7 @@
   /* ==================== BOOT ==================== */
   async function init() {
     try {
-      const res = await fetch('data/sounds.json?v=2');
+      const res = await fetch('data/sounds.json?v=3');
       state.data = await res.json();
 
       $('#statTracks').textContent = state.data.stats.tracks;
@@ -398,6 +398,8 @@
     renderTracks();
   }
 
+  const fmtDur = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
   function renderTracks() {
     const q = state.trackQuery;
     const list = state.data.tracks.filter((t) => {
@@ -422,7 +424,7 @@
             <button class="tc-play" data-play-tid="${t.id}" type="button" aria-label="Play ${esc(t.title)}">${active ? '❚❚' : '▶'}</button>
             <div class="tc-info">
               <div class="tc-title">${esc(t.title)}</div>
-              <div class="tc-sub">${esc(t.composer)} · 0:${t.duration} preview</div>
+              <div class="tc-sub">${esc(t.composer)} · ${fmtDur(t.duration)}</div>
             </div>
             <span class="tc-umx" title="Original 1999 Impulse Tracker module size">${esc(t.umx)} · ${t.umxKB} KB</span>
           </div>
@@ -446,6 +448,12 @@
     $('#mpPlayPause').textContent = playing ? '❚❚' : '▶';
     $('#mpTitle').textContent = track.title;
     $('#mpSub').textContent = `${track.composer} · ${track.umx}`;
+    const cur = audio.musicEl.currentTime || 0;
+    const dur = Number.isFinite(audio.musicEl.duration) && audio.musicEl.duration > 0
+      ? audio.musicEl.duration
+      : track.duration;
+    $('#mpTime').textContent = `${fmtDur(cur)} / ${fmtDur(dur)}`;
+    if (cur === 0) $('#mpProgFill').style.width = '0%';
     setNowPlaying(playing ? 'TRACKER MUSIC · PLAYING' : 'TRACKER MUSIC · PAUSED', `${track.title} — ${track.composer}`, playing);
   }
 
@@ -464,8 +472,7 @@
     const dur = audio.musicEl.duration;
     const frac = Math.max(0, Math.min(1, cur / dur));
     $('#mpProgFill').style.width = `${(frac * 100).toFixed(1)}%`;
-    const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-    $('#mpTime').textContent = `${fmt(cur)} / ${fmt(dur)}`;
+    $('#mpTime').textContent = `${fmtDur(cur)} / ${fmtDur(dur)}`;
 
     const card = $(`.track-card[data-tid="${audio.currentTrack.id}"]`);
     if (card) {
