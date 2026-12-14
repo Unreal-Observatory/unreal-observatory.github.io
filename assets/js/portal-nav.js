@@ -1,0 +1,526 @@
+/* bustacell.github.io — Universal Portal Switcher Drawer & ⌘K / ~ Warp Palette
+ * Shared across all public pages. Intentionally excludes unlisted dashboards (/insights, /youtube).
+ * Mention of UT2004 AI Toolkit stays exclusively on /toolkit/.
+ */
+(() => {
+  "use strict";
+
+  const body = document.body;
+  const CURRENT = body.dataset.portalPage || "";
+  const ROOT = (body.dataset.portalRoot !== undefined ? body.dataset.portalRoot : "./");
+
+  const url = (rel) => ROOT + rel;
+
+  const PORTALS = [
+    {
+      id: "toolkit",
+      featured: true,
+      kicker: "FLAGSHIP · CLAUDE CODE × UT99",
+      title: "UT99 AI Toolkit",
+      desc: "Turn .dem replays into beat-synced frag movies, render Blender shorts from game assets, and generate maps from Python code.",
+      href: url("toolkit/"),
+      accent: "#f4b740",
+      keywords: "toolkit ut99 ai claude code frag movie blender mapgen download zip releases",
+    },
+    {
+      id: "home",
+      featured: true,
+      kicker: "PORTAL · OBSERVATORY HUB",
+      title: "bustacell.github.io",
+      desc: "Interactive 3D holographic UT99 stage, playable live lab Bento deck, real .umx audio deck, and Unreal console.",
+      href: url(""),
+      accent: "#52d3ff",
+      keywords: "home portal hub main landing 3d hologram",
+    },
+    {
+      id: "map-atlas",
+      kicker: "01 · 183 ARENAS",
+      title: "Map Atlas",
+      desc: "2D CAD blueprints, WebGL 3D architectural views, bot ReachSpecs, and SVG/PNG exports across UT99 & UT2004.",
+      href: url("map-atlas/"),
+      accent: "#52d3ff",
+      sublinks: [
+        { label: "UT99 · 64", href: url("map-atlas/ut99/"), id: "map-atlas-ut99" },
+        { label: "UT2004 · 119", href: url("map-atlas/ut2004/"), id: "map-atlas-ut2004" },
+      ],
+      keywords: "map atlas blueprint floor plan 3d svg png ut99 ut2004 deck16 face torlan",
+    },
+    {
+      id: "50-caps",
+      kicker: "02 · 150 FLAG RUNS",
+      title: "50 Caps, One Race",
+      desc: "150 verified ComboGib CTF flag captures normalized to t = 0.000 s and raced simultaneously in 3D.",
+      href: url("50-caps-one-race/"),
+      accent: "#f4b740",
+      keywords: "50 caps one race ctf flag w00t bolt duku telemetry 3d eatsleeput",
+    },
+    {
+      id: "bots",
+      kicker: "03 · 67 3D BOTS",
+      title: "UT99 Bot Lab",
+      desc: "All 67 original UT99 characters in real-time WebGL 3D, live Loque vs. Xan Deck16 mind replay, and UnrealScript Brain Lab.",
+      href: url("bots/"),
+      accent: "#ff8c38",
+      keywords: "bots yearbook xan loque brock lauren ddmind deck16 brain lab 3d lodmesh",
+    },
+    {
+      id: "sounds",
+      kicker: "04 · 27 .UMX TRACKS",
+      title: "UT99 Audio Lab",
+      desc: "All 27 original Impulse Tracker soundtracks, Announcer Kill-Streak Sequencer, 5 Voice Packs, Weapon SFX, and Web Audio FFT.",
+      href: url("sounds/"),
+      accent: "#f472b6",
+      keywords: "sounds audio music umx foregone destruction announcer monster kill voice packs fft",
+    },
+    {
+      id: "discords",
+      kicker: "05 · 20 SERVERS",
+      title: "UT99 Discords",
+      desc: "Verified permanent invites to OldUnreal v469, UT99.org, PassionateGaming, PlayUnreal, BunnyTrack, Siege, and more.",
+      href: url("discords/"),
+      accent: "#6c7aff",
+      keywords: "discords community servers oldunreal ut99org bunnytrack siege assault invites",
+    },
+  ];
+
+  const QUICK_JUMPS = [
+    { group: "Direct Jumps", title: "UT99 Map Atlas · CTF-Face (Facing Worlds)", sub: "/map-atlas/ut99/#map=ctf-face", href: url("map-atlas/ut99/#map=ctf-face"), accent: "#52d3ff", keywords: "ctf-face facing worlds sniper towers map" },
+    { group: "Direct Jumps", title: "UT99 Map Atlas · DM-Deck16][", sub: "/map-atlas/ut99/#map=dm-deck16-2", href: url("map-atlas/ut99/#map=dm-deck16-2"), accent: "#52d3ff", keywords: "dm-deck16 deck16 acid pit map" },
+    { group: "Direct Jumps", title: "UT2004 Map Atlas · ONS-Torlan", sub: "/map-atlas/ut2004/#map=ons-torlan", href: url("map-atlas/ut2004/#map=ons-torlan"), accent: "#f4b740", keywords: "ut2004 ons-torlan torlan onslaught" },
+    { group: "Direct Jumps", title: "UT99 AI Toolkit · Latest ZIP Releases", sub: "/toolkit/#releases", href: url("toolkit/#releases"), accent: "#f4b740", keywords: "download zip latest release version" },
+    { group: "Direct Jumps", title: "Audio Lab · Announcer Kill-Streak Lab", sub: "/sounds/#announcer", href: url("sounds/#announcer"), accent: "#f472b6", keywords: "monster kill headshot godlike announcer" },
+    { group: "Direct Jumps", title: "Bot Lab · Loque vs. Xan Mind Replay", sub: "/bots/#mind-replay", href: url("bots/#mind-replay"), accent: "#ff8c38", keywords: "loque xan mind replay ddmind" },
+    { group: "External", title: "UT99 AI Toolkit on GitHub", sub: "github.com/bustacell/ut99-ai-toolkit", href: "https://github.com/bustacell/ut99-ai-toolkit", external: true, accent: "#98a3b8", keywords: "github repo source mit code" },
+    { group: "External", title: "@bustacell YouTube Channel", sub: "AI-directed UT99 films & shorts", href: "https://www.youtube.com/channel/UC4-L5hYz8TsFAzuUN4xvjNg", external: true, accent: "#ff5a48", keywords: "youtube channel videos films shorts" },
+  ];
+
+  const CONSOLE_CMDS = [
+    { group: "UT99 Console (~)", cmd: "play foregone", title: "play foregone", sub: "Play Foregone Destruction (.umx)", accent: "#f472b6", keywords: "music play foregone umx audio" },
+    { group: "UT99 Console (~)", cmd: "play godown", title: "play godown", sub: "Play Go Down (DM-Deck16][ theme)", accent: "#f472b6", keywords: "music play godown deck16" },
+    { group: "UT99 Console (~)", cmd: "play mech8", title: "play mech8", sub: "Play Mechanism Eight (.umx)", accent: "#f472b6", keywords: "music play mech8 mechanism" },
+    { group: "UT99 Console (~)", cmd: "monsterkill", title: "monsterkill", sub: "Fire real UT99 M-M-M-Monster Kill announcer", accent: "#ff5a48", keywords: "easter egg announcer monsterkill" },
+    { group: "UT99 Console (~)", cmd: "headshot", title: "headshot", sub: "Fire real UT99 Headshot announcer", accent: "#ff5a48", keywords: "easter egg announcer headshot" },
+    { group: "UT99 Console (~)", cmd: "shock", title: "shock", sub: "Detonate ASMD Shock Combo SFX", accent: "#52d3ff", keywords: "shock combo sfx easter egg" },
+    { group: "UT99 Console (~)", cmd: "slomo 0.25", title: "slomo 0.25", sub: "Bullet-time 3D orbit & race telemetry (Home)", accent: "#f4b740", keywords: "slomo bullet time slow motion" },
+    { group: "UT99 Console (~)", cmd: "slomo 1", title: "slomo 1", sub: "Restore normal game speed (1.0x)", accent: "#f4b740", keywords: "slomo normal speed reset" },
+    { group: "UT99 Console (~)", cmd: "god", title: "god", sub: "Toggle Godlike HUD mode + announcer", accent: "#f4b740", keywords: "god godlike cheat iamtheone" },
+  ];
+
+  // Build Drawer DOM
+  const drawerOverlay = document.createElement("div");
+  drawerOverlay.className = "pnav-overlay";
+  drawerOverlay.id = "pnavDrawer";
+  drawerOverlay.hidden = true;
+  drawerOverlay.setAttribute("role", "dialog");
+  drawerOverlay.setAttribute("aria-modal", "true");
+  drawerOverlay.setAttribute("aria-label", "bustacell Portal Switcher");
+
+  const isActivePortal = (p) => {
+    if (p.id === CURRENT) return true;
+    if (p.sublinks && p.sublinks.some((s) => s.id === CURRENT)) return true;
+    return false;
+  };
+
+  const renderCard = (p) => {
+    const active = isActivePortal(p);
+    const subHtml = p.sublinks
+      ? `<div class="pnav-subpills">${p.sublinks
+          .map(
+            (s) =>
+              `<a class="pnav-subpill" href="${s.href}"${
+                s.id === CURRENT ? ' style="border-color:#52d3ff;color:#fff;"' : ""
+              }>${s.label} →</a>`
+          )
+          .join("")}</div>`
+      : "";
+    return `
+      <div class="pnav-card${active ? " is-active" : ""}" style="--pnav-accent:${p.accent}">
+        <a href="${p.href}" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;flex:1;">
+          <div class="pnav-card-top">
+            <span class="pnav-card-kicker">${p.kicker}</span>
+            ${active ? '<span class="pnav-pill-here">Active</span>' : ""}
+          </div>
+          <h3 class="pnav-card-title">${p.title}</h3>
+          <p class="pnav-card-desc">${p.desc}</p>
+        </a>
+        ${subHtml}
+      </div>`;
+  };
+
+  const featuredPortals = PORTALS.filter((p) => p.featured);
+  const labPortals = PORTALS.filter((p) => !p.featured);
+
+  drawerOverlay.innerHTML = `
+    <div class="pnav-panel">
+      <div class="pnav-head">
+        <div class="pnav-brand">
+          <span class="pnav-gem" aria-hidden="true"></span>
+          <div>
+            <div class="pnav-brand-title">BUSTACELL // PORTALS</div>
+            <div class="pnav-brand-sub">UNREAL TOURNAMENT × AI ECOSYSTEM</div>
+          </div>
+        </div>
+        <div class="pnav-head-actions">
+          <button type="button" class="pnav-switch-warp" data-pnav-switch-warp>⌘K / ~ Warp Console</button>
+          <button type="button" class="pnav-close" data-pnav-close aria-label="Close portal switcher">×</button>
+        </div>
+      </div>
+      <div class="pnav-scroll">
+        <div>
+          <p class="pnav-sec-label">Flagship &amp; Entry</p>
+          <div class="pnav-featured-row">
+            ${featuredPortals.map(renderCard).join("")}
+          </div>
+        </div>
+        <div>
+          <p class="pnav-sec-label">Interactive Web Labs</p>
+          <div class="pnav-grid">
+            ${labPortals.map(renderCard).join("")}
+          </div>
+        </div>
+      </div>
+      <div class="pnav-foot">
+        <div class="pnav-foot-links">
+          <a href="https://github.com/bustacell/ut99-ai-toolkit" target="_blank" rel="noopener">GitHub · ut99-ai-toolkit ↗</a>
+          <a href="https://www.youtube.com/channel/UC4-L5hYz8TsFAzuUN4xvjNg" target="_blank" rel="noopener">▶ YouTube @bustacell ↗</a>
+        </div>
+        <span>Press ⌘K or ~ anywhere to warp</span>
+      </div>
+    </div>`;
+
+  // Build ⌘K / ~ Warp Palette DOM
+  const warpOverlay = document.createElement("div");
+  warpOverlay.className = "pnav-overlay";
+  warpOverlay.id = "pnavWarp";
+  warpOverlay.hidden = true;
+  warpOverlay.setAttribute("role", "dialog");
+  warpOverlay.setAttribute("aria-modal", "true");
+  warpOverlay.setAttribute("aria-label", "Warp Command Palette and UT99 Console");
+  warpOverlay.innerHTML = `
+    <div class="pnav-warp-panel">
+      <div class="pnav-warp-input-row">
+        <span class="pnav-warp-prompt" aria-hidden="true">&gt;</span>
+        <input type="text" class="pnav-warp-input" id="pnavWarpInput" autocomplete="off" spellcheck="false"
+               placeholder="Warp to any site, map, or run UT99 console cmd (play foregone, slomo 0.25, headshot)…" />
+        <span class="pnav-warp-esc">ESC</span>
+      </div>
+      <ul class="pnav-warp-list" id="pnavWarpList" role="listbox"></ul>
+      <div class="pnav-warp-hint">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Enter</kbd> warp / execute</span>
+        <span>Try: <kbd>play foregone</kbd> · <kbd>slomo 0.25</kbd> · <kbd>monsterkill</kbd></span>
+      </div>
+    </div>`;
+
+  document.body.appendChild(drawerOverlay);
+  document.body.appendChild(warpOverlay);
+
+  const warpInput = warpOverlay.querySelector("#pnavWarpInput");
+  const warpList = warpOverlay.querySelector("#pnavWarpList");
+  let activeTriggers = [];
+  let filteredItems = [];
+  let selectedIdx = 0;
+
+  // Fallback audio player so UT99 console audio commands work from ANY page!
+  let sharedAudio = null;
+  function playFallbackAudio(relPath) {
+    try {
+      const a = new Audio(url(relPath));
+      a.volume = 0.65;
+      a.play().catch(() => {});
+      return a;
+    } catch {
+      return null;
+    }
+  }
+
+  function runConsoleCommand(raw) {
+    const clean = raw.trim().toLowerCase();
+    const evt = new CustomEvent("ut-console-cmd", {
+      detail: { raw: raw.trim(), cmd: clean },
+      cancelable: true,
+    });
+    const handledByPage = !window.dispatchEvent(evt);
+    if (handledByPage) return true;
+
+    // Cross-site navigation console shortcuts ("open map-atlas", "open bots", "open toolkit", etc.)
+    const openMatch = /^open\s+(.+)$/.exec(clean);
+    if (openMatch) {
+      const target = openMatch[1].trim();
+      const mapMap = {
+        "home": url(""),
+        "toolkit": url("toolkit/"),
+        "ut99-ai-toolkit": url("toolkit/"),
+        "map-atlas": url("map-atlas/"),
+        "atlas": url("map-atlas/"),
+        "ut99": url("map-atlas/ut99/"),
+        "ut2004": url("map-atlas/ut2004/"),
+        "race": url("50-caps-one-race/"),
+        "50-caps": url("50-caps-one-race/"),
+        "bots": url("bots/"),
+        "sounds": url("sounds/"),
+        "audio": url("sounds/"),
+        "discords": url("discords/"),
+        "ctf-face": url("map-atlas/ut99/#map=ctf-face"),
+        "face": url("map-atlas/ut99/#map=ctf-face"),
+        "dm-deck16": url("map-atlas/ut99/#map=dm-deck16-2"),
+        "deck16": url("map-atlas/ut99/#map=dm-deck16-2"),
+        "dm-morpheus": url("map-atlas/ut99/#map=dm-morpheus"),
+        "morpheus": url("map-atlas/ut99/#map=dm-morpheus"),
+        "ctf-lavagiant": url("map-atlas/ut99/#map=ctf-lavagiant"),
+        "ons-torlan": url("map-atlas/ut2004/#map=ons-torlan"),
+      };
+      if (mapMap[target]) {
+        window.location.href = mapMap[target];
+        return true;
+      }
+    }
+
+    // Fallback sound commands on sub-sites that don't have the homepage audio engine
+    const sfxMap = {
+      monsterkill: "sounds/audio/announcer/monsterkill.mp3",
+      headshot: "sounds/audio/announcer/headshot.mp3",
+      godlike: "sounds/audio/announcer/godlike.mp3",
+      god: "sounds/audio/announcer/godlike.mp3",
+      iamtheone: "sounds/audio/announcer/godlike.mp3",
+      unstoppable: "sounds/audio/announcer/unstoppable.mp3",
+      firstblood: "sounds/audio/announcer/firstblood.mp3",
+      rampage: "sounds/audio/announcer/rampage.mp3",
+      shock: "sounds/audio/sfx/shock-combo.mp3",
+      redeemer: "sounds/audio/sfx/redeemer-nuke.mp3",
+    };
+    if (sfxMap[clean]) {
+      playFallbackAudio(sfxMap[clean]);
+      return true;
+    }
+    const trackMap = {
+      "play foregone": "sounds/audio/music/foregone.mp3",
+      "play godown": "sounds/audio/music/godown.mp3",
+      "play mech8": "sounds/audio/music/mech8.mp3",
+      "play razor": "sounds/audio/music/razor-ub.mp3",
+      "play skyward": "sounds/audio/music/skyward.mp3",
+    };
+    if (trackMap[clean]) {
+      if (sharedAudio) { sharedAudio.pause(); }
+      sharedAudio = playFallbackAudio(trackMap[clean]);
+      return true;
+    }
+    if (clean === "stop" && sharedAudio) {
+      sharedAudio.pause();
+      sharedAudio = null;
+      return true;
+    }
+    return false;
+  }
+
+  const ALL_WARP_ITEMS = [
+    ...PORTALS.map((p) => ({
+      group: "Portals",
+      title: p.title,
+      sub: p.kicker,
+      href: p.href,
+      accent: p.accent,
+      keywords: p.keywords,
+    })),
+    ...QUICK_JUMPS,
+    ...CONSOLE_CMDS,
+  ];
+
+  function renderWarpList(query) {
+    const q = (query || "").trim().toLowerCase();
+    const tokens = q ? q.split(/\s+/) : [];
+    filteredItems = ALL_WARP_ITEMS.filter((item) => {
+      if (!tokens.length) return true;
+      const hay = `${item.title} ${item.sub || ""} ${item.keywords || ""} ${item.cmd || ""}`.toLowerCase();
+      return tokens.every((t) => hay.includes(t));
+    });
+
+    // If user typed a custom console command like "slomo 0.5" or "open ctf-face", offer direct execution
+    if (q && /^(slomo|play|stop|open|god|iamtheone|headshot|monsterkill|godlike|unstoppable|firstblood|shock|redeemer)\b/.test(q)) {
+      const alreadyExact = filteredItems.some((i) => i.cmd === q);
+      if (!alreadyExact) {
+        filteredItems.unshift({
+          group: "Run UT99 Command",
+          cmd: q,
+          title: `Execute: ${q}`,
+          sub: "Run directly in UT99 console",
+          accent: "#f4b740",
+        });
+      }
+    }
+
+    selectedIdx = Math.min(selectedIdx, Math.max(0, filteredItems.length - 1));
+    if (!filteredItems.length) {
+      warpList.innerHTML = `<li class="pnav-warp-empty">No matches for "${q.replace(/[<>&"]/g, "")}".<br>Try: <b>toolkit</b>, <b>map-atlas</b>, <b>play foregone</b>, <b>slomo 0.25</b>, or <b>headshot</b>.</li>`;
+      return;
+    }
+
+    let lastGroup = "";
+    const html = [];
+    filteredItems.forEach((item, idx) => {
+      if (item.group !== lastGroup) {
+        lastGroup = item.group;
+        html.push(`<li class="pnav-warp-group" aria-hidden="true">${item.group}</li>`);
+      }
+      const badge = item.cmd ? "RUN" : item.external ? "EXT ↗" : "WARP →";
+      html.push(`
+        <li class="pnav-warp-item${idx === selectedIdx ? " is-selected" : ""}" role="option" aria-selected="${idx === selectedIdx}" data-idx="${idx}" style="--item-accent:${item.accent || "#52d3ff"}">
+          <div class="pnav-warp-item-main">
+            <span class="pnav-warp-dot" aria-hidden="true"></span>
+            <div style="min-width:0;">
+              <div class="pnav-warp-title">${item.title}</div>
+              <div class="pnav-warp-sub">${item.sub || ""}</div>
+            </div>
+          </div>
+          <span class="pnav-warp-tag">${badge}</span>
+        </li>`);
+    });
+    warpList.innerHTML = html.join("");
+  }
+
+  function executeWarpItem(item) {
+    if (!item) return;
+    closeAll();
+    if (item.cmd) {
+      runConsoleCommand(item.cmd);
+      return;
+    }
+    if (item.external) {
+      window.open(item.href, "_blank", "noopener");
+      return;
+    }
+    window.location.href = item.href;
+  }
+
+  function setTriggerExpanded(expanded) {
+    activeTriggers.forEach((b) => b.setAttribute("aria-expanded", expanded ? "true" : "false"));
+  }
+
+  function openDrawer() {
+    closeWarp();
+    drawerOverlay.hidden = false;
+    requestAnimationFrame(() => drawerOverlay.classList.add("is-open"));
+    setTriggerExpanded(true);
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeDrawer() {
+    drawerOverlay.classList.remove("is-open");
+    setTriggerExpanded(false);
+    setTimeout(() => {
+      if (!drawerOverlay.classList.contains("is-open")) drawerOverlay.hidden = true;
+    }, 200);
+    if (warpOverlay.hidden) document.body.style.overflow = "";
+  }
+
+  function openWarp(initialText = "") {
+    closeDrawer();
+    warpOverlay.hidden = false;
+    selectedIdx = 0;
+    warpInput.value = initialText;
+    renderWarpList(initialText);
+    requestAnimationFrame(() => {
+      warpOverlay.classList.add("is-open");
+      warpInput.focus();
+    });
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeWarp() {
+    warpOverlay.classList.remove("is-open");
+    setTimeout(() => {
+      if (!warpOverlay.classList.contains("is-open")) warpOverlay.hidden = true;
+    }, 180);
+    if (drawerOverlay.hidden) document.body.style.overflow = "";
+  }
+
+  function closeAll() {
+    closeDrawer();
+    closeWarp();
+    document.body.style.overflow = "";
+  }
+
+  // Event wiring
+  activeTriggers = [...document.querySelectorAll("[data-pnav-open]")];
+  activeTriggers.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (drawerOverlay.classList.contains("is-open")) closeDrawer();
+      else openDrawer();
+    });
+  });
+
+  document.querySelectorAll("[data-pnav-warp]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      openWarp();
+    });
+  });
+
+  drawerOverlay.addEventListener("click", (e) => {
+    if (e.target === drawerOverlay || e.target.closest("[data-pnav-close]")) closeDrawer();
+    if (e.target.closest("[data-pnav-switch-warp]")) openWarp();
+  });
+
+  warpOverlay.addEventListener("click", (e) => {
+    if (e.target === warpOverlay) { closeWarp(); return; }
+    const li = e.target.closest(".pnav-warp-item");
+    if (li) executeWarpItem(filteredItems[Number(li.dataset.idx)]);
+  });
+
+  warpInput.addEventListener("input", () => {
+    selectedIdx = 0;
+    renderWarpList(warpInput.value);
+  });
+
+  warpInput.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (filteredItems.length) {
+        selectedIdx = (selectedIdx + 1) % filteredItems.length;
+        renderWarpList(warpInput.value);
+        warpList.querySelector(".is-selected")?.scrollIntoView({ block: "nearest" });
+      }
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (filteredItems.length) {
+        selectedIdx = (selectedIdx - 1 + filteredItems.length) % filteredItems.length;
+        renderWarpList(warpInput.value);
+        warpList.querySelector(".is-selected")?.scrollIntoView({ block: "nearest" });
+      }
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (filteredItems[selectedIdx]) executeWarpItem(filteredItems[selectedIdx]);
+      else if (warpInput.value.trim()) {
+        closeAll();
+        runConsoleCommand(warpInput.value);
+      }
+    }
+  });
+
+  // Global hotkeys: Ctrl/Cmd+K, ~ / ` (UT99 console!), Escape
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (warpOverlay.classList.contains("is-open")) closeWarp();
+      else openWarp();
+      return;
+    }
+    if (e.key === "Escape") {
+      if (drawerOverlay.classList.contains("is-open") || warpOverlay.classList.contains("is-open")) {
+        e.preventDefault();
+        closeAll();
+      }
+      return;
+    }
+    // Authentic UT99 tilde/backtick console hotkey when not inside an input/editable
+    const tag = (document.activeElement && document.activeElement.tagName) || "";
+    const inField = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || document.activeElement?.isContentEditable;
+    if (!inField && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === "`" || e.key === "~" || e.code === "Backquote")) {
+      e.preventDefault();
+      if (warpOverlay.classList.contains("is-open")) closeWarp();
+      else openWarp();
+    }
+  });
+
+  window.BustacellPortalNav = { openDrawer, openWarp, closeAll, runConsoleCommand };
+})();

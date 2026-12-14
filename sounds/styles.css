@@ -442,11 +442,11 @@ kbd {
 
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 1120px) {
+  .nav-links { display: none; }
   .hero-grid-layout, .streak-grid { grid-template-columns: 1fr; }
   .vp-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
-  .nav-links { display: none; }
   .section-head, .films-grid { grid-template-columns: 1fr; }
   .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tracks-grid { grid-template-columns: 1fr; }
