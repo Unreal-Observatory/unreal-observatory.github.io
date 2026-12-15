@@ -374,6 +374,7 @@
     constructor(canvas, opts = {}) {
       this.canvas = canvas;
       this.opts = opts;
+      this.assetBase = opts.assetBase || '';
       this.gl = canvas.getContext('webgl', {
         alpha: true,
         antialias: true,
@@ -629,7 +630,7 @@
       // Load mesh (cached per class) + skin texture in parallel
       const [meshData] = await Promise.all([
         this._loadMesh(bot.mesh),
-        this._loadTexture(bot.skinImg),
+        this._loadTexture(this.assetBase + bot.skinImg),
       ]);
 
       if (this.meshName !== bot.mesh) {
@@ -639,8 +640,9 @@
     }
 
     async _loadMesh(meshName) {
-      if (MESH_CACHE.has(meshName)) return MESH_CACHE.get(meshName);
-      const p = fetch(`data/meshes/${meshName}.json`).then((r) => {
+      const cacheKey = this.assetBase + meshName;
+      if (MESH_CACHE.has(cacheKey)) return MESH_CACHE.get(cacheKey);
+      const p = fetch(`${this.assetBase}data/meshes/${meshName}.json`).then((r) => {
         if (!r.ok) throw new Error(`Mesh HTTP ${r.status}`);
         return r.json();
       }).then((raw) => {
@@ -651,7 +653,7 @@
         raw._decoded = new Map();
         return raw;
       });
-      MESH_CACHE.set(meshName, p);
+      MESH_CACHE.set(cacheKey, p);
       return p;
     }
 
