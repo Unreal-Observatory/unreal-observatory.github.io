@@ -1,6 +1,5 @@
 /* bustacell.github.io — Universal Portal Switcher Drawer & ⌘K / ~ Warp Palette
  * Shared across all public pages. Intentionally excludes unlisted dashboards (/insights, /youtube).
- * Mention of UT2004 AI Toolkit stays exclusively on /toolkit/.
  */
 (() => {
   "use strict";
@@ -15,9 +14,9 @@
     {
       id: "toolkit",
       featured: true,
-      kicker: "FLAGSHIP · CLAUDE CODE × UT99",
-      title: "UT99 AI Toolkit",
-      desc: "Turn .dem replays into beat-synced frag movies, render Blender shorts from game assets, and generate maps from Python code.",
+      kicker: "UT99 · UT2004 · UT4",
+      title: "Unreal Tournament AI Toolkits",
+      desc: "Explore the flagship UT99 toolkit, build UT2004 maps from photos or walk a new UT4 arena.",
       href: url("toolkit/"),
       accent: "#f4b740",
       keywords: "toolkit ut99 ai claude code frag movie blender mapgen download zip releases",
@@ -90,8 +89,11 @@
     { group: "Direct Jumps", title: "UT2004 Map Atlas · ONS-Torlan", sub: "/map-atlas/ut2004/#map=ons-torlan", href: url("map-atlas/ut2004/#map=ons-torlan"), accent: "#f4b740", keywords: "ut2004 ons-torlan torlan onslaught" },
     { group: "Direct Jumps", title: "UT4 Map Atlas · DM-Outpost23", sub: "/map-atlas/ut4/#map=dm-outpost23", href: url("map-atlas/ut4/#map=dm-outpost23"), accent: "#3ee6a8", keywords: "ut4 ue4 dm-outpost23 outpost23 navmesh" },
     { group: "Direct Jumps", title: "UT4 Map Atlas · CTF-Face", sub: "/map-atlas/ut4/#map=ctf-face", href: url("map-atlas/ut4/#map=ctf-face"), accent: "#3ee6a8", keywords: "ut4 ue4 ctf-face facing worlds" },
+    { group: "Direct Jumps", title: "UT99 AI Toolkit", sub: "/toolkit/ut99/", href: url("toolkit/ut99/"), accent: "#f4b740", keywords: "ut99 toolkit download start maps" },
+    { group: "Direct Jumps", title: "UT2004 AI Toolkit", sub: "/toolkit/ut2004/", href: url("toolkit/ut2004/"), accent: "#52d3ff", keywords: "ut2004 toolkit download start maps" },
+    { group: "Direct Jumps", title: "UT4 AI Toolkit", sub: "/toolkit/ut4/", href: url("toolkit/ut4/"), accent: "#ff7369", keywords: "ut4 toolkit download start maps" },
     { group: "Direct Jumps", title: "Start here · first steps with an AI agent", sub: "/toolkit/#start", href: url("toolkit/#start"), accent: "#f4b740", keywords: "start here beginner newbie getting started install setup how to begin /start claude code" },
-    { group: "Direct Jumps", title: "UT99 AI Toolkit · Latest ZIP Releases", sub: "/toolkit/#releases", href: url("toolkit/#releases"), accent: "#f4b740", keywords: "download zip latest release version" },
+    { group: "Direct Jumps", title: "UT99 AI Toolkit · Latest ZIP Releases", sub: "/toolkit/ut99/#releases", href: url("toolkit/ut99/#releases"), accent: "#f4b740", keywords: "download zip latest release version" },
     { group: "Direct Jumps", title: "Audio Lab · Announcer Kill-Streak Lab", sub: "/sounds/#announcer", href: url("sounds/#announcer"), accent: "#f472b6", keywords: "monster kill headshot godlike announcer" },
     { group: "Direct Jumps", title: "Bot Lab · Loque vs. Xan Mind Replay", sub: "/bots/#mind-replay", href: url("bots/#mind-replay"), accent: "#ff8c38", keywords: "loque xan mind replay ddmind" },
     { group: "External", title: "UT99 AI Toolkit on GitHub", sub: "github.com/bustacell/ut99-ai-toolkit", href: "https://github.com/bustacell/ut99-ai-toolkit", external: true, accent: "#98a3b8", keywords: "github repo source mit code" },
@@ -253,7 +255,9 @@
       const mapMap = {
         "home": url(""),
         "toolkit": url("toolkit/"),
-        "ut99-ai-toolkit": url("toolkit/"),
+        "ut99-ai-toolkit": url("toolkit/ut99/"),
+        "ut2004-ai-toolkit": url("toolkit/ut2004/"),
+        "ut4-ai-toolkit": url("toolkit/ut4/"),
         "map-atlas": url("map-atlas/"),
         "atlas": url("map-atlas/"),
         "ut99": url("map-atlas/ut99/"),
