@@ -90,6 +90,7 @@
     { group: "Direct Jumps", title: "UT2004 Map Atlas · ONS-Torlan", sub: "/map-atlas/ut2004/#map=ons-torlan", href: url("map-atlas/ut2004/#map=ons-torlan"), accent: "#f4b740", keywords: "ut2004 ons-torlan torlan onslaught" },
     { group: "Direct Jumps", title: "UT4 Map Atlas · DM-Outpost23", sub: "/map-atlas/ut4/#map=dm-outpost23", href: url("map-atlas/ut4/#map=dm-outpost23"), accent: "#3ee6a8", keywords: "ut4 ue4 dm-outpost23 outpost23 navmesh" },
     { group: "Direct Jumps", title: "UT4 Map Atlas · CTF-Face", sub: "/map-atlas/ut4/#map=ctf-face", href: url("map-atlas/ut4/#map=ctf-face"), accent: "#3ee6a8", keywords: "ut4 ue4 ctf-face facing worlds" },
+    { group: "Direct Jumps", title: "Start here · first steps with an AI agent", sub: "/toolkit/#start", href: url("toolkit/#start"), accent: "#f4b740", keywords: "start here beginner newbie getting started install setup how to begin /start claude code" },
     { group: "Direct Jumps", title: "UT99 AI Toolkit · Latest ZIP Releases", sub: "/toolkit/#releases", href: url("toolkit/#releases"), accent: "#f4b740", keywords: "download zip latest release version" },
     { group: "Direct Jumps", title: "Audio Lab · Announcer Kill-Streak Lab", sub: "/sounds/#announcer", href: url("sounds/#announcer"), accent: "#f472b6", keywords: "monster kill headshot godlike announcer" },
     { group: "Direct Jumps", title: "Bot Lab · Loque vs. Xan Mind Replay", sub: "/bots/#mind-replay", href: url("bots/#mind-replay"), accent: "#ff8c38", keywords: "loque xan mind replay ddmind" },
