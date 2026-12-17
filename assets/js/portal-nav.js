@@ -14,41 +14,46 @@
     {
       id: "toolkit",
       featured: true,
-      kicker: "UT99 · UT2004 · UT4",
+      kicker: "4 LIVE ERAS · UNREAL & UT3 SOON",
       title: "Unreal Tournament AI Toolkits",
-      desc: "Flagship UT99 production suite, UT2004 photo-to-map & bot filming, and zero-install UT4 3D duel arena forging.",
+      desc: "Flagship UT99 production suite, UT2003 & UT2004 UE2 map/film toolkits, and zero-install UT4 3D arena forging — with Unreal (1998) & UT3 incoming.",
       href: url("toolkit/"),
       accent: "#f4b740",
       sublinks: [
-        { label: "UT99 · Flagship", href: url("toolkit/ut99/"), id: "toolkit-ut99" },
-        { label: "UT2004 · UE2", href: url("toolkit/ut2004/"), id: "toolkit-ut2004" },
-        { label: "UT4 · UE4", href: url("toolkit/ut4/"), id: "toolkit-ut4" },
+        { label: "Unreal · Soon", href: url("toolkit/#horizon"), id: "toolkit-unreal", accent: "#7fe3c8", soon: true },
+        { label: "UT99 · Flagship", href: url("toolkit/ut99/"), id: "toolkit-ut99", accent: "#f4b740" },
+        { label: "UT2003 · NEW", href: url("toolkit/ut2003/"), id: "toolkit-ut2003", accent: "#b57dff" },
+        { label: "UT2004 · UE2", href: url("toolkit/ut2004/"), id: "toolkit-ut2004", accent: "#38b6ff" },
+        { label: "UT3 · Soon", href: url("toolkit/#horizon"), id: "toolkit-ut3", accent: "#ff7b29", soon: true },
+        { label: "UT4 · UE4", href: url("toolkit/ut4/"), id: "toolkit-ut4", accent: "#2ee68a" },
       ],
-      keywords: "toolkit ut99 ut2004 ut4 ai claude code codex frag movie blender mapgen bot-film download zip releases",
+      keywords: "toolkit toolkits ut99 ut2003 ut2004 ut3 ut4 unreal ai claude code codex frag movie blender mapgen bot-film download zip releases",
     },
     {
       id: "home",
       featured: true,
       kicker: "PORTAL · OBSERVATORY HUB",
       title: "bustacell.github.io",
-      desc: "Interactive 3D holographic UT99 stage, playable live lab Bento deck, real .umx audio deck, and Unreal console.",
+      desc: "Interactive 3D holographic Unreal stage, multi-era AI Toolkits, 268-arena blueprint deck, .umx audio observatory, and ~ / ⌘K Commander.",
       href: url(""),
-      accent: "#52d3ff",
-      keywords: "home portal hub main landing 3d hologram",
+      accent: "#38b6ff",
+      keywords: "home portal hub main landing 3d hologram observatory",
     },
     {
       id: "map-atlas",
-      kicker: "01 · 215 ARENAS",
+      kicker: "01 · 268 ARENAS · +2 ERAS SOON",
       title: "Map Atlas",
-      desc: "2D CAD blueprints, WebGL 3D architectural views, bot navigation graphs, and SVG/PNG exports across UT99, UT2004 & UT4.",
+      desc: "2D CAD blueprints, WebGL 3D architectural views, bot navigation graphs, and SVG/PNG exports across UT99, UT2003, UT2004 & UT4.",
       href: url("map-atlas/"),
-      accent: "#52d3ff",
+      accent: "#38b6ff",
       sublinks: [
-        { label: "UT99 · 64", href: url("map-atlas/ut99/"), id: "map-atlas-ut99" },
-        { label: "UT2004 · 119", href: url("map-atlas/ut2004/"), id: "map-atlas-ut2004" },
-        { label: "UT4 · 32", href: url("map-atlas/ut4/"), id: "map-atlas-ut4" },
+        { label: "UT99 · 64", href: url("map-atlas/ut99/"), id: "map-atlas-ut99", accent: "#f4b740" },
+        { label: "UT2003 · 53", href: url("map-atlas/ut2003/"), id: "map-atlas-ut2003", accent: "#b57dff" },
+        { label: "UT2004 · 119", href: url("map-atlas/ut2004/"), id: "map-atlas-ut2004", accent: "#38b6ff" },
+        { label: "UT4 · 32", href: url("map-atlas/ut4/"), id: "map-atlas-ut4", accent: "#2ee68a" },
+        { label: "Unreal & UT3 · Soon", href: url("map-atlas/#horizon"), id: "map-atlas-horizon", accent: "#7fe3c8", soon: true },
       ],
-      keywords: "map atlas blueprint floor plan 3d svg png ut99 ut2004 ut4 deck16 face torlan outpost23 chill flag run",
+      keywords: "map atlas blueprint floor plan 3d svg png ut99 ut2003 ut2004 ut3 ut4 unreal deck16 face asbestos anubis torlan outpost23 chill flag run",
     },
     {
       id: "50-caps",
@@ -89,22 +94,29 @@
   ];
 
   const QUICK_JUMPS = [
-    { group: "Direct Jumps", title: "UT99 Map Atlas · CTF-Face (Facing Worlds)", sub: "/map-atlas/ut99/#map=ctf-face", href: url("map-atlas/ut99/#map=ctf-face"), accent: "#52d3ff", keywords: "ctf-face facing worlds sniper towers map" },
-    { group: "Direct Jumps", title: "UT99 Map Atlas · DM-Deck16][", sub: "/map-atlas/ut99/#map=dm-deck16-2", href: url("map-atlas/ut99/#map=dm-deck16-2"), accent: "#52d3ff", keywords: "dm-deck16 deck16 acid pit map" },
-    { group: "Direct Jumps", title: "UT2004 Map Atlas · ONS-Torlan", sub: "/map-atlas/ut2004/#map=ons-torlan", href: url("map-atlas/ut2004/#map=ons-torlan"), accent: "#f4b740", keywords: "ut2004 ons-torlan torlan onslaught" },
-    { group: "Direct Jumps", title: "UT4 Map Atlas · DM-Outpost23", sub: "/map-atlas/ut4/#map=dm-outpost23", href: url("map-atlas/ut4/#map=dm-outpost23"), accent: "#3ee6a8", keywords: "ut4 ue4 dm-outpost23 outpost23 navmesh" },
-    { group: "Direct Jumps", title: "UT4 Map Atlas · CTF-Face", sub: "/map-atlas/ut4/#map=ctf-face", href: url("map-atlas/ut4/#map=ctf-face"), accent: "#3ee6a8", keywords: "ut4 ue4 ctf-face facing worlds" },
-    { group: "Direct Jumps", title: "UT99 AI Toolkit", sub: "/toolkit/ut99/", href: url("toolkit/ut99/"), accent: "#f4b740", keywords: "ut99 toolkit download start maps frag movie blender" },
-    { group: "Direct Jumps", title: "UT2004 AI Toolkit", sub: "/toolkit/ut2004/", href: url("toolkit/ut2004/"), accent: "#52d3ff", keywords: "ut2004 toolkit download start maps photo bot film" },
-    { group: "Direct Jumps", title: "UT4 AI Toolkit", sub: "/toolkit/ut4/", href: url("toolkit/ut4/"), accent: "#3ee6a8", keywords: "ut4 toolkit download start maps parallax 3d trial" },
+    { group: "Direct Jumps", title: "UT99 Map Atlas · CTF-Face (Facing Worlds)", sub: "/map-atlas/ut99/#map=ctf-face", href: url("map-atlas/ut99/#map=ctf-face"), accent: "#f4b740", keywords: "ut99 ctf-face facing worlds sniper towers map" },
+    { group: "Direct Jumps", title: "UT99 Map Atlas · DM-Deck16][", sub: "/map-atlas/ut99/#map=dm-deck16-2", href: url("map-atlas/ut99/#map=dm-deck16-2"), accent: "#f4b740", keywords: "ut99 dm-deck16 deck16 acid pit map" },
+    { group: "Direct Jumps", title: "UT2003 Map Atlas · DM-Asbestos", sub: "/map-atlas/ut2003/#map=dm-asbestos", href: url("map-atlas/ut2003/#map=dm-asbestos"), accent: "#b57dff", keywords: "ut2003 dm-asbestos asbestos ue2 map" },
+    { group: "Direct Jumps", title: "UT2003 Map Atlas · BR-Anubis", sub: "/map-atlas/ut2003/#map=br-anubis", href: url("map-atlas/ut2003/#map=br-anubis"), accent: "#b57dff", keywords: "ut2003 br-anubis anubis bombing run" },
+    { group: "Direct Jumps", title: "UT2003 Map Atlas · CTF-Face3", sub: "/map-atlas/ut2003/#map=ctf-face3", href: url("map-atlas/ut2003/#map=ctf-face3"), accent: "#b57dff", keywords: "ut2003 ctf-face3 face3 facing worlds" },
+    { group: "Direct Jumps", title: "UT2004 Map Atlas · ONS-Torlan", sub: "/map-atlas/ut2004/#map=ons-torlan", href: url("map-atlas/ut2004/#map=ons-torlan"), accent: "#38b6ff", keywords: "ut2004 ons-torlan torlan onslaught" },
+    { group: "Direct Jumps", title: "UT2004 Map Atlas · DM-Rankin", sub: "/map-atlas/ut2004/#map=dm-rankin", href: url("map-atlas/ut2004/#map=dm-rankin"), accent: "#38b6ff", keywords: "ut2004 dm-rankin rankin duel" },
+    { group: "Direct Jumps", title: "UT4 Map Atlas · DM-Outpost23", sub: "/map-atlas/ut4/#map=dm-outpost23", href: url("map-atlas/ut4/#map=dm-outpost23"), accent: "#2ee68a", keywords: "ut4 ue4 dm-outpost23 outpost23 navmesh" },
+    { group: "Direct Jumps", title: "UT4 Map Atlas · CTF-Face", sub: "/map-atlas/ut4/#map=ctf-face", href: url("map-atlas/ut4/#map=ctf-face"), accent: "#2ee68a", keywords: "ut4 ue4 ctf-face facing worlds" },
+    { group: "Direct Jumps", title: "UT99 AI Toolkit · Flagship", sub: "/toolkit/ut99/", href: url("toolkit/ut99/"), accent: "#f4b740", keywords: "ut99 toolkit download start maps frag movie blender" },
+    { group: "Direct Jumps", title: "UT2003 AI Toolkit · NEW", sub: "/toolkit/ut2003/", href: url("toolkit/ut2003/"), accent: "#b57dff", keywords: "ut2003 toolkit download start maps bot film ue2" },
+    { group: "Direct Jumps", title: "UT2004 AI Toolkit", sub: "/toolkit/ut2004/", href: url("toolkit/ut2004/"), accent: "#38b6ff", keywords: "ut2004 toolkit download start maps photo bot film" },
+    { group: "Direct Jumps", title: "UT4 AI Toolkit", sub: "/toolkit/ut4/", href: url("toolkit/ut4/"), accent: "#2ee68a", keywords: "ut4 toolkit download start maps parallax 3d trial" },
+    { group: "Direct Jumps", title: "Incoming · Unreal (1998) & UT3 Roadmap", sub: "/toolkit/#horizon", href: url("toolkit/#horizon"), accent: "#7fe3c8", keywords: "unreal 1998 gold na pali ut3 black incoming coming soon roadmap" },
     { group: "Direct Jumps", title: "Start here · first steps with an AI agent", sub: "/toolkit/#start", href: url("toolkit/#start"), accent: "#f4b740", keywords: "start here beginner newbie getting started install setup how to begin /start claude code" },
     { group: "Direct Jumps", title: "UT99 AI Toolkit · Latest ZIP Releases", sub: "/toolkit/ut99/#releases", href: url("toolkit/ut99/#releases"), accent: "#f4b740", keywords: "download zip latest release version" },
     { group: "Direct Jumps", title: "Audio Lab · Announcer Kill-Streak Lab", sub: "/sounds/#announcer", href: url("sounds/#announcer"), accent: "#f472b6", keywords: "monster kill headshot godlike announcer" },
     { group: "Direct Jumps", title: "Bot Lab · Loque vs. Xan Mind Replay", sub: "/bots/#mind-replay", href: url("bots/#mind-replay"), accent: "#ff8c38", keywords: "loque xan mind replay ddmind" },
     { group: "External", title: "UT99 AI Toolkit on GitHub", sub: "github.com/bustacell/ut99-ai-toolkit", href: "https://github.com/bustacell/ut99-ai-toolkit", external: true, accent: "#f4b740", keywords: "github repo source mit code ut99" },
-    { group: "External", title: "UT2004 AI Toolkit on GitHub", sub: "github.com/bustacell/ut2004-ai-toolkit", href: "https://github.com/bustacell/ut2004-ai-toolkit", external: true, accent: "#52d3ff", keywords: "github repo source mit code ut2004" },
-    { group: "External", title: "UT4 AI Toolkit on GitHub", sub: "github.com/bustacell/ut4-ai-toolkit", href: "https://github.com/bustacell/ut4-ai-toolkit", external: true, accent: "#3ee6a8", keywords: "github repo source mit code ut4" },
-    { group: "External", title: "@bustacell YouTube Channel", sub: "AI-directed UT99 films & shorts", href: "https://www.youtube.com/channel/UC4-L5hYz8TsFAzuUN4xvjNg", external: true, accent: "#ff5a48", keywords: "youtube channel videos films shorts" },
+    { group: "External", title: "UT2003 AI Toolkit on GitHub", sub: "github.com/bustacell/ut2003-ai-toolkit", href: "https://github.com/bustacell/ut2003-ai-toolkit", external: true, accent: "#b57dff", keywords: "github repo source mit code ut2003" },
+    { group: "External", title: "UT2004 AI Toolkit on GitHub", sub: "github.com/bustacell/ut2004-ai-toolkit", href: "https://github.com/bustacell/ut2004-ai-toolkit", external: true, accent: "#38b6ff", keywords: "github repo source mit code ut2004" },
+    { group: "External", title: "UT4 AI Toolkit on GitHub", sub: "github.com/bustacell/ut4-ai-toolkit", href: "https://github.com/bustacell/ut4-ai-toolkit", external: true, accent: "#2ee68a", keywords: "github repo source mit code ut4" },
+    { group: "External", title: "@bustacell YouTube Channel", sub: "AI-directed Unreal films & shorts", href: "https://www.youtube.com/channel/UC4-L5hYz8TsFAzuUN4xvjNg", external: true, accent: "#ff5a48", keywords: "youtube channel videos films shorts" },
   ];
 
   const CONSOLE_CMDS = [
@@ -140,9 +152,9 @@
       ? `<div class="pnav-subpills">${p.sublinks
           .map(
             (s) =>
-              `<a class="pnav-subpill" href="${s.href}"${
-                s.id === CURRENT ? ' style="border-color:#52d3ff;color:#fff;"' : ""
-              }>${s.label} →</a>`
+              `<a class="pnav-subpill${s.soon ? " is-soon" : ""}" href="${s.href}" style="--sub-accent:${s.accent || p.accent};${
+                s.id === CURRENT ? "border-color:#fff;color:#fff;" : ""
+              }"><i aria-hidden="true"></i>${s.label}${s.soon ? "" : " →"}</a>`
           )
           .join("")}</div>`
       : "";
@@ -194,7 +206,8 @@
       </div>
       <div class="pnav-foot">
         <div class="pnav-foot-links">
-          <a href="https://github.com/bustacell/ut99-ai-toolkit" target="_blank" rel="noopener">GitHub · ut99-ai-toolkit ↗</a>
+          <a href="${url("toolkit/")}">All AI Toolkits</a>
+          <a href="https://github.com/bustacell" target="_blank" rel="noopener">GitHub @bustacell ↗</a>
           <a href="https://www.youtube.com/channel/UC4-L5hYz8TsFAzuUN4xvjNg" target="_blank" rel="noopener">▶ YouTube @bustacell ↗</a>
         </div>
         <span>Press ⌘K or ~ anywhere to warp</span>
@@ -214,7 +227,7 @@
       <div class="pnav-warp-input-row">
         <span class="pnav-warp-prompt" aria-hidden="true">&gt;</span>
         <input type="text" class="pnav-warp-input" id="pnavWarpInput" autocomplete="off" spellcheck="false"
-               placeholder="Warp to any site, map, or run UT99 console cmd (play foregone, slomo 0.25, headshot)…" />
+               placeholder="Warp to any era (ut99, ut2003, ut2004, ut4), map, or Unreal console cmd (play foregone, slomo 0.25)…" />
         <span class="pnav-warp-esc">ESC</span>
       </div>
       <ul class="pnav-warp-list" id="pnavWarpList" role="listbox"></ul>
@@ -262,12 +275,18 @@
       const mapMap = {
         "home": url(""),
         "toolkit": url("toolkit/"),
+        "toolkits": url("toolkit/"),
+        "start": url("toolkit/#start"),
+        "unreal": url("toolkit/#horizon"),
+        "ut3": url("toolkit/#horizon"),
         "ut99-ai-toolkit": url("toolkit/ut99/"),
+        "ut2003-ai-toolkit": url("toolkit/ut2003/"),
         "ut2004-ai-toolkit": url("toolkit/ut2004/"),
         "ut4-ai-toolkit": url("toolkit/ut4/"),
         "map-atlas": url("map-atlas/"),
         "atlas": url("map-atlas/"),
         "ut99": url("map-atlas/ut99/"),
+        "ut2003": url("map-atlas/ut2003/"),
         "ut2004": url("map-atlas/ut2004/"),
         "ut4": url("map-atlas/ut4/"),
         "race": url("50-caps-one-race/"),
@@ -283,7 +302,19 @@
         "dm-morpheus": url("map-atlas/ut99/#map=dm-morpheus"),
         "morpheus": url("map-atlas/ut99/#map=dm-morpheus"),
         "ctf-lavagiant": url("map-atlas/ut99/#map=ctf-lavagiant"),
+        "dm-asbestos": url("map-atlas/ut2003/#map=dm-asbestos"),
+        "asbestos": url("map-atlas/ut2003/#map=dm-asbestos"),
+        "br-anubis": url("map-atlas/ut2003/#map=br-anubis"),
+        "anubis": url("map-atlas/ut2003/#map=br-anubis"),
+        "ctf-face3": url("map-atlas/ut2003/#map=ctf-face3"),
+        "face3": url("map-atlas/ut2003/#map=ctf-face3"),
         "ons-torlan": url("map-atlas/ut2004/#map=ons-torlan"),
+        "torlan": url("map-atlas/ut2004/#map=ons-torlan"),
+        "dm-rankin": url("map-atlas/ut2004/#map=dm-rankin"),
+        "rankin": url("map-atlas/ut2004/#map=dm-rankin"),
+        "dm-outpost23": url("map-atlas/ut4/#map=dm-outpost23"),
+        "outpost23": url("map-atlas/ut4/#map=dm-outpost23"),
+        "dm-chill": url("map-atlas/ut4/#map=dm-chill"),
       };
       if (mapMap[target]) {
         window.location.href = mapMap[target];
@@ -366,7 +397,7 @@
 
     selectedIdx = Math.min(selectedIdx, Math.max(0, filteredItems.length - 1));
     if (!filteredItems.length) {
-      warpList.innerHTML = `<li class="pnav-warp-empty">No matches for "${q.replace(/[<>&"]/g, "")}".<br>Try: <b>toolkit</b>, <b>map-atlas</b>, <b>play foregone</b>, <b>slomo 0.25</b>, or <b>headshot</b>.</li>`;
+      warpList.innerHTML = `<li class="pnav-warp-empty">No matches for "${q.replace(/[<>&"]/g, "")}".<br>Try: <b>ut2003</b>, <b>ut2004</b>, <b>ut4</b>, <b>toolkit</b>, <b>map-atlas</b>, <b>play foregone</b>, or <b>headshot</b>.</li>`;
       return;
     }
 
