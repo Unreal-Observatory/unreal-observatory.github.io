@@ -1,0 +1,132 @@
+{
+  "labs": [
+    {
+      "kind": "ue2-dodge",
+      "tag": "BOT.UC \u00b7 DODGE() & ADRENALINE COMBOS",
+      "title": "UE2 Dodge, Double-Jump & Adrenaline Lab",
+      "desc": "Unreal Engine 2 overhauled bot movement with double-jumping, wall-dodging, and 100-Adrenaline combos (Speed, Booster, Berserk, Invisibility) gated directly by <code>Skill</code> and <code>StrafingAbility</code>.",
+      "formula": "DodgeProb = clamp(Skill * 0.11 + StrafingAbility * 0.35 + Jumpiness * 0.20)",
+      "sliders": [
+        {
+          "key": "skill",
+          "label": "Bot Skill (0=Novice \u2026 7=Godlike)",
+          "min": 0,
+          "max": 7,
+          "step": 0.5,
+          "value": 5.0,
+          "decimals": 1
+        },
+        {
+          "key": "strafe",
+          "label": ".upl StrafingAbility (-1 \u2026 +1)",
+          "min": -1.0,
+          "max": 1.0,
+          "step": 0.1,
+          "value": 0.5,
+          "decimals": 1
+        },
+        {
+          "key": "jump",
+          "label": ".upl Jumpiness (0 \u2026 +1)",
+          "min": 0.0,
+          "max": 1.0,
+          "step": 0.1,
+          "value": 0.4,
+          "decimals": 1
+        }
+      ]
+    },
+    {
+      "kind": "ue2-aim",
+      "tag": "BOT.UC \u00b7 ADJUSTAIM() & UPL ACCURACY",
+      "title": "Hitscan Spread & Reaction Window Lab",
+      "desc": "Every bot's <code>.upl</code> profile injects <code>Accuracy</code> and <code>ReactionTime</code> offsets into <code>Bot.AdjustAim()</code>, separating elite snipers like Malcolm and ClanLord from brawlers.",
+      "formula": "SpreadDeg = max(0.4, (7 - Skill) * 1.15 - Accuracy * 2.2) \u00b7 ReactMs = 420 - 42*Skill - 95*Reaction",
+      "sliders": [
+        {
+          "key": "skill",
+          "label": "Bot Skill (0=Novice \u2026 7=Godlike)",
+          "min": 0,
+          "max": 7,
+          "step": 0.5,
+          "value": 5.5,
+          "decimals": 1
+        },
+        {
+          "key": "acc",
+          "label": ".upl Accuracy (-1 \u2026 +1)",
+          "min": -1.0,
+          "max": 1.0,
+          "step": 0.1,
+          "value": 0.6,
+          "decimals": 1
+        },
+        {
+          "key": "react",
+          "label": ".upl ReactionTime (-1 \u2026 +1)",
+          "min": -1.0,
+          "max": 1.0,
+          "step": 0.1,
+          "value": 0.3,
+          "decimals": 1
+        }
+      ]
+    }
+  ],
+  "fsm": [
+    {
+      "id": "SquadAI.AssignSquadResponsibility",
+      "badge": "SQUAD",
+      "tag": "UNREALGAME.SQUADAI \u00b7 TEAM ORDERS",
+      "desc": "UE2 introduced a dedicated SquadAI commander layer above individual bots \u2014 dynamically assigning roles across Bombing Run, CTF, Double Domination.",
+      "trigger": "Every tick when bot evaluates team objective priority vs personal combat.",
+      "behavior": "Scores objectives by Tactics stat: high-Tactics bots defend weakened PowerCores, escort Bomb carriers, and chain Link Gun beams.",
+      "counter": "Kill the squad's high-Tactics carrier or Link-healer first to force a full SquadAI re-assignment cycle."
+    },
+    {
+      "id": "TacticalMove + WallDodge",
+      "badge": "DODGE",
+      "tag": "BOT.UC \u00b7 UE2 MOVEMENT",
+      "desc": "Mid-duel lateral strafing combined with UE2's iconic double-jump and wall-dodge bursts triggered by incoming projectile warnings.",
+      "trigger": "Enemy fires Rocket/Flak/Shock Core or closes distance while StrafingAbility is high.",
+      "behavior": "Executes Dodge() perpendicular to projectile vector and chains a mid-air second jump to break splash damage.",
+      "counter": "Track their landing arc \u2014 after a double-jump dodge, UE2 bots have a predictable ~0.4s ground recovery window."
+    },
+    {
+      "id": "Adrenaline Combo Trigger",
+      "badge": "COMBO",
+      "tag": "XPAWN \u00b7 100 ADRENALINE",
+      "desc": "Once a bot collects pills or frags to reach 100 Adrenaline, Skill >= 2 bots trigger Speed, Booster (Regen), Berserk, or Invisible combos based on health and role.",
+      "trigger": "Controller.Adrenaline >= 100 and Skill >= 2.0.",
+      "behavior": "Hurt bots trigger Booster; flag/bomb runners trigger Speed; high-Aggression duelists trigger Berserk.",
+      "counter": "Deny adrenaline pills along map trim paths and listen for the combo activation chime."
+    },
+    {
+      "id": "Translocator & JumpPad Routing",
+      "badge": "NAV",
+      "tag": "REACHSEC \u00b7 TRANSLOCATOR",
+      "desc": "Bots inspect ReachSpec flags on every navigation edge to fire Translocator beacons across vertical gaps and ride JumpPads cleanly.",
+      "trigger": "FindPathToward() returns a R_SPECIAL or vertical ReachSpec with Translocator available.",
+      "behavior": "Aims beacon arc using physics velocity solve, waits for landing confirmation, and teleports immediately.",
+      "counter": "Shoot their glowing Translocator disc mid-flight to trigger a telefrag/disruption penalty."
+    },
+    {
+      "id": "BombingRunSquadAI",
+      "badge": "MODE AI",
+      "tag": "BOMBING RUN PASSING",
+      "desc": "UT2003's BombingRunSquadAI coordinates forward passes, hoop-jump scoring runs, and carrier escorts.",
+      "trigger": "Friendly bot secures the Bomb in BR-Anubis / BR-TwinTombs.",
+      "behavior": "Throws forward passes to open teammates when threatened and dives through the scoring hoop for 7 points.",
+      "counter": "Intercept the passing lane ahead of the carrier rather than chasing behind them."
+    },
+    {
+      "id": "Retreating / StakeOut",
+      "badge": "FEAR",
+      "tag": "BOT.UC \u00b7 SELF-PRESERVATION",
+      "desc": "When Enemy weapon/HP advantage exceeds Aggressiveness + CombatStyle, the bot breaks off toward Health Kegs or Shield Packs while firing covering shots.",
+      "trigger": "RelativeStrength() exceeds courage threshold or Health < 35.",
+      "behavior": "Faces enemy while backpedaling to nearest InventorySpot, or camps an ambush corner in StakeOut.",
+      "counter": "Cut off the nearest Super Shield or Big Keg route \u2014 UE2 bots route deterministically to highest Desirability pickups."
+    }
+  ]
+}

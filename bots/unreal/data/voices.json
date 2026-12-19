@@ -1,0 +1,352 @@
+{
+  "packs": [
+    {
+      "id": "male",
+      "label": "Human Male (Unreal)",
+      "lines": [
+        {
+          "id": "male-0",
+          "label": "Combat vocalization",
+          "text": "Combat vocalization",
+          "audio": "audio/male-0.mp3"
+        },
+        {
+          "id": "male-1",
+          "label": "Battle grunt",
+          "text": "Battle grunt",
+          "audio": "audio/male-1.mp3"
+        },
+        {
+          "id": "male-2",
+          "label": "Vault / dodge effort",
+          "text": "Vault / dodge effort",
+          "audio": "audio/male-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "female",
+      "label": "Human Female (Unreal)",
+      "lines": [
+        {
+          "id": "female-0",
+          "label": "Combat vocalization",
+          "text": "Combat vocalization",
+          "audio": "audio/female-0.mp3"
+        },
+        {
+          "id": "female-2",
+          "label": "Vault effort",
+          "text": "Vault effort",
+          "audio": "audio/female-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "skaarj",
+      "label": "Skaarj Warrior",
+      "lines": [
+        {
+          "id": "skaarj-0",
+          "label": "Skaarj hunting hiss",
+          "text": "Skaarj hunting hiss",
+          "audio": "audio/skaarj-0.mp3"
+        },
+        {
+          "id": "skaarj-3",
+          "label": "Skaarj leap",
+          "text": "Skaarj leap",
+          "audio": "audio/skaarj-3.mp3"
+        }
+      ]
+    },
+    {
+      "id": "queen",
+      "label": "Skaarj Queen",
+      "lines": [
+        {
+          "id": "queen-0",
+          "label": "Queen shriek!",
+          "text": "Queen shriek!",
+          "audio": "audio/queen-0.mp3"
+        },
+        {
+          "id": "queen-1",
+          "label": "Hive command roar",
+          "text": "Hive command roar",
+          "audio": "audio/queen-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "brute",
+      "label": "Brute / Behemoth",
+      "lines": [
+        {
+          "id": "brute-2",
+          "label": "Armored grunt",
+          "text": "Armored grunt",
+          "audio": "audio/brute-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "krall",
+      "label": "Krall",
+      "lines": [
+        {
+          "id": "krall-0",
+          "label": "Krall war chant!",
+          "text": "Krall war chant!",
+          "audio": "audio/krall-0.mp3"
+        },
+        {
+          "id": "krall-1",
+          "label": "Staff strike hiss",
+          "text": "Staff strike hiss",
+          "audio": "audio/krall-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "mercenary",
+      "label": "Mercenary",
+      "lines": [
+        {
+          "id": "mercenary-0",
+          "label": "Mercenary radio bark",
+          "text": "Mercenary radio bark",
+          "audio": "audio/mercenary-0.mp3"
+        },
+        {
+          "id": "mercenary-1",
+          "label": "Armored comm chatter",
+          "text": "Armored comm chatter",
+          "audio": "audio/mercenary-1.mp3"
+        },
+        {
+          "id": "mercenary-2",
+          "label": "Suit decompression",
+          "text": "Suit decompression",
+          "audio": "audio/mercenary-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "titan",
+      "label": "Titan",
+      "lines": [
+        {
+          "id": "titan-0",
+          "label": "Titan earth-shaking roar",
+          "text": "Titan earth-shaking roar!",
+          "audio": "audio/titan-0.mp3"
+        },
+        {
+          "id": "titan-1",
+          "label": "Colossal slam",
+          "text": "Colossal slam",
+          "audio": "audio/titan-1.mp3"
+        },
+        {
+          "id": "titan-2",
+          "label": "Titan bellow",
+          "text": "Titan bellow",
+          "audio": "audio/titan-2.mp3"
+        },
+        {
+          "id": "titan-3",
+          "label": "Seismic footstep",
+          "text": "Seismic footstep",
+          "audio": "audio/titan-3.mp3"
+        }
+      ]
+    },
+    {
+      "id": "warlord",
+      "label": "Warlord",
+      "lines": [
+        {
+          "id": "warlord-0",
+          "label": "Warlord demonic laugh!",
+          "text": "Warlord demonic laugh!",
+          "audio": "audio/warlord-0.mp3"
+        },
+        {
+          "id": "warlord-1",
+          "label": "Warlord threat roar",
+          "text": "Warlord threat roar",
+          "audio": "audio/warlord-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "gasbag",
+      "label": "Gasbag",
+      "lines": [
+        {
+          "id": "gasbag-0",
+          "label": "Gasbag belch attack",
+          "text": "Gasbag belch attack",
+          "audio": "audio/gasbag-0.mp3"
+        },
+        {
+          "id": "gasbag-1",
+          "label": "Gasbag groan",
+          "text": "Gasbag groan",
+          "audio": "audio/gasbag-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "pupae",
+      "label": "Skaarj Pupae",
+      "lines": [
+        {
+          "id": "pupae-0",
+          "label": "Pupae hiss",
+          "text": "Pupae hiss",
+          "audio": "audio/pupae-0.mp3"
+        },
+        {
+          "id": "pupae-1",
+          "label": "Pupae ambush shriek",
+          "text": "Pupae ambush shriek",
+          "audio": "audio/pupae-1.mp3"
+        },
+        {
+          "id": "pupae-2",
+          "label": "Chitinous scuttle",
+          "text": "Chitinous scuttle",
+          "audio": "audio/pupae-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "manta",
+      "label": "Manta",
+      "lines": [
+        {
+          "id": "manta-0",
+          "label": "Manta wing cry",
+          "text": "Manta wing cry",
+          "audio": "audio/manta-0.mp3"
+        },
+        {
+          "id": "manta-1",
+          "label": "Manta screech",
+          "text": "Manta screech",
+          "audio": "audio/manta-1.mp3"
+        },
+        {
+          "id": "manta-2",
+          "label": "Manta hiss",
+          "text": "Manta hiss",
+          "audio": "audio/manta-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "nali",
+      "label": "Nali",
+      "lines": [
+        {
+          "id": "nali-0",
+          "label": "Nali greeting call",
+          "text": "Nali greeting call",
+          "audio": "audio/nali-0.mp3"
+        },
+        {
+          "id": "nali-1",
+          "label": "Nali prayer sigh",
+          "text": "Nali prayer sigh",
+          "audio": "audio/nali-1.mp3"
+        },
+        {
+          "id": "nali-2",
+          "label": "Nali lament",
+          "text": "Nali lament",
+          "audio": "audio/nali-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "cow",
+      "label": "Nali Cow",
+      "lines": [
+        {
+          "id": "cow-0",
+          "label": "Nali Cow moo",
+          "text": "Nali Cow moo",
+          "audio": "audio/cow-0.mp3"
+        },
+        {
+          "id": "cow-1",
+          "label": "Na Pali herd call",
+          "text": "Na Pali herd call",
+          "audio": "audio/cow-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "squid",
+      "label": "Devilfish",
+      "lines": [
+        {
+          "id": "squid-0",
+          "label": "Devilfish snap",
+          "text": "Devilfish snap",
+          "audio": "audio/squid-0.mp3"
+        }
+      ]
+    },
+    {
+      "id": "marine",
+      "label": "UMS Space Marine (RTNP)",
+      "lines": [
+        {
+          "id": "marine-0",
+          "label": "UMS Marine combat call",
+          "text": "UMS Marine combat call",
+          "audio": "audio/marine-0.mp3"
+        },
+        {
+          "id": "marine-1",
+          "label": "Target locked!",
+          "text": "Target locked!",
+          "audio": "audio/marine-1.mp3"
+        },
+        {
+          "id": "marine-2",
+          "label": "Hostile sighted!",
+          "text": "Hostile sighted!",
+          "audio": "audio/marine-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "spinner",
+      "label": "Spinner / Predator (RTNP)",
+      "lines": [
+        {
+          "id": "spinner-0",
+          "label": "Alien ambush hiss",
+          "text": "Alien ambush hiss",
+          "audio": "audio/spinner-0.mp3"
+        },
+        {
+          "id": "spinner-1",
+          "label": "Mandible snap",
+          "text": "Mandible snap",
+          "audio": "audio/spinner-1.mp3"
+        },
+        {
+          "id": "spinner-2",
+          "label": "Chitin shriek",
+          "text": "Chitin shriek",
+          "audio": "audio/spinner-2.mp3"
+        }
+      ]
+    }
+  ]
+}

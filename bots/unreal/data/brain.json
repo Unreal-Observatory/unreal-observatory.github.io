@@ -1,0 +1,142 @@
+{
+  "labs": [
+    {
+      "kind": "unreal-attitude",
+      "tag": "SCRIPTEDPAWN.UC \u00b7 ATTITUDETO() & SEEPLAYER()",
+      "title": "ScriptedPawn Perception & Courage Test",
+      "desc": "Unreal (1998) pioneered sensory AI: every creature evaluates <code>SightRadius</code>, <code>HearingThreshold</code>, and <code>Aggressiveness</code> against remaining health to decide whether to attack or flee.",
+      "formula": "if (Dist <= SightRadius) -> (HealthPct < 0.28 - Aggressiveness * 0.22) ? FEAR : HATE",
+      "sliders": [
+        {
+          "key": "dist",
+          "label": "Target Distance (uu)",
+          "min": 200,
+          "max": 3800,
+          "step": 100,
+          "value": 1400,
+          "unit": " uu"
+        },
+        {
+          "key": "sight",
+          "label": "Pawn SightRadius (uu)",
+          "min": 1000,
+          "max": 4000,
+          "step": 100,
+          "value": 2500,
+          "unit": " uu"
+        },
+        {
+          "key": "aggr",
+          "label": "Aggressiveness (0=Nali \u00b7 0.96=Queen)",
+          "min": 0.0,
+          "max": 1.0,
+          "step": 0.02,
+          "value": 0.7,
+          "decimals": 2
+        },
+        {
+          "key": "hp",
+          "label": "Remaining Health (%)",
+          "min": 5,
+          "max": 100,
+          "step": 5,
+          "value": 45,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "kind": "unreal-fire",
+      "tag": "SCRIPTEDPAWN.UC \u00b7 TIMEBETWEENATTACKS & PROJECTILE LEAD",
+      "title": "Skaarj Cadence & Lead-Aim Simulator",
+      "desc": "Unlike static 1990s shooters, Unreal creatures scale their firing cadence and predictive projectile lead angle dynamically with difficulty <code>Skill</code> (0 = Easy \u2026 3 = Unreal).",
+      "formula": "EffectiveDelay = TimeBetweenAttacks * (1.25 - 0.25 * Skill)",
+      "sliders": [
+        {
+          "key": "skill",
+          "label": "Campaign Difficulty (0=Easy \u2026 3=Unreal)",
+          "min": 0,
+          "max": 3,
+          "step": 0.5,
+          "value": 2.0,
+          "decimals": 1
+        },
+        {
+          "key": "tba",
+          "label": "Base TimeBetweenAttacks (s)",
+          "min": 0.4,
+          "max": 2.5,
+          "step": 0.1,
+          "value": 1.0,
+          "unit": " s",
+          "decimals": 1
+        },
+        {
+          "key": "lead",
+          "label": "bLeadTarget Capability (0..1)",
+          "min": 0.0,
+          "max": 1.0,
+          "step": 0.1,
+          "value": 0.8,
+          "decimals": 1
+        }
+      ]
+    }
+  ],
+  "fsm": [
+    {
+      "id": "Waiting / Ambushing",
+      "badge": "IDLE",
+      "tag": "SCRIPTEDPAWN \u00b7 SENSORY SLEEP",
+      "desc": "Default idle state on Na Pali before Prisoner 849 enters SightRadius or triggers a HearNoise() alert. Ambush Skaarj wait silently behind dark alcoves or triggers.",
+      "trigger": "Level start, or AlarmTag / PatrolPoint reached with no Enemy.",
+      "behavior": "Plays Breath / Chewing / Dice animations at low CPU cost while polling SeePlayer() and HearNoise().",
+      "counter": "Listen for ambient growls and use Dispersion Pistol light or sound discipline before stepping into triggers."
+    },
+    {
+      "id": "Acquisition",
+      "badge": "ALERT",
+      "tag": "SEEPLAYER() \u00b7 TARGET LOCK",
+      "desc": "Brief reaction beat when a creature detects an intruder. Skaarj roar, Brutes cock their wrist rockets, and Krall raise their staves.",
+      "trigger": "SeePlayer(), HearNoise(), or TakeDamage() from an unseen attacker.",
+      "behavior": "Turns toward Enemy, plays ChallengeSound, alerts nearby TeamTag allies, and evaluates AttitudeTo().",
+      "counter": "Landing a headshot or Eightball volley during the Challenge animation interrupts their first attack cycle."
+    },
+    {
+      "id": "TacticalMove",
+      "badge": "DODGE",
+      "tag": "STRAFE \u00b7 PROJECTILE EVASION",
+      "desc": "The state that stunned 1998 players: Skaarj Warriors sidestep, roll, and leap laterally the instant they detect incoming rockets or ASMD beams.",
+      "trigger": "Active combat with bCanStrafe=True and Enemy aiming directly at the pawn.",
+      "behavior": "Computes perpendicular MoveTarget vectors using PickWallAdjust() and jumps sideways to break projectile lead.",
+      "counter": "Aim at their landing spot with Flak/Eightball splash or force them into narrow corridors where lateral room vanishes."
+    },
+    {
+      "id": "Charging",
+      "badge": "MELEE",
+      "tag": "AGGRESSION \u00b7 CLAW LUNGE",
+      "desc": "Full-speed pursuit straight toward the player to deliver devastating close-range claw swipes, bites, or Titan slams.",
+      "trigger": "High Aggressiveness, close distance, or Berserker frenzy.",
+      "behavior": "Sprints along NavMesh / direct LOS, leaping over gaps and executing lunging melee combos upon reaching MeleeRange.",
+      "counter": "Backpedal while firing Stinger/Minigun stagger hits or drop a GES BioRifle puddle directly at your feet."
+    },
+    {
+      "id": "RangedAttack",
+      "badge": "FIRE",
+      "tag": "PROJECTILE \u00b7 LEAD TARGET",
+      "desc": "Fires energy bolts, rockets, acid globs, or Titan boulders \u2014 leading moving players on higher Skill levels.",
+      "trigger": "Clear line of fire beyond MeleeRange and TimeBetweenAttacks elapsed.",
+      "behavior": "Calculates target velocity intercept vector when bLeadTarget=True, then executes firing animation.",
+      "counter": "Reverse strafe direction right as the projectile leaves the enemy's hand \u2014 lead aim predicts constant velocity."
+    },
+    {
+      "id": "Retreating / StakeOut",
+      "badge": "FEAR",
+      "tag": "SELF-PRESERVATION \u00b7 COVER",
+      "desc": "When Attitude flips to ATTITUDE_Fear (low HP or Nali civilians) or Enemy breaks LOS, the pawn either flees toward cover or holds a StakeOut firing lane.",
+      "trigger": "Low health relative to Aggressiveness, or Enemy ducking behind architecture.",
+      "behavior": "Nali cringe and flee; Skaarj & Mercenaries activate shields, retreat around corners, and watch LastSeenPos.",
+      "counter": "Flush StakeOut pawns with bounced Flak shells or Razorjack ricochets around the doorway."
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "packs": [
+    {
+      "id": "reaper",
+      "label": "Reaper (Ronin)",
+      "lines": [
+        {
+          "id": "reaper-0",
+          "label": "And Stay Down!",
+          "text": "And Stay Down!",
+          "audio": "audio/reaper-0.mp3"
+        },
+        {
+          "id": "reaper-1",
+          "label": "Anyone Out There!",
+          "text": "Anyone Out There!",
+          "audio": "audio/reaper-1.mp3"
+        },
+        {
+          "id": "reaper-2",
+          "label": "APast Wrong Righted!",
+          "text": "APast Wrong Righted!",
+          "audio": "audio/reaper-2.mp3"
+        },
+        {
+          "id": "reaper-3",
+          "label": "Bio Hazard!",
+          "text": "Bio Hazard!",
+          "audio": "audio/reaper-3.mp3"
+        }
+      ]
+    },
+    {
+      "id": "malcolm",
+      "label": "Malcolm (Champion)",
+      "lines": [
+        {
+          "id": "malcolm-0",
+          "label": "MALCOLM BETRAYAL 01!",
+          "text": "MALCOLM BETRAYAL 01!",
+          "audio": "audio/malcolm-0.mp3"
+        },
+        {
+          "id": "malcolm-1",
+          "label": "MALCOLM BETRAYAL 02!",
+          "text": "MALCOLM BETRAYAL 02!",
+          "audio": "audio/malcolm-1.mp3"
+        },
+        {
+          "id": "malcolm-2",
+          "label": "MALCOLM BETRAYAL 03!",
+          "text": "MALCOLM BETRAYAL 03!",
+          "audio": "audio/malcolm-2.mp3"
+        },
+        {
+          "id": "malcolm-3",
+          "label": "MALCOLM BRIEFING 01!",
+          "text": "MALCOLM BRIEFING 01!",
+          "audio": "audio/malcolm-3.mp3"
+        }
+      ]
+    },
+    {
+      "id": "lauren",
+      "label": "Lauren (Iron Guard)",
+      "lines": [
+        {
+          "id": "lauren-0",
+          "label": "And Stay Down!",
+          "text": "And Stay Down!",
+          "audio": "audio/lauren-0.mp3"
+        },
+        {
+          "id": "lauren-1",
+          "label": "ANew Low!",
+          "text": "ANew Low!",
+          "audio": "audio/lauren-1.mp3"
+        },
+        {
+          "id": "lauren-2",
+          "label": "Are You Even Trying!",
+          "text": "Are You Even Trying!",
+          "audio": "audio/lauren-2.mp3"
+        },
+        {
+          "id": "lauren-3",
+          "label": "Are You Kidding Me!",
+          "text": "Are You Kidding Me!",
+          "audio": "audio/lauren-3.mp3"
+        }
+      ]
+    },
+    {
+      "id": "bishop",
+      "label": "Bishop (Ronin)",
+      "lines": [
+        {
+          "id": "bishop-0",
+          "label": "ABrief Moment Of Silen",
+          "text": "ABrief Moment Of Silence!",
+          "audio": "audio/bishop-0.mp3"
+        },
+        {
+          "id": "bishop-1",
+          "label": "Absolution For The Sou",
+          "text": "Absolution For The Souls Of The Wretched!",
+          "audio": "audio/bishop-1.mp3"
+        },
+        {
+          "id": "bishop-2",
+          "label": "AMartyr For My Cause!",
+          "text": "AMartyr For My Cause!",
+          "audio": "audio/bishop-2.mp3"
+        },
+        {
+          "id": "bishop-3",
+          "label": "And He Taketh Away!",
+          "text": "And He Taketh Away!",
+          "audio": "audio/bishop-3.mp3"
+        }
+      ]
+    },
+    {
+      "id": "jester",
+      "label": "Jester (Ronin)",
+      "lines": [
+        {
+          "id": "jester-0",
+          "label": "And Another Thank You ",
+          "text": "And Another Thank You Very Much!",
+          "audio": "audio/jester-0.mp3"
+        },
+        {
+          "id": "jester-1",
+          "label": "And ILook Good Doing I",
+          "text": "And ILook Good Doing It Too!",
+          "audio": "audio/jester-1.mp3"
+        },
+        {
+          "id": "jester-2",
+          "label": "And Stay Down!",
+          "text": "And Stay Down!",
+          "audio": "audio/jester-2.mp3"
+        },
+        {
+          "id": "jester-3",
+          "label": "Anyone Out There!",
+          "text": "Anyone Out There!",
+          "audio": "audio/jester-3.mp3"
+        }
+      ]
+    },
+    {
+      "id": "othello",
+      "label": "Othello (Ronin)",
+      "lines": [
+        {
+          "id": "othello-0",
+          "label": "And Stay Down!",
+          "text": "And Stay Down!",
+          "audio": "audio/othello-0.mp3"
+        },
+        {
+          "id": "othello-1",
+          "label": "Aww Yeah!",
+          "text": "Aww Yeah!",
+          "audio": "audio/othello-1.mp3"
+        },
+        {
+          "id": "othello-2",
+          "label": "Bam!",
+          "text": "Bam!",
+          "audio": "audio/othello-2.mp3"
+        },
+        {
+          "id": "othello-3",
+          "label": "Beat Down!",
+          "text": "Beat Down!",
+          "audio": "audio/othello-3.mp3"
+        }
+      ]
+    },
+    {
+      "id": "ig_male",
+      "label": "Iron Guard Male",
+      "lines": [
+        {
+          "id": "ig_male-0",
+          "label": "And Stay Down!",
+          "text": "And Stay Down!",
+          "audio": "audio/ig_male-0.mp3"
+        },
+        {
+          "id": "ig_male-1",
+          "label": "Bad News!",
+          "text": "Bad News!",
+          "audio": "audio/ig_male-1.mp3"
+        },
+        {
+          "id": "ig_male-2",
+          "label": "Biohazard!",
+          "text": "Biohazard!",
+          "audio": "audio/ig_male-2.mp3"
+        },
+        {
+          "id": "ig_male-3",
+          "label": "Damn Im Good!",
+          "text": "Damn Im Good!",
+          "audio": "audio/ig_male-3.mp3"
+        }
+      ]
+    },
+    {
+      "id": "ig_female",
+      "label": "Iron Guard Female",
+      "lines": [
+        {
+          "id": "ig_female-0",
+          "label": "A Effort IGFemale Deat",
+          "text": "A Effort IGFemale Death01!",
+          "audio": "audio/ig_female-0.mp3"
+        },
+        {
+          "id": "ig_female-1",
+          "label": "A Effort IGFemale Deat",
+          "text": "A Effort IGFemale Death02!",
+          "audio": "audio/ig_female-1.mp3"
+        },
+        {
+          "id": "ig_female-2",
+          "label": "A Effort IGFemale Deat",
+          "text": "A Effort IGFemale Death03!",
+          "audio": "audio/ig_female-2.mp3"
+        },
+        {
+          "id": "ig_female-3",
+          "label": "A Effort IGFemale Deat",
+          "text": "A Effort IGFemale Death Insant01!",
+          "audio": "audio/ig_female-3.mp3"
+        }
+      ]
+    },
+    {
+      "id": "necris_m",
+      "label": "Necris Male",
+      "lines": [
+        {
+          "id": "necris_m-0",
+          "label": "Acknowledged!",
+          "text": "Acknowledged!",
+          "audio": "audio/necris_m-0.mp3"
+        },
+        {
+          "id": "necris_m-1",
+          "label": "Affirmative!",
+          "text": "Affirmative!",
+          "audio": "audio/necris_m-1.mp3"
+        },
+        {
+          "id": "necris_m-2",
+          "label": "Area Secure!",
+          "text": "Area Secure!",
+          "audio": "audio/necris_m-2.mp3"
+        },
+        {
+          "id": "necris_m-3",
+          "label": "Enemy Flag Carrier!",
+          "text": "Enemy Flag Carrier!",
+          "audio": "audio/necris_m-3.mp3"
+        }
+      ]
+    },
+    {
+      "id": "necris_f",
+      "label": "Necris Female",
+      "lines": [
+        {
+          "id": "necris_f-0",
+          "label": "Bring Forth The Rain O",
+          "text": "Bring Forth The Rain Of Blood!",
+          "audio": "audio/necris_f-0.mp3"
+        },
+        {
+          "id": "necris_f-1",
+          "label": "IAm The Death Bringer!",
+          "text": "IAm The Death Bringer!",
+          "audio": "audio/necris_f-1.mp3"
+        },
+        {
+          "id": "necris_f-2",
+          "label": "IShall Burn The Flesh ",
+          "text": "IShall Burn The Flesh From Your Soul!",
+          "audio": "audio/necris_f-2.mp3"
+        },
+        {
+          "id": "necris_f-3",
+          "label": "Nice!",
+          "text": "Nice!",
+          "audio": "audio/necris_f-3.mp3"
+        }
+      ]
+    },
+    {
+      "id": "krall",
+      "label": "Krall Warrior",
+      "lines": [
+        {
+          "id": "krall-0",
+          "label": "Angry Roar alt!",
+          "text": "Angry Roar alt!",
+          "audio": "audio/krall-0.mp3"
+        },
+        {
+          "id": "krall-1",
+          "label": "Bleed!",
+          "text": "Bleed!",
+          "audio": "audio/krall-1.mp3"
+        },
+        {
+          "id": "krall-2",
+          "label": "Die Enemy!",
+          "text": "Die Enemy!",
+          "audio": "audio/krall-2.mp3"
+        },
+        {
+          "id": "krall-3",
+          "label": "For Tribe!",
+          "text": "For Tribe!",
+          "audio": "audio/krall-3.mp3"
+        }
+      ]
+    },
+    {
+      "id": "corrupt_m",
+      "label": "Liandri Corrupt",
+      "lines": [
+        {
+          "id": "corrupt_m-0",
+          "label": "Accessing Life Paramet",
+          "text": "Accessing Life Parameters!",
+          "audio": "audio/corrupt_m-0.mp3"
+        },
+        {
+          "id": "corrupt_m-1",
+          "label": "Attaching Screenshot!",
+          "text": "Attaching Screenshot!",
+          "audio": "audio/corrupt_m-1.mp3"
+        },
+        {
+          "id": "corrupt_m-2",
+          "label": "IAm Humanity Upgraded!",
+          "text": "IAm Humanity Upgraded!",
+          "audio": "audio/corrupt_m-2.mp3"
+        },
+        {
+          "id": "corrupt_m-3",
+          "label": "Next Time Do Better!",
+          "text": "Next Time Do Better!",
+          "audio": "audio/corrupt_m-3.mp3"
+        }
+      ]
+    },
+    {
+      "id": "corrupt_e",
+      "label": "Corrupt Enigma",
+      "lines": [
+        {
+          "id": "corrupt_e-0",
+          "label": "All Vectors Projected ",
+          "text": "All Vectors Projected Successfully!",
+          "audio": "audio/corrupt_e-0.mp3"
+        },
+        {
+          "id": "corrupt_e-1",
+          "label": "Another Flawed Design!",
+          "text": "Another Flawed Design!",
+          "audio": "audio/corrupt_e-1.mp3"
+        },
+        {
+          "id": "corrupt_e-2",
+          "label": "Begin Search Routine!",
+          "text": "Begin Search Routine!",
+          "audio": "audio/corrupt_e-2.mp3"
+        },
+        {
+          "id": "corrupt_e-3",
+          "label": "Blame The Coders!",
+          "text": "Blame The Coders!",
+          "audio": "audio/corrupt_e-3.mp3"
+        }
+      ]
+    }
+  ]
+}

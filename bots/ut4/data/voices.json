@@ -1,0 +1,250 @@
+{
+  "packs": [
+    {
+      "id": "male01",
+      "label": "Thunder Crash Male",
+      "lines": [
+        {
+          "id": "male01-0",
+          "label": "Death01!",
+          "text": "Death01!",
+          "audio": "audio/male01-0.mp3"
+        },
+        {
+          "id": "male01-1",
+          "label": "Death02!",
+          "text": "Death02!",
+          "audio": "audio/male01-1.mp3"
+        },
+        {
+          "id": "male01-2",
+          "label": "Death03!",
+          "text": "Death03!",
+          "audio": "audio/male01-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "female01",
+      "label": "Female Contender",
+      "lines": [
+        {
+          "id": "female01-0",
+          "label": "Death01!",
+          "text": "Death01!",
+          "audio": "audio/female01-0.mp3"
+        },
+        {
+          "id": "female01-1",
+          "label": "Death02!",
+          "text": "Death02!",
+          "audio": "audio/female01-1.mp3"
+        },
+        {
+          "id": "female01-2",
+          "label": "Death04!",
+          "text": "Death04!",
+          "audio": "audio/female01-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "skaarj01",
+      "label": "Skaarj Warrior",
+      "lines": [
+        {
+          "id": "skaarj01-0",
+          "label": "Death01!",
+          "text": "Death01!",
+          "audio": "audio/skaarj01-0.mp3"
+        },
+        {
+          "id": "skaarj01-1",
+          "label": "Death02!",
+          "text": "Death02!",
+          "audio": "audio/skaarj01-1.mp3"
+        },
+        {
+          "id": "skaarj01-2",
+          "label": "Death03!",
+          "text": "Death03!",
+          "audio": "audio/skaarj01-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "robot",
+      "label": "Corrupt Robot",
+      "lines": [
+        {
+          "id": "robot-0",
+          "label": "Death03!",
+          "text": "Death03!",
+          "audio": "audio/robot-0.mp3"
+        },
+        {
+          "id": "robot-1",
+          "label": "Jump Double01!",
+          "text": "Jump Double01!",
+          "audio": "audio/robot-1.mp3"
+        },
+        {
+          "id": "robot-2",
+          "label": "Jump Double02!",
+          "text": "Jump Double02!",
+          "audio": "audio/robot-2.mp3"
+        },
+        {
+          "id": "robot-3",
+          "label": "Land01!",
+          "text": "Land01!",
+          "audio": "audio/robot-3.mp3"
+        },
+        {
+          "id": "robot-4",
+          "label": "Land Small03!",
+          "text": "Land Small03!",
+          "audio": "audio/robot-4.mp3"
+        }
+      ]
+    },
+    {
+      "id": "necris_m",
+      "label": "Necris Male",
+      "lines": [
+        {
+          "id": "necris_m-0",
+          "label": "And stay down!",
+          "text": "And stay down!",
+          "audio": "audio/necris_m-0.mp3"
+        },
+        {
+          "id": "necris_m-1",
+          "label": "Boom!",
+          "text": "Boom!",
+          "audio": "audio/necris_m-1.mp3"
+        },
+        {
+          "id": "necris_m-2",
+          "label": "Burnbaby!",
+          "text": "Burnbaby!",
+          "audio": "audio/necris_m-2.mp3"
+        },
+        {
+          "id": "necris_m-3",
+          "label": "Eatthat!",
+          "text": "Eatthat!",
+          "audio": "audio/necris_m-3.mp3"
+        },
+        {
+          "id": "necris_m-4",
+          "label": "Loser!",
+          "text": "Loser!",
+          "audio": "audio/necris_m-4.mp3"
+        }
+      ]
+    },
+    {
+      "id": "necris_f",
+      "label": "Necris Female",
+      "lines": [
+        {
+          "id": "necris_f-0",
+          "label": "And stay down!",
+          "text": "And stay down!",
+          "audio": "audio/necris_f-0.mp3"
+        },
+        {
+          "id": "necris_f-1",
+          "label": "Boom!",
+          "text": "Boom!",
+          "audio": "audio/necris_f-1.mp3"
+        },
+        {
+          "id": "necris_f-2",
+          "label": "Burnbaby!",
+          "text": "Burnbaby!",
+          "audio": "audio/necris_f-2.mp3"
+        },
+        {
+          "id": "necris_f-3",
+          "label": "Eatthat!",
+          "text": "Eatthat!",
+          "audio": "audio/necris_f-3.mp3"
+        },
+        {
+          "id": "necris_f-4",
+          "label": "Loser!",
+          "text": "Loser!",
+          "audio": "audio/necris_f-4.mp3"
+        }
+      ]
+    },
+    {
+      "id": "merc_m",
+      "label": "Iron Guard Merc",
+      "lines": [
+        {
+          "id": "merc_m-0",
+          "label": "Boom!",
+          "text": "Boom!",
+          "audio": "audio/merc_m-0.mp3"
+        },
+        {
+          "id": "merc_m-1",
+          "label": "Burnbaby!",
+          "text": "Burnbaby!",
+          "audio": "audio/merc_m-1.mp3"
+        },
+        {
+          "id": "merc_m-2",
+          "label": "Eatthat!",
+          "text": "Eatthat!",
+          "audio": "audio/merc_m-2.mp3"
+        },
+        {
+          "id": "merc_m-3",
+          "label": "Loser!",
+          "text": "Loser!",
+          "audio": "audio/merc_m-3.mp3"
+        },
+        {
+          "id": "merc_m-4",
+          "label": "Myhouse!",
+          "text": "Myhouse!",
+          "audio": "audio/merc_m-4.mp3"
+        }
+      ]
+    },
+    {
+      "id": "jugg_m",
+      "label": "Heavy Juggernaut",
+      "lines": [
+        {
+          "id": "jugg_m-0",
+          "label": "Attack their base!",
+          "text": "Attack their base!",
+          "audio": "audio/jugg_m-0.mp3"
+        },
+        {
+          "id": "jugg_m-1",
+          "label": "Ive got your back!",
+          "text": "Ive got your back!",
+          "audio": "audio/jugg_m-1.mp3"
+        },
+        {
+          "id": "jugg_m-2",
+          "label": "Life is pain get over ",
+          "text": "Life is pain get over it!",
+          "audio": "audio/jugg_m-2.mp3"
+        },
+        {
+          "id": "jugg_m-3",
+          "label": "Under heavy attack!",
+          "text": "Under heavy attack!",
+          "audio": "audio/jugg_m-3.mp3"
+        }
+      ]
+    }
+  ]
+}

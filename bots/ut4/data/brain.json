@@ -1,0 +1,123 @@
+{
+  "labs": [
+    {
+      "kind": "ut4-aim",
+      "tag": "UTBOT.CPP \u00b7 ADJUSTAIM() & TRACKINGREACTIONTIME",
+      "title": "UE4 C++ Tracking Lag & Aim-Error Simulator",
+      "desc": "Unlike UnrealScript-era bots, UT4's <code>AUTBot</code> runs native C++ velocity tracking with a continuous 0\u20137 Skill curve, <code>FBotPersonality</code> Accuracy offsets, and target-velocity angular lag.",
+      "formula": "TrackLag = max(60ms, 520 - 62*Skill) \u00b7 AimCone = max(0.5\u00b0, (7-Skill)*1.25 - Acc*2.4 + (TargetSpd/1000)*1.8)",
+      "sliders": [
+        {
+          "key": "skill",
+          "label": "Bot Skill (0=Novice \u2026 7=Godlike)",
+          "min": 0,
+          "max": 7,
+          "step": 0.5,
+          "value": 5.5,
+          "decimals": 1
+        },
+        {
+          "key": "acc",
+          "label": "BotPersonality Accuracy (-1 \u2026 +1)",
+          "min": -1.0,
+          "max": 1.0,
+          "step": 0.1,
+          "value": 0.5,
+          "decimals": 1
+        },
+        {
+          "key": "speed",
+          "label": "Enemy Strafe / Dodge Speed (uu/s)",
+          "min": 300,
+          "max": 1400,
+          "step": 50,
+          "value": 900,
+          "unit": " uu/s"
+        }
+      ]
+    },
+    {
+      "kind": "ue2-dodge",
+      "tag": "UTBOT.CPP \u00b7 WALL-DODGE, SLIDE & MOVEMENTABILITY",
+      "title": "UT4 Wall-Dodge & Slide Movement Lab",
+      "desc": "UT4 bots evaluate <code>MovementAbility</code> and <code>Jumpiness</code> against UE4 Recast NavMesh polygons to chain wall-dodges, dodge-slides, and jump-boot shortcuts.",
+      "formula": "EvasiveBurst = clamp(Skill * 0.11 + MovementAbility * 0.35 + Jumpiness * 0.20)",
+      "sliders": [
+        {
+          "key": "skill",
+          "label": "Bot Skill (0 \u2026 7)",
+          "min": 0,
+          "max": 7,
+          "step": 0.5,
+          "value": 5.0,
+          "decimals": 1
+        },
+        {
+          "key": "strafe",
+          "label": "MovementAbility (-1 \u2026 +1)",
+          "min": -1.0,
+          "max": 1.0,
+          "step": 0.1,
+          "value": 0.8,
+          "decimals": 1
+        },
+        {
+          "key": "jump",
+          "label": "Jumpiness (0 \u2026 +1)",
+          "min": 0.0,
+          "max": 1.0,
+          "step": 0.1,
+          "value": 0.5,
+          "decimals": 1
+        }
+      ]
+    }
+  ],
+  "fsm": [
+    {
+      "id": "AUTBot::ExecuteWhatToDoNext",
+      "badge": "CORE C++",
+      "tag": "UTBOT.CPP \u00b7 DECISION LOOP",
+      "desc": "UT4 replaced UnrealScript state blocks with a clean native C++ decision loop powered by AUTSquadAI::CheckSquadObjectives() and UE4 Recast NavMesh queries.",
+      "trigger": "Every decision cycle, on enemy sight change, or when current MoveTarget completes.",
+      "behavior": "Evaluates Squad orders (Flag Run / CTF), Super Pickup timers (MapAwareness), and combat threat before committing.",
+      "counter": "High-MapAwareness bots (Malcolm, Loque, Garog = 1.0) time Belt & UDamage spawns to the second \u2014 contest powerups 3s early."
+    },
+    {
+      "id": "Recast NavMesh + Wall-Dodge",
+      "badge": "NAVMESH",
+      "tag": "UUTRECASTNAVMESH \u00b7 POLY GRAPH",
+      "desc": "Instead of hand-placed UT99/UE2/UE3 PathNodes, UT4 bots traverse dynamic Recast NavMesh polygons augmented with Wall-Dodge & Lift jump links.",
+      "trigger": "FindBestPath() across multi-tier arenas like DM-Outpost23 or CTF-Face.",
+      "behavior": "Chains crouch-slides into corners and wall-dodges off vertical architecture to gain momentum.",
+      "counter": "Pre-aim common NavMesh poly choke corners with Rockets or Flak primary."
+    },
+    {
+      "id": "Flag Run & Blitz Squad AI",
+      "badge": "FLAG RUN",
+      "tag": "AUTSQUADAI \u00b7 ASYMMETRIC",
+      "desc": "Coordinates attackers escorting the single glowing Flag carrier through Rally Points against defenders locking down the final base choke.",
+      "trigger": "Flag Run / Blitz round start or Rally Point activation.",
+      "behavior": "Assigns point-man escorts ahead of the carrier and uses Translocator/Rally teleports to reinforce.",
+      "counter": "Kill the carrier's escort before the Rally Point finishes charging to stall the entire wave."
+    },
+    {
+      "id": "Native C++ Aim Tracking",
+      "badge": "AIM",
+      "tag": "TRACKINGREACTIONTIME",
+      "desc": "Maintains a smoothed TargetLocation history buffer lagged by TrackingReactionTime \u2014 making bots feel human on sudden direction reversals while punishing linear strafing.",
+      "trigger": "Continuous tick while Enemy is visible.",
+      "behavior": "Predicts linear velocity for Shock Cores, Flak, and Rockets; scales hitscan error cone by Skill & Accuracy.",
+      "counter": "Mix abrupt wall-dodges and crouch-slides to maximize their C++ tracking buffer error."
+    },
+    {
+      "id": "Super Pickup & Armor Timing",
+      "badge": "TIMING",
+      "tag": "MAPAWARENESS STAT",
+      "desc": "UT4's new MapAwareness stat (up to 1.0 on Malcolm, Loque, and Garog) lets top bots remember exact respawn timers for Shield Belt, UDamage, and Keg o' Health.",
+      "trigger": "Countdown within ~8 seconds of major pickup respawn.",
+      "behavior": "Abandons low-value skirmishes to pre-position near the Belt/UDamage room right before spawn.",
+      "counter": "Set Shock/Bio traps around the Belt 4 seconds before respawn \u2014 MapAwareness 1.0 bots arrive like clockwork."
+    }
+  ]
+}

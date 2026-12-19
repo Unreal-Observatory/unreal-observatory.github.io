@@ -1,0 +1,123 @@
+{
+  "labs": [
+    {
+      "kind": "ut3-warfare",
+      "tag": "UTBOT.UC & UTWARFARESQUADAI \u00b7 HOVERBOARD & ORB LOGIC",
+      "title": "Warfare Prime Node & Hoverboard Simulator",
+      "desc": "UT3's <code>UTBot</code> dynamically decides when to mount the Hoverboard, carry the Necris Orb to instantly capture/shield PowerNodes, or fight on foot.",
+      "formula": "MountHoverboard = (DistToNode >= 1600 uu && !UnderHeavyFire) \u00b7 OrbPriority = 0.45 + 0.25*Tactics + 0.05*Skill",
+      "sliders": [
+        {
+          "key": "skill",
+          "label": "Bot Skill (0=Novice \u2026 7=Godlike)",
+          "min": 0,
+          "max": 7,
+          "step": 0.5,
+          "value": 5.0,
+          "decimals": 1
+        },
+        {
+          "key": "tactics",
+          "label": "AIData Tactics (-1 \u2026 +1)",
+          "min": -1.0,
+          "max": 1.0,
+          "step": 0.1,
+          "value": 0.7,
+          "decimals": 1
+        },
+        {
+          "key": "dist",
+          "label": "Distance to Prime Node (uu)",
+          "min": 400,
+          "max": 3200,
+          "step": 100,
+          "value": 1900,
+          "unit": " uu"
+        }
+      ]
+    },
+    {
+      "kind": "ue2-aim",
+      "tag": "UTBOT.UC \u00b7 ADJUSTAIM() & SKILL CURVE",
+      "title": "UE3 Weapon Tracking & Accuracy Lab",
+      "desc": "UT3 refines Epic's 0\u20137 Skill scale with per-character <code>AIData</code> Accuracy & ReactionTime modifiers from <code>DefaultCustomChar.ini</code>.",
+      "formula": "SpreadDeg = max(0.4, (7 - Skill) * 1.15 - Accuracy * 2.2) \u00b7 ReactMs = 420 - 42*Skill - 95*Reaction",
+      "sliders": [
+        {
+          "key": "skill",
+          "label": "Bot Skill (0=Novice \u2026 7=Godlike)",
+          "min": 0,
+          "max": 7,
+          "step": 0.5,
+          "value": 5.5,
+          "decimals": 1
+        },
+        {
+          "key": "acc",
+          "label": "AIData Accuracy (-1 \u2026 +1)",
+          "min": -1.0,
+          "max": 1.0,
+          "step": 0.1,
+          "value": 0.5,
+          "decimals": 1
+        },
+        {
+          "key": "react",
+          "label": "AIData ReactionTime (-1 \u2026 +1)",
+          "min": -1.0,
+          "max": 1.0,
+          "step": 0.1,
+          "value": 0.3,
+          "decimals": 1
+        }
+      ]
+    }
+  ],
+  "fsm": [
+    {
+      "id": "UTWarfareSquadAI (Orb Runner)",
+      "badge": "WARFARE",
+      "tag": "ORB CARRIER \u00b7 PRIME NODE",
+      "desc": "UT3's flagship mode AI assigns a dedicated Orb Runner to sprint or grapple-tow directly into contested Prime Nodes for instant capture or protection.",
+      "trigger": "Team Orb spawns at Core or Prime Node becomes vulnerable.",
+      "behavior": "Mounts Hoverboard, grabs vehicle tow-cable if available, and triggers emergency dismount under enemy fire.",
+      "counter": "Wait at the Prime Node choke with Stinger/Shock hitscan \u2014 knocking a bot off its Hoverboard triggers a 1.5s ragdoll stun."
+    },
+    {
+      "id": "Hoverboard Transit & Tow",
+      "badge": "TRANSIT",
+      "tag": "UTVEHICLE_HOVERBOARD",
+      "desc": "Bots automatically mount their personal Hoverboard on long ReachSpecs (>1600 uu) and latch tow-cables onto friendly Manta, Viper, or Scorpion vehicles.",
+      "trigger": "Navigation goal > 1600 uu with clear ground path and no immediate close-range threat.",
+      "behavior": "Spawns Hoverboard, links tow beam to faster allies, and dismounts immediately when shot.",
+      "counter": "Tap any Hoverboard bot once with Enforcer or Link plasma to force an instant wipeout."
+    },
+    {
+      "id": "Modular Armor & Team AI",
+      "badge": "SQUAD",
+      "tag": "UTSQUADAI \u00b7 VOICE ORDERS",
+      "desc": "Supports live voice-command recognition and tactical orders ('Attack', 'Defend', 'Freelance', 'Cover Me') across Necris, Ronin, Iron Guard, Krall, and Liandri squads.",
+      "trigger": "Player issues quick-order or SquadAI detects Core/Flag danger.",
+      "behavior": "Acknowledges via character-specific SoundNodeWave voice line and re-routes NavGraph priority immediately.",
+      "counter": "Force defending bots off their Core by threatening two linked Warfare nodes simultaneously."
+    },
+    {
+      "id": "TacticalMove & Dodge",
+      "badge": "COMBAT",
+      "tag": "UTBOT.UC \u00b7 STRAFE",
+      "desc": "Streamlined UE3 movement (single-jump + dodge, no double-dodge) emphasizes tighter cover peeking, jump-boot verticality, and Bio/Flak close-quarters pressure.",
+      "trigger": "Active combat with LOS and StrafingAbility >= 0.",
+      "behavior": "Alternates lateral strafes, sudden dodges against Rockets/Shock Cores, and aggressive weapon switching by range.",
+      "counter": "UT3's heavier ground momentum makes bots vulnerable to well-timed Shock Combos mid-dodge."
+    },
+    {
+      "id": "Vehicle & Turret Crew AI",
+      "badge": "VEHICLES",
+      "tag": "NECRIS DARKWALKER & VIPER",
+      "desc": "Operates Necris Darkwalkers, Nemesis tanks, Fury fighters, and Axon Goliaths with separate driver/gunner AI behaviors.",
+      "trigger": "High-value vehicle available near base or objective route.",
+      "behavior": "Fills gunner seats first when human drives; uses Viper self-destruct kamikaze against weakened Cores.",
+      "counter": "Target Darkwalker legs with AVRiL lock-ons \u2014 bots rarely abandon a Darkwalker early."
+    }
+  ]
+}

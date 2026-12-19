@@ -1,0 +1,250 @@
+{
+  "packs": [
+    {
+      "id": "merc_male",
+      "label": "Mercenary Male",
+      "lines": [
+        {
+          "id": "merc_male-0",
+          "label": "You Suck B!",
+          "text": "You Suck B!",
+          "audio": "audio/merc_male-0.mp3"
+        },
+        {
+          "id": "merc_male-1",
+          "label": "You Suck!",
+          "text": "You Suck!",
+          "audio": "audio/merc_male-1.mp3"
+        },
+        {
+          "id": "merc_male-2",
+          "label": "You Make Easy Prey!",
+          "text": "You Make Easy Prey!",
+          "audio": "audio/merc_male-2.mp3"
+        },
+        {
+          "id": "merc_male-3",
+          "label": "You Die Too Easily!",
+          "text": "You Die Too Easily!",
+          "audio": "audio/merc_male-3.mp3"
+        },
+        {
+          "id": "merc_male-4",
+          "label": "Yeah Bitch!",
+          "text": "Yeah Bitch!",
+          "audio": "audio/merc_male-4.mp3"
+        }
+      ]
+    },
+    {
+      "id": "merc_female",
+      "label": "Mercenary Female",
+      "lines": [
+        {
+          "id": "merc_female-0",
+          "label": "Oh Yeah!",
+          "text": "Oh Yeah!",
+          "audio": "audio/merc_female-0.mp3"
+        },
+        {
+          "id": "merc_female-1",
+          "label": "You Make Easy Prey!",
+          "text": "You Make Easy Prey!",
+          "audio": "audio/merc_female-1.mp3"
+        },
+        {
+          "id": "merc_female-2",
+          "label": "You Die Too Easily!",
+          "text": "You Die Too Easily!",
+          "audio": "audio/merc_female-2.mp3"
+        },
+        {
+          "id": "merc_female-3",
+          "label": "Yeah Bitch!",
+          "text": "Yeah Bitch!",
+          "audio": "audio/merc_female-3.mp3"
+        },
+        {
+          "id": "merc_female-4",
+          "label": "Take Em Down!",
+          "text": "Take Em Down!",
+          "audio": "audio/merc_female-4.mp3"
+        }
+      ]
+    },
+    {
+      "id": "alien_male",
+      "label": "Gen Mo'Kai Alien",
+      "lines": [
+        {
+          "id": "alien_male-0",
+          "label": "Boom!",
+          "text": "Boom!",
+          "audio": "audio/alien_male-0.mp3"
+        },
+        {
+          "id": "alien_male-1",
+          "label": "Bow Down!",
+          "text": "Bow Down!",
+          "audio": "audio/alien_male-1.mp3"
+        },
+        {
+          "id": "alien_male-2",
+          "label": "Die!",
+          "text": "Die!",
+          "audio": "audio/alien_male-2.mp3"
+        },
+        {
+          "id": "alien_male-3",
+          "label": "Die Bitch!",
+          "text": "Die Bitch!",
+          "audio": "audio/alien_male-3.mp3"
+        },
+        {
+          "id": "alien_male-4",
+          "label": "Die Human!",
+          "text": "Die Human!",
+          "audio": "audio/alien_male-4.mp3"
+        }
+      ]
+    },
+    {
+      "id": "jugg_male",
+      "label": "Juggernaut Male",
+      "lines": [
+        {
+          "id": "jugg_male-0",
+          "label": "And stay down!",
+          "text": "And stay down!",
+          "audio": "audio/jugg_male-0.mp3"
+        },
+        {
+          "id": "jugg_male-1",
+          "label": "Anyoneelsewantsome!",
+          "text": "Anyoneelsewantsome!",
+          "audio": "audio/jugg_male-1.mp3"
+        },
+        {
+          "id": "jugg_male-2",
+          "label": "Boom!",
+          "text": "Boom!",
+          "audio": "audio/jugg_male-2.mp3"
+        },
+        {
+          "id": "jugg_male-3",
+          "label": "Burnbaby!",
+          "text": "Burnbaby!",
+          "audio": "audio/jugg_male-3.mp3"
+        },
+        {
+          "id": "jugg_male-4",
+          "label": "Diebitch!",
+          "text": "Diebitch!",
+          "audio": "audio/jugg_male-4.mp3"
+        }
+      ]
+    },
+    {
+      "id": "jugg_female",
+      "label": "Juggernaut Female",
+      "lines": [
+        {
+          "id": "jugg_female-0",
+          "label": "And stay down!",
+          "text": "And stay down!",
+          "audio": "audio/jugg_female-0.mp3"
+        },
+        {
+          "id": "jugg_female-1",
+          "label": "Anyoneelsewantsome!",
+          "text": "Anyoneelsewantsome!",
+          "audio": "audio/jugg_female-1.mp3"
+        },
+        {
+          "id": "jugg_female-2",
+          "label": "Boom!",
+          "text": "Boom!",
+          "audio": "audio/jugg_female-2.mp3"
+        },
+        {
+          "id": "jugg_female-3",
+          "label": "Burnbaby!",
+          "text": "Burnbaby!",
+          "audio": "audio/jugg_female-3.mp3"
+        },
+        {
+          "id": "jugg_female-4",
+          "label": "Diebitch!",
+          "text": "Diebitch!",
+          "audio": "audio/jugg_female-4.mp3"
+        }
+      ]
+    },
+    {
+      "id": "robot",
+      "label": "Corrupt Robot",
+      "lines": [
+        {
+          "id": "robot-0",
+          "label": "And stay down!",
+          "text": "And stay down!",
+          "audio": "audio/robot-0.mp3"
+        },
+        {
+          "id": "robot-1",
+          "label": "Anyoneelsewantsome!",
+          "text": "Anyoneelsewantsome!",
+          "audio": "audio/robot-1.mp3"
+        },
+        {
+          "id": "robot-2",
+          "label": "Boom!",
+          "text": "Boom!",
+          "audio": "audio/robot-2.mp3"
+        },
+        {
+          "id": "robot-3",
+          "label": "Burnbaby!",
+          "text": "Burnbaby!",
+          "audio": "audio/robot-3.mp3"
+        },
+        {
+          "id": "robot-4",
+          "label": "Diebitch!",
+          "text": "Diebitch!",
+          "audio": "audio/robot-4.mp3"
+        }
+      ]
+    },
+    {
+      "id": "male2",
+      "label": "Tournament Male",
+      "lines": [
+        {
+          "id": "male2-0",
+          "label": "Eatthat!",
+          "text": "Eatthat!",
+          "audio": "audio/male2-0.mp3"
+        },
+        {
+          "id": "male2-1",
+          "label": "Sucker!",
+          "text": "Sucker!",
+          "audio": "audio/male2-1.mp3"
+        },
+        {
+          "id": "male2-2",
+          "label": "Boom!",
+          "text": "Boom!",
+          "audio": "audio/male2-2.mp3"
+        },
+        {
+          "id": "male2-3",
+          "label": "Burnbaby!",
+          "text": "Burnbaby!",
+          "audio": "audio/male2-3.mp3"
+        }
+      ]
+    }
+  ]
+}
