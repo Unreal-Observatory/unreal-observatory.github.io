@@ -14,10 +14,10 @@
   const ERA_META = {
     unreal: { btnClass: "btn-mint",   desc: "All 20 classic 1998 DM bots plus 30 iconic Single-Player ScriptedPawn monsters from Unreal Gold & Return to Na Pali — Skaarj, Titan, Queen, Warlord, Krall & Brute in animated UE1 vertex morphs.", quick: [["3D Studio", "unreal/#studio"], ["Brain Lab", "unreal/#brain-lab"], ["Bestiary", "unreal/#yearbook"]] },
     ut99:   { btnClass: "btn-gold",   desc: "All 67 original 1999 Unreal Tournament characters across 5 LODMesh classes, our live Loque vs. Xan Deck16 DDMind telemetry replay, playable voice taunts, and the UT99 Bot.uc Brain Lab.", quick: [["Mind Replay", "ut99/#mind-replay"], ["Brain Lab", "ut99/#brain-lab"], ["Yearbook", "ut99/#yearbook"]] },
-    ut2003: { btnClass: "btn-violet", desc: "143 skeletal fighters across Juggernauts, Mercenaries, Nightmares, Robots, Egyptians & Aliens — with authentic UE2 PlayerPictures portraits, 7 voice packs, and SquadAI Brain Lab.", quick: [["3D Studio", "ut2003/#studio"], ["Brain Lab", "ut2003/#brain-lab"], ["Yearbook", "ut2003/#yearbook"]] },
-    ut2004: { btnClass: "btn-cyan",   desc: "181 champions including Malcolm, Xan, Skaarj Hybrids, Gen Mo'Kai, Cybernetics & ECE teams — full animated skeletal meshes, 7 voice packs, and Onslaught ONSSquadAI Brain Lab.", quick: [["3D Studio", "ut2004/#studio"], ["Brain Lab", "ut2004/#brain-lab"], ["Yearbook", "ut2004/#yearbook"]] },
+    ut2003: { btnClass: "btn-violet", desc: "49 unique skeletal fighters across Juggernauts, Mercenaries, Nightmares, Robots, Egyptians & Aliens — with authentic UE2 PlayerPictures portraits, 7 voice packs, and SquadAI Brain Lab.", quick: [["3D Studio", "ut2003/#studio"], ["Brain Lab", "ut2003/#brain-lab"], ["Yearbook", "ut2003/#yearbook"]] },
+    ut2004: { btnClass: "btn-cyan",   desc: "88 unique champions including Malcolm, Xan, Skaarj Hybrids, Gen Mo'Kai, Cybernetics & ECE teams — full animated skeletal meshes, 7 voice packs, and Onslaught ONSSquadAI Brain Lab.", quick: [["3D Studio", "ut2004/#studio"], ["Brain Lab", "ut2004/#brain-lab"], ["Yearbook", "ut2004/#yearbook"]] },
     ut3:    { btnClass: "btn-ember",  desc: "All 76 Unreal Tournament 3 warriors assembled live from 138 modular UE3 armor parts (Head, Torso, Arms, Thighs, Boots & Helmet) with 13 voice packs and Warfare UTBot.uc Brain Lab.", quick: [["3D Studio", "ut3/#studio"], ["Brain Lab", "ut3/#brain-lab"], ["Yearbook", "ut3/#yearbook"]] },
-    ut4:    { btnClass: "btn-emerald",desc: "All 58 pre-alpha UT4 contenders across Thunder Crash, Black Legion, Iron Skull & Iron Guard — UE4 skeletal meshes, 8 voice packs, and native C++ UTBot.cpp Wall-Dodge Brain Lab.", quick: [["3D Studio", "ut4/#studio"], ["Brain Lab", "ut4/#brain-lab"], ["Yearbook", "ut4/#yearbook"]] },
+    ut4:    { btnClass: "btn-emerald",desc: "All 57 unique pre-alpha UT4 contenders across Thunder Crash, Black Legion, Iron Skull & Iron Guard — UE4 skeletal meshes, 8 voice packs, and native C++ UTBot.cpp Wall-Dodge Brain Lab.", quick: [["3D Studio", "ut4/#studio"], ["Brain Lab", "ut4/#brain-lab"], ["Yearbook", "ut4/#yearbook"]] },
   };
 
   let curAudio = null;
@@ -55,7 +55,7 @@
 
   function initTotals(hub) {
     const t = hub.totals || {};
-    if ($("#combBots")) $("#combBots").textContent = String(t.bots || 575);
+    if ($("#combBots")) $("#combBots").textContent = String(t.bots || 387);
     if ($("#combMeshes")) $("#combMeshes").textContent = String(t.meshes || 251);
     if ($("#combVoices")) $("#combVoices").textContent = String(t.voicePacks || 57);
   }
