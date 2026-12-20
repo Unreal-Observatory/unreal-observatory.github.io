@@ -475,6 +475,8 @@
       boneIndexByName,
       totalFrames,
       posScale: hdr.posScale || 0.0005,
+      rotationOnly: !!hdr.rotationOnly,
+      refHipsY: hdr.refHipsY || 0,
       seqs: hdr.seqs || [],
       trackI16,
     };
@@ -651,9 +653,25 @@
       let local;
       if (ab >= 0) {
         const o = fOff + ab * 7;
-        const tx = track[o + 0] * pScale;
-        const ty = track[o + 1] * pScale;
-        const tz = track[o + 2] * pScale;
+        const bp = mesh.bones[b].pos || [0, 0, 0];
+        let tx, ty, tz;
+        if (anim.rotationOnly && b >= 2) {
+          // Pure rotation-only retargeting (UE3 bAnimRotationOnly / UE4 skeleton retarget):
+          // preserve each character's own RefSkeleton bone lengths (prevents female/male/skaarj joint distortion)
+          tx = bp[0];
+          ty = bp[1];
+          tz = bp[2];
+        } else {
+          tx = track[o + 0] * pScale;
+          ty = track[o + 1] * pScale;
+          tz = track[o + 2] * pScale;
+          if (anim.rotationOnly && b === 1 && anim.refHipsY > 0.1 && Math.abs(bp[1]) > 0.1) {
+            const r = bp[1] / anim.refHipsY;
+            tx *= r;
+            ty *= r;
+            tz *= r;
+          }
+        }
         const qx = track[o + 3] / 32767.0;
         const qy = track[o + 4] / 32767.0;
         const qz = track[o + 5] / 32767.0;
