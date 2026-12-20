@@ -7,7 +7,7 @@
   --line-2: rgba(255, 255, 255, 0.16);
   --text: #e9eef8;
   --muted: #98a4bc;
-  --dim: #6f7c95;
+  --dim: #8895ae;
   --mint: #7fe3c8;
   --gold: #f4b740;
   --violet: #b57dff;
@@ -204,7 +204,7 @@ button, input { font: inherit; color: inherit; }
 
 /* 01 · GLOBAL SEARCH */
 .search-bar-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
-.uni-search-wrap { position: relative; flex: 1; min-width: 260px; max-width: 560px; }
+.uni-search-wrap { position: relative; flex: 1; min-width: min(100%, 260px); max-width: 560px; }
 .uni-search-ic { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--dim); pointer-events: none; }
 .uni-search {
   width: 100%; padding: 12px 38px 12px 42px; border-radius: 12px;
@@ -318,7 +318,8 @@ button, input { font: inherit; color: inherit; }
 @media (max-width: 720px) {
   .topbar-actions .btn-mint, .topbar-actions .btn-gold, .topbar-actions .btn-violet,
   .topbar-actions .btn-cyan, .topbar-actions .btn-ember, .topbar-actions .btn-emerald { display: none; }
-  .portals, .uni-results, .combined-strip { grid-template-columns: 1fr; }
+  .portals, .uni-results, .combined-strip { grid-template-columns: minmax(0, 1fr); }
+  .tr-card, .portal-card { min-width: 0; max-width: 100%; overflow: hidden; }
   .deck-era-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .mp-prog-wrap { display: none; }
 }

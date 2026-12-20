@@ -21,16 +21,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/tokens.css?v=3">
   <link rel="stylesheet" href="styles.css?v=4">
-  <link rel="stylesheet" href="../../assets/css/portal-nav.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/portal-nav.css?v=4">
 </head>
 <body data-portal-page="sounds-ut99" data-portal-root="../../">
   <a class="skip" href="#top">Skip to content</a>
 
   <header class="topbar" id="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="#top" aria-label="UT99 Audio Observatory and Sound Lab">
+      <a class="brand" href="#top">
         <span class="brand-pulse" aria-hidden="true"></span>
         <span class="brand-title">UT99 <span class="brand-sep">/</span> AUDIO LAB</span>
       </a>
@@ -42,12 +42,12 @@
         <a href="#films">Sound Films</a>
       </nav>
       <div class="topbar-actions">
-        <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open bustacell portal menu">
+        <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Portals — open bustacell portal menu">
           <span class="pnav-gem" aria-hidden="true"></span>
           <span class="pnav-label">Portals</span>
           <span class="pnav-caret" aria-hidden="true">▾</span>
         </button>
-        <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="Open Warp Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
+        <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="⌘K — Open Warp Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
         <a class="btn btn-ghost btn-sm" href="../" title="All 6 Unreal Audio Labs">← Audio Hub</a>
         <a class="btn btn-glass btn-sm era-pill" href="../unreal/">Unreal</a>
         <a class="btn btn-glass btn-sm era-pill" href="../ut2003/">UT2003</a>
@@ -181,7 +181,7 @@
         </div>
 
         <div class="toolbar-row">
-          <div class="scope-tabs" id="composerTabs" role="tablist" aria-label="Filter tracks by composer"></div>
+          <div class="scope-tabs" id="composerTabs" role="group" aria-label="Filter tracks by composer"></div>
           <div class="toolbar-right">
             <div class="search-box">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -284,7 +284,7 @@
         </div>
 
         <!-- VOICE PACK SELECTOR CARDS (WITH REAL BOT PORTRAITS) -->
-        <div class="vp-cards" id="vpCards" role="tablist" aria-label="Select UT99 Voice Pack"></div>
+        <div class="vp-cards" id="vpCards" role="group" aria-label="Select UT99 Voice Pack"></div>
 
         <!-- TAUNT DUEL BANNER -->
         <div class="duel-bar">
@@ -396,7 +396,7 @@
   </div>
 
   <script src="app.js?v=4" defer></script>
-  <script src="../../assets/js/portal-nav.js?v=8" defer></script>
+  <script src="../../assets/js/portal-nav.js?v=9" defer></script>
   <script data-goatcounter="https://bustacell.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 </body>

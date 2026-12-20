@@ -57,19 +57,10 @@
       keywords: "map atlas blueprint floor plan 3d svg png unreal 1998 na pali nyleve sunspire vortex2 ut99 ut2003 ut2004 ut3 ut4 deck16 face asbestos anubis torlan coret heatray suspense warfare outpost23 chill flag run",
     },
     {
-      id: "50-caps",
-      kicker: "02 · 150 FLAG RUNS",
-      title: "50 Caps, One Race",
-      desc: "150 verified ComboGib CTF flag captures normalized to t = 0.000 s and raced simultaneously in 3D.",
-      href: url("50-caps-one-race/"),
-      accent: "#f4b740",
-      keywords: "50 caps one race ctf flag w00t bolt duku telemetry 3d eatsleeput",
-    },
-    {
       id: "bots",
-      kicker: "03 · 387 SPECIMENS · ALL 6 ERAS",
+      kicker: "02 · 387 SPECIMENS · ALL 6 ERAS",
       title: "Bot Observatory",
-      desc: "All 387 unique tournament bots & Na Pali monsters in animated WebGL 3D, playable voice taunts, Returning Legends, 6 AI Brain Labs, and Loque vs. Xan Mind Replay.",
+      desc: "All 387 character entries & Na Pali monsters in animated WebGL 3D, playable voice taunts, Returning Legends, 6 AI Brain Labs, and Loque vs. Xan Mind Replay.",
       href: url("bots/"),
       accent: "#ff8c38",
       sublinks: [
@@ -84,7 +75,7 @@
     },
     {
       id: "sounds",
-      kicker: "04 · 182 TRACKS · ALL 6 ERAS",
+      kicker: "03 · 182 TRACKS · ALL 6 ERAS",
       title: "Audio Observatory",
       desc: "All 182 unique soundtracks (.umx, .ogg, .upk & .pak), Theme Evolution A/B Lab, 8-voice Cross-Era Announcer Showdown, 48 Voice Packs (957 lines) & 101 Weapon SFX.",
       href: url("sounds/"),
@@ -101,9 +92,9 @@
     },
     {
       id: "discords",
-      kicker: "05 · 20 SERVERS",
+      kicker: "04 · 20 SERVERS",
       title: "UT99 Discords",
-      desc: "Verified permanent invites to OldUnreal v469, UT99.org, PassionateGaming, PlayUnreal, BunnyTrack, Siege, and more.",
+      desc: "Verified permanent invites to OldUnreal, UT99.org, PassionateGaming, PlayUnreal, BunnyTrack, Siege, and more.",
       href: url("discords/"),
       accent: "#6c7aff",
       keywords: "discords community servers oldunreal ut99org bunnytrack siege assault invites",
@@ -111,6 +102,7 @@
   ];
 
   const QUICK_JUMPS = [
+    { group: "Direct Jumps", title: "50 Caps, One Race · 150 Flag Runs (3 Heats of 50)", sub: "/50-caps-one-race/", href: url("50-caps-one-race/"), accent: "#f4b740", keywords: "50 caps one race ctf flag w00t bolt duku telemetry 3d eatsleeput" },
     { group: "Direct Jumps", title: "Unreal (1998) Map Atlas · NyLeve (NyLeve's Falls)", sub: "/map-atlas/unreal/#map=nyleve", href: url("map-atlas/unreal/#map=nyleve"), accent: "#7fe3c8", keywords: "unreal 1998 nyleve falls na pali campaign map" },
     { group: "Direct Jumps", title: "Unreal (1998) Map Atlas · TheSunspire", sub: "/map-atlas/unreal/#map=thesunspire", href: url("map-atlas/unreal/#map=thesunspire"), accent: "#7fe3c8", keywords: "unreal 1998 sunspire tower skaarj campaign map" },
     { group: "Direct Jumps", title: "Unreal (1998) Map Atlas · DmDeck16 (Original 1998)", sub: "/map-atlas/unreal/#map=dmdeck16", href: url("map-atlas/unreal/#map=dmdeck16"), accent: "#7fe3c8", keywords: "unreal 1998 dmdeck16 deck16 original deathmatch map" },
@@ -284,9 +276,11 @@
 
   const warpInput = warpOverlay.querySelector("#pnavWarpInput");
   const warpList = warpOverlay.querySelector("#pnavWarpList");
+  const drawerCloseBtn = drawerOverlay.querySelector("[data-pnav-close]");
   let activeTriggers = [];
   let filteredItems = [];
   let selectedIdx = 0;
+  let lastFocusedEl = null;
 
   // Fallback audio player so UT99 console audio commands work from ANY page!
   let sharedAudio = null;
@@ -500,48 +494,77 @@
     activeTriggers.forEach((b) => b.setAttribute("aria-expanded", expanded ? "true" : "false"));
   }
 
+  function rememberFocus() {
+    const active = document.activeElement;
+    if (active && !drawerOverlay.contains(active) && !warpOverlay.contains(active)) {
+      lastFocusedEl = active;
+    }
+  }
+
+  function restoreFocus() {
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function" && document.contains(lastFocusedEl)) {
+      try { lastFocusedEl.focus({ preventScroll: true }); } catch { lastFocusedEl.focus(); }
+    }
+    lastFocusedEl = null;
+  }
+
   function openDrawer() {
-    closeWarp();
+    rememberFocus();
+    closeWarp(false);
     drawerOverlay.hidden = false;
-    requestAnimationFrame(() => drawerOverlay.classList.add("is-open"));
+    requestAnimationFrame(() => {
+      drawerOverlay.classList.add("is-open");
+      if (drawerCloseBtn) drawerCloseBtn.focus({ preventScroll: true });
+    });
     setTriggerExpanded(true);
     document.body.style.overflow = "hidden";
   }
 
-  function closeDrawer() {
+  function closeDrawer(shouldRestoreFocus = true) {
+    const wasOpen = drawerOverlay.classList.contains("is-open") || !drawerOverlay.hidden;
     drawerOverlay.classList.remove("is-open");
     setTriggerExpanded(false);
     setTimeout(() => {
       if (!drawerOverlay.classList.contains("is-open")) drawerOverlay.hidden = true;
     }, 200);
     if (warpOverlay.hidden) document.body.style.overflow = "";
+    if (wasOpen && shouldRestoreFocus) restoreFocus();
   }
 
   function openWarp(initialText = "") {
-    closeDrawer();
+    rememberFocus();
+    closeDrawer(false);
     warpOverlay.hidden = false;
     selectedIdx = 0;
     warpInput.value = initialText;
     renderWarpList(initialText);
+    // Force style flush so visibility:visible applies before focus()
+    void warpOverlay.offsetWidth;
+    warpOverlay.classList.add("is-open");
+    warpInput.focus({ preventScroll: true });
     requestAnimationFrame(() => {
-      warpOverlay.classList.add("is-open");
-      warpInput.focus();
+      if (warpOverlay.classList.contains("is-open") && document.activeElement !== warpInput) {
+        warpInput.focus({ preventScroll: true });
+      }
     });
     document.body.style.overflow = "hidden";
   }
 
-  function closeWarp() {
+  function closeWarp(shouldRestoreFocus = true) {
+    const wasOpen = warpOverlay.classList.contains("is-open") || !warpOverlay.hidden;
     warpOverlay.classList.remove("is-open");
     setTimeout(() => {
       if (!warpOverlay.classList.contains("is-open")) warpOverlay.hidden = true;
-    }, 180);
+    }, 210);
     if (drawerOverlay.hidden) document.body.style.overflow = "";
+    if (wasOpen && shouldRestoreFocus) restoreFocus();
   }
 
-  function closeAll() {
-    closeDrawer();
-    closeWarp();
+  function closeAll(shouldRestoreFocus = true) {
+    closeDrawer(false);
+    closeWarp(false);
     document.body.style.overflow = "";
+    if (shouldRestoreFocus) restoreFocus();
   }
 
   // Event wiring

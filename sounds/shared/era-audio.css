@@ -195,8 +195,11 @@ kbd {
 .search-clear { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 17px; }
 
 /* ==================== SECTION 01: SOUNDTRACK GRID ==================== */
-.tracks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 14px; }
+.tracks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
 .track-card {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   background: linear-gradient(180deg, var(--surface), #090d16);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -373,16 +376,21 @@ kbd {
 .voice-tip strong { color: var(--cyan-2); }
 
 .voice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; }
-.voice-card {
+.voice-card,
+.voice-chip {
   text-align: left; padding: 13px 14px; border-radius: 12px;
   border: 1px solid var(--line); background: var(--surface);
+  color: var(--text);
   cursor: pointer; transition: all 0.14s;
   display: flex; flex-direction: column; gap: 6px;
 }
-.voice-card:hover { border-color: var(--vc-accent, var(--cyan)); background: rgba(255, 255, 255, 0.045); transform: translateY(-1px); }
-.voice-card.firing { border-color: var(--gold); background: rgba(244, 183, 64, 0.14); }
-.vc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font: 700 10px/1 var(--mono); letter-spacing: 0.08em; }
-.vc-pack { color: var(--vc-accent, var(--gold)); }
+.voice-card:hover,
+.voice-chip:hover { border-color: var(--vp-accent, var(--vc-accent, var(--cyan))); background: rgba(255, 255, 255, 0.045); transform: translateY(-1px); }
+.voice-card.firing,
+.voice-chip.firing { border-color: var(--gold); background: rgba(244, 183, 64, 0.14); }
+.vc-head,
+.vc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; font: 700 10px/1 var(--mono); letter-spacing: 0.08em; }
+.vc-pack { color: var(--vp-accent, var(--vc-accent, var(--gold))); }
 .vc-cat { color: var(--dim); text-transform: uppercase; }
 .vc-text { font: 600 15px/1.25 var(--display); color: #fff; }
 .vc-wav { font: 500 10.5px/1 var(--mono); color: var(--dim); }
@@ -452,7 +460,7 @@ kbd {
 @media (max-width: 860px) {
   .section-head, .films-grid { grid-template-columns: 1fr; }
   .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tracks-grid { grid-template-columns: 1fr; }
+  .tracks-grid { grid-template-columns: minmax(0, 1fr); }
   .vp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {

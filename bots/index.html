@@ -40,16 +40,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=3">
   <link rel="stylesheet" href="hub.css?v=1">
-  <link rel="stylesheet" href="../assets/css/portal-nav.css?v=3">
+  <link rel="stylesheet" href="../assets/css/portal-nav.css?v=4">
 </head>
 <body data-portal-page="bots" data-portal-root="../">
   <a class="skip" href="#top">Skip to content</a>
 
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="#top" aria-label="Unreal Bot Observatory Hub">
+      <a class="brand" href="#top">
         <span class="brand-pulse" aria-hidden="true"></span>
         <span>UNREAL <span class="brand-sep">/</span> BOT LAB</span>
       </a>
@@ -65,12 +65,12 @@
         <a href="#compare">Compare</a>
       </nav>
       <div class="topbar-actions">
-        <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open bustacell portal menu">
+        <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Portals — open bustacell portal menu">
           <span class="pnav-gem" aria-hidden="true"></span>
           <span class="pnav-label">Portals</span>
           <span class="pnav-caret" aria-hidden="true">▾</span>
         </button>
-        <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="Open Warp Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
+        <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="⌘K — Open Warp Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
         <a class="btn btn-mint btn-sm" href="unreal/">Unreal</a>
         <a class="btn btn-gold btn-sm" href="ut99/">UT99</a>
         <a class="btn btn-violet btn-sm" href="ut2003/">UT2003</a>
@@ -132,7 +132,7 @@
                 </div>
                 <a class="btn btn-ghost btn-sm" id="stageBotLink" href="ut99/">Inspect →</a>
               </div>
-              <div class="stage-switcher" id="stageSwitcher" role="tablist" aria-label="Switch 3D specimen era"></div>
+              <div class="stage-switcher" id="stageSwitcher" role="group" aria-label="Switch 3D specimen era"></div>
             </div>
           </div>
         </div>
@@ -288,7 +288,7 @@
 
   <script src="shared/bot-webgl.js?v=3" defer></script>
   <script src="hub.js?v=2" defer></script>
-  <script src="../assets/js/portal-nav.js?v=8" defer></script>
+  <script src="../assets/js/portal-nav.js?v=9" defer></script>
   <script data-goatcounter="https://bustacell.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 </body>

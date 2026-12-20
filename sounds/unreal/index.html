@@ -18,9 +18,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/tokens.css">
-  <link rel="stylesheet" href="../shared/era-audio.css?v=1">
-  <link rel="stylesheet" href="../../assets/css/portal-nav.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/tokens.css?v=3">
+  <link rel="stylesheet" href="../shared/era-audio.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/portal-nav.css?v=4">
   <style>:root { --era-accent: #7fe3c8; --era-accent-2: #38b6ff; }</style>
 </head>
 <body data-portal-page="sounds-unreal" data-portal-root="../../">
@@ -28,7 +28,7 @@
 
   <header class="topbar" id="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="#top" aria-label="Unreal (1998) Audio Observatory">
+      <a class="brand" href="#top">
         <span class="brand-pulse" aria-hidden="true"></span>
         <span class="brand-title">UNREAL ’98 <span class="brand-sep">/</span> AUDIO LAB</span>
       </a>
@@ -39,12 +39,12 @@
         <a href="#foley">Weapon SFX</a>
       </nav>
       <div class="topbar-actions">
-        <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open bustacell portal menu">
+        <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Portals — open bustacell portal menu">
           <span class="pnav-gem" aria-hidden="true"></span>
           <span class="pnav-label">Portals</span>
           <span class="pnav-caret" aria-hidden="true">▾</span>
         </button>
-        <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="Open Warp Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
+        <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="⌘K — Open Warp Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
         <a class="btn btn-ghost btn-sm" href="../" title="All 6 Unreal Audio Labs">← Audio Hub</a>
         <a class="btn btn-glass btn-sm era-pill is-cur" href="../unreal/">Unreal</a>
         <a class="btn btn-glass btn-sm era-pill" href="../ut99/">UT99</a>
@@ -167,7 +167,7 @@
         </div>
 
         <div class="toolbar-row">
-          <div class="scope-tabs" id="composerTabs" role="tablist" aria-label="Filter tracks by composer"></div>
+          <div class="scope-tabs" id="composerTabs" role="group" aria-label="Filter tracks by composer"></div>
           <div class="toolbar-right">
             <div class="search-box">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -220,7 +220,7 @@
           <p class="section-note">Every roar, hiss, prayer, and combat cry extracted straight from <code>UnrealShare.u</code> and <code>UnrealI.u</code> across Skaarj, Nali, Krall, Mercenaries, Titan/Queen/WarLord bosses, and human prisoners.</p>
         </div>
 
-        <div class="vp-cards" id="vpCards" role="tablist" aria-label="Select Voice Pack"></div>
+        <div class="vp-cards" id="vpCards" role="group" aria-label="Select Voice Pack"></div>
 
         <div class="duel-bar">
           <div class="duel-bar-left">
@@ -308,7 +308,7 @@
 
   <script>window.ERA_AUDIO_CONFIG = { era: "unreal", accent: "#7fe3c8" };</script>
   <script src="../shared/era-audio.js?v=1" defer></script>
-  <script src="../../assets/js/portal-nav.js?v=8" defer></script>
+  <script src="../../assets/js/portal-nav.js?v=9" defer></script>
   <script data-goatcounter="https://bustacell.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 </body>

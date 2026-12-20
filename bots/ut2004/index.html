@@ -21,16 +21,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/tokens.css">
-  <link rel="stylesheet" href="../shared/bot-styles.css?v=1">
-  <link rel="stylesheet" href="../../assets/css/portal-nav.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/tokens.css?v=3">
+  <link rel="stylesheet" href="../shared/bot-styles.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/portal-nav.css?v=4">
 </head>
 <body data-portal-page="bots-ut2004" data-portal-root="../../" data-era="ut2004" data-accent="#38b6ff">
   <a class="skip" href="#top">Skip to content</a>
 
   <header class="topbar" id="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="#top" aria-label="UT2004 Bot Yearbook &amp; Mind Lab">
+      <a class="brand" href="#top">
         <span class="brand-pulse" aria-hidden="true"></span>
         <span class="brand-title">UT2004 <span class="brand-sep">/</span> BOT LAB</span>
       </a>
@@ -41,12 +41,12 @@
         <a href="#versus">Comparator</a>
       </nav>
       <div class="topbar-actions">
-        <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open bustacell portal menu">
+        <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Portals — open bustacell portal menu">
           <span class="pnav-gem" aria-hidden="true"></span>
           <span class="pnav-label">Portals</span>
           <span class="pnav-caret" aria-hidden="true">▾</span>
         </button>
-        <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="Open Warp Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
+        <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="⌘K — Open Warp Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
         <a class="btn btn-ghost btn-sm" href="../" title="All 6 Unreal Bot Labs">← Bot Hub</a>
         <a class="btn btn-glass btn-sm era-pill" href="../unreal/">Unreal</a>
         <a class="btn btn-glass btn-sm era-pill" href="../ut99/">UT99</a>
@@ -144,7 +144,7 @@
           </div>
 
           <div class="hero-stage-bar">
-            <div class="hero-specimen-pills" id="heroSpecimens" role="tablist" aria-label="Featured 3D specimens"></div>
+            <div class="hero-specimen-pills" id="heroSpecimens" role="group" aria-label="Featured 3D specimens"></div>
             <button class="btn btn-ghost btn-xs" id="btnHeroHitbox" type="button" title="Toggle real collision cylinder &amp; headshot zone">Hitbox X-Ray</button>
           </div>
         </div>
@@ -235,11 +235,11 @@
                 <div class="ctrl-group">
                   <span class="ctrl-label">TEAM</span>
                   <div class="team-tint-row" id="teamTintGroup" role="group" aria-label="Team armor tint">
-                    <button class="swatch-btn active" data-team="default" style="background:linear-gradient(135deg,#667,#aab)" type="button" title="Original skin"></button>
-                    <button class="swatch-btn" data-team="red" style="background:#ef4444" type="button" title="Red team"></button>
-                    <button class="swatch-btn" data-team="blue" style="background:#3b82f6" type="button" title="Blue team"></button>
-                    <button class="swatch-btn" data-team="green" style="background:#22c55e" type="button" title="Green team"></button>
-                    <button class="swatch-btn" data-team="gold" style="background:#f59e0b" type="button" title="Gold team"></button>
+                    <button class="swatch-btn active" data-team="default" style="background:linear-gradient(135deg,#667,#aab)" type="button" title="Original skin" aria-label="Original skin"></button>
+                    <button class="swatch-btn" data-team="red" style="background:#ef4444" type="button" title="Red team" aria-label="Red team"></button>
+                    <button class="swatch-btn" data-team="blue" style="background:#3b82f6" type="button" title="Blue team" aria-label="Blue team"></button>
+                    <button class="swatch-btn" data-team="green" style="background:#22c55e" type="button" title="Green team" aria-label="Green team"></button>
+                    <button class="swatch-btn" data-team="gold" style="background:#f59e0b" type="button" title="Gold team" aria-label="Gold team"></button>
                   </div>
                 </div>
                 <div class="ctrl-group">
@@ -316,7 +316,7 @@
             <span class="lab-hint">Click any AI state to inspect its real engine trigger, behavior &amp; counter</span>
           </div>
           <div class="fsm-layout">
-            <div class="fsm-nodes" id="fsmNodes" role="tablist" aria-label="AI states"></div>
+            <div class="fsm-nodes" id="fsmNodes" role="group" aria-label="AI states"></div>
             <div class="fsm-detail" id="fsmDetail"></div>
           </div>
         </article>
@@ -335,7 +335,7 @@
         </div>
 
         <div class="yearbook-toolbar">
-          <div class="scope-tabs" id="teamFilterTabs" role="tablist" aria-label="Filter by faction"></div>
+          <div class="scope-tabs" id="teamFilterTabs" role="group" aria-label="Filter by faction"></div>
           <div class="yb-filters">
             <div class="search-box">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -433,7 +433,7 @@
 
   <script src="../shared/bot-webgl.js?v=3" defer></script>
   <script src="../shared/bot-app.js?v=3" defer></script>
-  <script src="../../assets/js/portal-nav.js?v=8" defer></script>
+  <script src="../../assets/js/portal-nav.js?v=9" defer></script>
   <script data-goatcounter="https://bustacell.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 </body>
