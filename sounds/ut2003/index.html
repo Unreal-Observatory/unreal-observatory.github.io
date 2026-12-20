@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UT2003 Audio Observatory &amp; Sound Lab — 35 Tracks, Announcer &amp; Voice Packs</title>
+  <meta name="description" content="Stream all 35 UT2003 soundtracks with live Web Audio FFT &amp; Arena Reverb, trigger 24 authentic announcer/bestiary clips, audition 184 voice lines across 8 packs, and fire 15 weapon SFX.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UT2003 Audio Observatory &amp; Sound Lab">
+  <meta property="og:description" content="35 full soundtracks, 24 announcer/bestiary pads, 8 voice packs &amp; 15 weapon SFX with live Web Audio FFT &amp; Arena Reverb.">
+  <meta property="og:url" content="https://bustacell.github.io/sounds/ut2003/">
+  <meta property="og:image" content="https://bustacell.github.io/sounds/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#b57dff">
+  <link rel="canonical" href="https://bustacell.github.io/sounds/ut2003/">
+  <link rel="icon" href="../favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../shared/era-audio.css?v=1">
+  <link rel="stylesheet" href="../../assets/css/portal-nav.css?v=3">
+  <style>:root { --era-accent: #b57dff; --era-accent-2: #f472b6; }</style>
+</head>
+<body data-portal-page="sounds-ut2003" data-portal-root="../../">
+  <a class="skip" href="#top">Skip to content</a>
+
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="UT2003 Audio Observatory">
+        <span class="brand-pulse" aria-hidden="true"></span>
+        <span class="brand-title">UT2003 <span class="brand-sep">/</span> AUDIO LAB</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#soundtrack">Soundtrack</a>
+        <a href="#announcer">Kill-Streak Lab</a>
+        <a href="#voices">8 Voice Packs</a>
+        <a href="#foley">Weapon SFX</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open bustacell portal menu">
+          <span class="pnav-gem" aria-hidden="true"></span>
+          <span class="pnav-label">Portals</span>
+          <span class="pnav-caret" aria-hidden="true">▾</span>
+        </button>
+        <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="Open Warp Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
+        <a class="btn btn-ghost btn-sm" href="../" title="All 6 Unreal Audio Labs">← Audio Hub</a>
+        <a class="btn btn-glass btn-sm era-pill" href="../unreal/">Unreal</a>
+        <a class="btn btn-glass btn-sm era-pill" href="../ut99/">UT99</a>
+        <a class="btn btn-glass btn-sm era-pill is-cur" href="../ut2003/">UT2003</a>
+        <a class="btn btn-glass btn-sm era-pill" href="../ut2004/">UT2004</a>
+        <a class="btn btn-glass btn-sm era-pill" href="../ut3/">UT3</a>
+        <a class="btn btn-glass btn-sm era-pill" href="../ut4/">UT4</a>
+        <button class="btn btn-ghost btn-sm" id="btnRandomTauntTop" type="button" title="Fire a random voice line">🔊 Voice</button>
+        <button class="btn btn-era btn-sm" id="btnHeroPlayTop" type="button">▶ UT2003 Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="hero-glow hero-glow-cyan"></div>
+        <div class="hero-glow hero-glow-gold"></div>
+      </div>
+
+      <div class="wrap hero-grid-layout">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="pill-live">UT2003 AUDIO LAB</span>
+            <span class="eyebrow-text">UNREAL TOURNAMENT 2003 · 35 OGG TRACKS · 4 ANNOUNCERS · 8 VOICE PACKS</span>
+          </div>
+
+          <h1 class="hero-title">
+            SOUNDS OF<br>
+            <span class="title-accent">UT2003.</span>
+          </h1>
+
+          <p class="hero-lead">Stream all 35 original Unreal Tournament 2003 soundtracks by Kevin Riepl &amp; Starsky Partridge, flip live between <strong>4 official Announcer Voices</strong> (Male, Female, Sexy &amp; Evil) in the Kill-Streak Sequencer, and audition 8 official UE2 Voice Packs with live <strong>Web Audio FFT &amp; Arena Reverb</strong>.</p>
+
+          <div class="hero-actions">
+            <button class="btn btn-era btn-lg" id="btnHeroPlayMain" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              Play UT2003 Main Menu
+            </button>
+            <a class="btn btn-glass btn-lg" href="#announcer">Launch Kill-Streak Lab ↓</a>
+            <a class="btn btn-ghost btn-lg" href="#voices">Explore 8 Voice Packs</a>
+          </div>
+
+          <div class="hero-stats" aria-label="Audio catalog summary">
+            <div class="stat-tile">
+              <div class="stat-label">Soundtrack</div>
+              <div class="stat-val stat-era" id="statTracks">35</div>
+              <div class="stat-sub">Ogg Vorbis · 4 Announcers</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Announcers</div>
+              <div class="stat-val stat-cyan" id="statAnnouncer">24</div>
+              <div class="stat-sub">24 callouts × 4 voice packs</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Voice Codex</div>
+              <div class="stat-val" id="statVoiceLines">184</div>
+              <div class="stat-sub">All 8 official UT2003 packs</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Weapon Foley</div>
+              <div class="stat-val" id="statSfx">15</div>
+              <div class="stat-sub">Lightning, Shock, Ion &amp; HUD</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="deck-card">
+          <div class="deck-head">
+            <div class="deck-id">
+              <span class="ping"><i id="audioStatusDot"></i></span>
+              <div>
+                <div class="deck-kicker" id="nowPlayingType">WEB AUDIO DSP · STANDBY</div>
+                <div class="deck-title" id="nowPlayingTitle">Select any track, voice, or weapon</div>
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-xs" id="btnStopAll" type="button" title="Stop playback">■ Stop</button>
+          </div>
+
+          <div class="fft-wrap">
+            <canvas id="fftCanvas" aria-label="Real-time Web Audio FFT spectrum and oscilloscope"></canvas>
+            <div class="fft-overlay-meta" aria-hidden="true">
+              <span id="fftRateTag">SPEED 1.00×</span>
+              <span id="fftReverbTag">REVERB: DRY</span>
+            </div>
+          </div>
+
+          <div class="deck-controls">
+            <div class="deck-ctrl-row">
+              <span class="ctrl-label">SPEED / PITCH</span>
+              <div class="pill-group" id="dspSpeedGroup" role="group" aria-label="Audio playback speed">
+                <button class="pill-btn" data-rate="0.5" type="button">0.5×</button>
+                <button class="pill-btn" data-rate="0.85" type="button">0.85×</button>
+                <button class="pill-btn active" data-rate="1" type="button">1.0×</button>
+                <button class="pill-btn" data-rate="1.1" type="button" title="Hardcore 1.1x speed">1.1× HC</button>
+                <button class="pill-btn" data-rate="1.25" type="button">1.25×</button>
+              </div>
+            </div>
+            <div class="deck-ctrl-row deck-ctrl-split">
+              <button class="lchip" id="btnReverbToggle" type="button" title="Live Web Audio ConvolverNode arena hall reverb">◌ Arena Reverb</button>
+              <label class="vol-wrap">
+                <span class="ctrl-label">MASTER</span>
+                <input type="range" id="masterVol" min="0" max="1" step="0.02" value="0.82" aria-label="Master volume">
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="soundtrack">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">01 · COMPLETE UT2003 OGG SOUNDTRACK ATLAS</div>
+            <h2 class="section-title">35 High-Octane UE2 Arena Anthems</h2>
+          </div>
+          <p class="section-note">UT2003 moved Unreal from tracker modules to full Ogg Vorbis electronic/metal scores by Kevin Riepl &amp; Starsky Partridge. Scrub any waveform or jump to the arena in <a class="inline-link" href="../../map-atlas/ut2003/">UT2003 Map Atlas</a>.</p>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="scope-tabs" id="composerTabs" role="tablist" aria-label="Filter tracks by composer"></div>
+          <div class="toolbar-right">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input type="search" id="trackSearch" placeholder="Search song, composer, map…" autocomplete="off">
+              <button class="search-clear" id="trackSearchClear" type="button" hidden aria-label="Clear search">×</button>
+            </div>
+            <button class="btn btn-glass btn-sm" id="btnShuffleTrack" type="button">✦ Shuffle</button>
+          </div>
+        </div>
+
+        <div class="tracks-grid" id="tracksGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="announcer">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">02 · 4-VOICE ANNOUNCER &amp; KILL-STREAK SEQUENCER</div>
+            <h2 class="section-title">Chain Wicked Sick &amp; Holy Shit Live</h2>
+          </div>
+          <p class="section-note">Switch instantly between UT2003's <strong>Male</strong>, <strong>Female</strong>, <strong>Sexy</strong>, and <strong>Evil</strong> announcers — mash <code>Space</code> to chain up to Ludicrous Kill &amp; Holy Shit or tap keys <code>1</code>–<code>9</code>.</p>
+        </div>
+
+        <div class="streak-grid">
+          <div class="streak-stage" id="streakStage">
+            <div class="ss-top">
+              <div class="ss-counters">
+                <div class="ss-stat"><span>TOTAL FRAGS</span><strong id="streakTotal">0</strong></div>
+                <div class="ss-stat"><span>MULTI-KILL CHAIN</span><strong id="streakMulti" class="stat-cyan">0×</strong></div>
+                <div class="ss-stat"><span>BEST SPREE</span><strong id="streakBest" class="stat-era">0</strong></div>
+              </div>
+              <div class="ss-top-actions">
+                <button class="btn btn-glass btn-xs" id="btnDemoRampage" type="button">▶ Auto Rampage</button>
+                <button class="btn btn-ghost btn-xs" id="btnResetStreak" type="button">↺ Reset</button>
+              </div>
+            </div>
+
+            <div class="ss-callout-arena">
+              <div class="ss-callout-kicker" id="streakSub">PRESS SPACE OR CLICK A WEAPON BELOW TO SCORE</div>
+              <div class="ss-callout-text" id="streakCallout">PREPARE TO FIGHT</div>
+              <div class="ss-window-wrap">
+                <div class="ss-window-lbl"><span>4.0s MULTI-KILL WINDOW</span><span id="streakTimerVal">READY</span></div>
+                <div class="ss-window-track"><div class="ss-window-fill" id="streakTimerFill"></div></div>
+              </div>
+            </div>
+
+            <div class="ss-triggers">
+              <button class="btn btn-era btn-lg ss-main-frag" id="btnScoreFrag" type="button">⚡ SCORE FRAG <kbd>SPACE</kbd></button>
+              <button class="weapon-trig" data-wfrag="shock" type="button"><span>Shock Combo</span><small>Vaporize</small></button>
+              <button class="weapon-trig" data-wfrag="sniper" type="button"><span>Headshot</span><small>Long Range</small></button>
+              <button class="weapon-trig" data-wfrag="flak" type="button"><span>Flak Blast</span><small>Close Range</small></button>
+              <button class="weapon-trig" data-wfrag="redeemer" type="button"><span>Super Weapon</span><small>+3 Instant</small></button>
+            </div>
+
+            <div class="killfeed" id="killFeed" aria-live="polite"></div>
+          </div>
+
+          <div class="announcer-board">
+            <div class="ab-head">
+              <div>
+                <div class="card-kicker">UT2003 · 24 CALLOUTS · MULTI-VOICE</div>
+                <h3>Direct Announcer Soundboard</h3>
+              </div>
+              <div class="ab-controls">
+                <div class="pill-group" id="annVoiceGroup" role="group" aria-label="Select Announcer Voice"></div>
+                <div class="pill-group" id="annCatGroup" role="group" aria-label="Filter announcer clips">
+                  <button class="pill-btn active" data-acat="all" type="button">All</button>
+                  <button class="pill-btn" data-acat="multi" type="button">Multi</button>
+                  <button class="pill-btn" data-acat="spree" type="button">Spree</button>
+                  <button class="pill-btn" data-acat="match" type="button">Match</button>
+                </div>
+              </div>
+            </div>
+            <div class="ann-pads" id="annPads"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="voices">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">03 · TAUNTPACK.UAX · ALL 8 OFFICIAL UT2003 VOICE PACKS</div>
+            <h2 class="section-title">Mercs, Juggernauts, Nightmares &amp; Robots</h2>
+          </div>
+          <p class="section-note">Audition taunts, tactical orders, and friendly-fire shouts across Mercenary Male/Female, Juggernaut Male/Female, Nightmare Male/Female, Alien Male, and Corrupt Robot — or start a <strong>Random Taunt Duel</strong>.</p>
+        </div>
+
+        <div class="vp-cards" id="vpCards" role="tablist" aria-label="Select Voice Pack"></div>
+
+        <div class="duel-bar">
+          <div class="duel-bar-left">
+            <button class="btn btn-era btn-sm" id="btnTauntDuel" type="button">⚔ Random Taunt Duel</button>
+            <div class="duel-readout" id="duelReadout">Click to pit two random voice packs roasting each other back-to-back.</div>
+          </div>
+          <div class="duel-bar-right">
+            <div class="pill-group" id="voiceCatGroup" role="group" aria-label="Filter voice category">
+              <button class="pill-btn active" data-vcat="all" type="button">All</button>
+              <button class="pill-btn" data-vcat="taunt" type="button">Taunts</button>
+              <button class="pill-btn" data-vcat="order" type="button">Orders</button>
+              <button class="pill-btn" data-vcat="comm" type="button">Comms</button>
+              <button class="pill-btn" data-vcat="ffire" type="button">FFire</button>
+              <button class="pill-btn" data-vcat="ack" type="button">Acks</button>
+            </div>
+            <div class="search-box search-box-sm">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input type="search" id="voiceSearch" placeholder="Search lines…" autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <div class="voice-meta-row">
+          <span id="voiceCount">Loading clips…</span>
+          <span class="voice-tip">Tip: toggle <strong>Arena Reverb</strong> or <strong>1.1× HC</strong> in the top DSP deck to transform every voice</span>
+        </div>
+
+        <div class="voice-grid" id="voiceGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="foley">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">04 · WEAPONSOUNDS.UAX &amp; GAMESOUNDS.UAX FOLEY BENCH</div>
+            <h2 class="section-title">15 Signature UT2003 Sound Effects</h2>
+          </div>
+          <p class="section-note">Polyphonic rapid-fire bench featuring the Lightning Gun, Shield Gun, Shock Combo, Ion Painter orbital strike, Adrenaline surge, and Bombing Run/CTF alerts.</p>
+        </div>
+        <div class="sfx-grid" id="sfxGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-left">
+        <div class="footer-brand">UT2003 AUDIO OBSERVATORY &amp; SOUND LAB</div>
+        <p class="footer-copy">
+          35 full soundtracks, 24 announcer/bestiary pads, 8 voice packs (184 clips) &amp; 15 weapon/vehicle SFX — part of the
+          <a class="inline-link" href="../">6-Era Unreal Audio Observatory</a>.
+          Also explore <a class="inline-link" href="../../toolkit/ut2003/">UT2003 AI Toolkit</a>,
+          <a class="inline-link" href="../../map-atlas/ut2003/">UT2003 Map Atlas</a>, and
+          <a class="inline-link" href="../../bots/ut2003/">UT2003 Bot Lab</a>.
+          Unreal &amp; Unreal Tournament audio assets are copyright Epic Games, Inc. and Digital Extremes. Unofficial fan preservation lab.
+        </p>
+      </div>
+      <div class="footer-right">
+        <a class="btn btn-ghost btn-sm" href="../">← 6-Era Audio Hub</a>
+        <a class="btn btn-ghost btn-sm" href="../../toolkit/ut2003/">UT2003 Toolkit</a>
+        <a class="btn btn-ghost btn-sm" href="../../map-atlas/ut2003/">Map Atlas</a>
+        <a class="btn btn-ghost btn-sm" href="../../bots/ut2003/">Bot Lab</a>
+        <a class="btn btn-ghost btn-sm" href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mini-player" id="miniPlayer" hidden>
+    <div class="wrap mini-inner">
+      <div class="mp-left">
+        <button class="mp-btn" id="mpPlayPause" type="button" aria-label="Play or pause track">❚❚</button>
+        <div class="mp-meta">
+          <strong id="mpTitle">Loading…</strong>
+          <span id="mpSub">UT2003</span>
+        </div>
+      </div>
+      <div class="mp-prog-wrap" id="mpProgWrap"><div class="mp-prog-fill" id="mpProgFill"></div></div>
+      <div class="mp-right">
+        <span class="mp-time" id="mpTime">0:00 / 0:00</span>
+        <button class="btn btn-ghost btn-xs" id="mpNext" type="button">Next →</button>
+        <button class="btn btn-ghost btn-xs" id="mpStop" type="button">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script>window.ERA_AUDIO_CONFIG = { era: "ut2003", accent: "#b57dff" };</script>
+  <script src="../shared/era-audio.js?v=1" defer></script>
+  <script src="../../assets/js/portal-nav.js?v=8" defer></script>
+  <script data-goatcounter="https://bustacell.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

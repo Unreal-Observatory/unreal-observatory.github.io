@@ -121,7 +121,7 @@
         fetch('data/bots.json'),
         fetch('data/mind-duel.json'),
         fetch('../../map-atlas/ut99/data/maps/dm-deck16-2.json'),
-        fetch('../../sounds/data/sounds.json').catch(() => null),
+        fetch('../../sounds/ut99/data/sounds.json').catch(() => null),
       ]);
       state.botsData = await botsRes.json();
       state.bots = state.botsData.bots;
@@ -1317,7 +1317,7 @@
       state.voiceAudio.pause();
       state.voiceAudio = null;
     }
-    const audio = new Audio(`../../sounds/${line.audio}`);
+    const audio = new Audio(`../../sounds/ut99/${line.audio}`);
     state.voiceAudio = audio;
     const btn = $('#btnPlayTaunt');
     if (btn) {

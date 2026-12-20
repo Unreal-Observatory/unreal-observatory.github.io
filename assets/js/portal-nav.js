@@ -34,7 +34,7 @@
       featured: true,
       kicker: "PORTAL · OBSERVATORY HUB",
       title: "bustacell.github.io",
-      desc: "Interactive 3D holographic Unreal stage, all 6 AI Toolkits, 433-map blueprint deck, .umx audio observatory, and ~ / ⌘K Commander.",
+      desc: "Interactive 3D holographic Unreal stage, all 6 AI Toolkits, 433-map blueprint deck, 387 WebGL bots, 182-track 6-era Audio Observatory, and ~ / ⌘K Commander.",
       href: url(""),
       accent: "#38b6ff",
       keywords: "home portal hub main landing 3d hologram observatory",
@@ -84,12 +84,20 @@
     },
     {
       id: "sounds",
-      kicker: "04 · 27 .UMX TRACKS",
-      title: "UT99 Audio Lab",
-      desc: "All 27 original Impulse Tracker soundtracks, Announcer Kill-Streak Sequencer, 5 Voice Packs, Weapon SFX, and Web Audio FFT.",
+      kicker: "04 · 182 TRACKS · ALL 6 ERAS",
+      title: "Audio Observatory",
+      desc: "All 182 unique soundtracks (.umx, .ogg, .upk & .pak), Theme Evolution A/B Lab, 8-voice Cross-Era Announcer Showdown, 48 Voice Packs (957 lines) & 101 Weapon SFX.",
       href: url("sounds/"),
       accent: "#f472b6",
-      keywords: "sounds audio music umx foregone destruction announcer monster kill voice packs fft",
+      sublinks: [
+        { label: "Unreal · 48", href: url("sounds/unreal/"), id: "sounds-unreal", accent: "#7fe3c8" },
+        { label: "UT99 · 27", href: url("sounds/ut99/"), id: "sounds-ut99", accent: "#f4b740" },
+        { label: "UT2003 · 35", href: url("sounds/ut2003/"), id: "sounds-ut2003", accent: "#b57dff" },
+        { label: "UT2004 · 64", href: url("sounds/ut2004/"), id: "sounds-ut2004", accent: "#38b6ff" },
+        { label: "UT3 · 28", href: url("sounds/ut3/"), id: "sounds-ut3", accent: "#ff7b29" },
+        { label: "UT4 · 14", href: url("sounds/ut4/"), id: "sounds-ut4", accent: "#2ee68a" },
+      ],
+      keywords: "sounds audio music ost soundtrack umx ogg foregone destruction dusk horizon godown kevin riepl jesper kyd rom di prisco announcer monster kill sexy evil voice packs fft",
     },
     {
       id: "discords",
@@ -126,7 +134,14 @@
     { group: "Direct Jumps", title: "UT4 AI Toolkit", sub: "/toolkit/ut4/", href: url("toolkit/ut4/"), accent: "#2ee68a", keywords: "ut4 toolkit download start maps parallax 3d trial" },
     { group: "Direct Jumps", title: "Start here · first steps with an AI agent", sub: "/toolkit/#start", href: url("toolkit/#start"), accent: "#f4b740", keywords: "start here beginner newbie getting started install setup how to begin /start claude code" },
     { group: "Direct Jumps", title: "UT99 AI Toolkit · Latest ZIP Releases", sub: "/toolkit/ut99/#releases", href: url("toolkit/ut99/#releases"), accent: "#f4b740", keywords: "download zip latest release version" },
-    { group: "Direct Jumps", title: "Audio Lab · Announcer Kill-Streak Lab", sub: "/sounds/#announcer", href: url("sounds/#announcer"), accent: "#f472b6", keywords: "monster kill headshot godlike announcer" },
+    { group: "Direct Jumps", title: "Audio Observatory · Theme Evolution A/B Lab (1998–UT4)", sub: "/sounds/#evolution", href: url("sounds/#evolution"), accent: "#f472b6", keywords: "foregone godown mech8 skyward remix theme evolution music" },
+    { group: "Direct Jumps", title: "Audio Observatory · Cross-Era Announcer Showdown", sub: "/sounds/#showdown", href: url("sounds/#showdown"), accent: "#f472b6", keywords: "monster kill headshot godlike sexy evil announcer showdown" },
+    { group: "Direct Jumps", title: "Audio Lab · Unreal (1998) 48 .UMX & Na Pali Bestiary", sub: "/sounds/unreal/", href: url("sounds/unreal/"), accent: "#7fe3c8", keywords: "unreal 1998 dusk horizon vortex rikers skaarj roar umx music" },
+    { group: "Direct Jumps", title: "Audio Lab · UT99 Kill-Streak Lab & 27 .UMX", sub: "/sounds/ut99/#announcer", href: url("sounds/ut99/#announcer"), accent: "#f4b740", keywords: "ut99 monster kill headshot godlike foregone announcer" },
+    { group: "Direct Jumps", title: "Audio Lab · UT2003 35 OGG & 4 Announcer Voices", sub: "/sounds/ut2003/", href: url("sounds/ut2003/"), accent: "#b57dff", keywords: "ut2003 kevin riepl starsky partridge sexy evil announcer music" },
+    { group: "Direct Jumps", title: "Audio Lab · UT2004 64 Tracks & 5 Announcer Voices", sub: "/sounds/ut2004/", href: url("sounds/ut2004/"), accent: "#38b6ff", keywords: "ut2004 onslaught hyperblast rankin convoy sexy evil announcer music" },
+    { group: "Direct Jumps", title: "Audio Lab · UT3 Jesper Kyd, Rom Di Prisco & 15 Voices", sub: "/sounds/ut3/", href: url("sounds/ut3/"), accent: "#ff7b29", keywords: "ut3 jesper kyd rom di prisco darkwalker reaper music announcer" },
+    { group: "Direct Jumps", title: "Audio Lab · UT4 Foregone Remake & UE4 Audio", sub: "/sounds/ut4/", href: url("sounds/ut4/"), accent: "#2ee68a", keywords: "ut4 foregone godown district theta mekalopolis announcer music" },
     { group: "Direct Jumps", title: "Bot Lab · Unreal (1998) Skaarj Warrior & Bestiary", sub: "/bots/unreal/#bot=sp-skaarj-warrior", href: url("bots/unreal/#bot=sp-skaarj-warrior"), accent: "#7fe3c8", keywords: "unreal 1998 skaarj titan queen monster bestiary bot" },
     { group: "Direct Jumps", title: "Bot Lab · UT99 Loque vs. Xan Mind Replay", sub: "/bots/ut99/#mind-replay", href: url("bots/ut99/#mind-replay"), accent: "#f4b740", keywords: "ut99 loque xan mind replay ddmind bot" },
     { group: "Direct Jumps", title: "Bot Lab · UT2003 Gorge & Skeletal Roster (49)", sub: "/bots/ut2003/#bot=gorge", href: url("bots/ut2003/#bot=gorge"), accent: "#b57dff", keywords: "ut2003 gorge juggernaut skeletal bot" },
@@ -144,9 +159,12 @@
   ];
 
   const CONSOLE_CMDS = [
-    { group: "UT99 Console (~)", cmd: "play foregone", title: "play foregone", sub: "Play Foregone Destruction (.umx)", accent: "#f472b6", keywords: "music play foregone umx audio" },
-    { group: "UT99 Console (~)", cmd: "play godown", title: "play godown", sub: "Play Go Down (DM-Deck16][ theme)", accent: "#f472b6", keywords: "music play godown deck16" },
-    { group: "UT99 Console (~)", cmd: "play mech8", title: "play mech8", sub: "Play Mechanism Eight (.umx)", accent: "#f472b6", keywords: "music play mech8 mechanism" },
+    { group: "UT99 Console (~)", cmd: "play foregone", title: "play foregone", sub: "Play Foregone Destruction (UT99 .umx)", accent: "#f4b740", keywords: "music play foregone umx audio" },
+    { group: "UT99 Console (~)", cmd: "play dusk", title: "play dusk", sub: "Play Dusk Horizon (Unreal 1998 .umx)", accent: "#7fe3c8", keywords: "music play dusk unreal 1998 nyleve" },
+    { group: "UT99 Console (~)", cmd: "play godown", title: "play godown", sub: "Play Go Down (DM-Deck16][ theme)", accent: "#f4b740", keywords: "music play godown deck16" },
+    { group: "UT99 Console (~)", cmd: "play ut2004", title: "play ut2004", sub: "Play UT2004 Main Theme (Kevin Riepl)", accent: "#38b6ff", keywords: "music play ut2004 kevin riepl" },
+    { group: "UT99 Console (~)", cmd: "play ut3", title: "play ut3", sub: "Play UT3 Main Theme (Jesper Kyd)", accent: "#ff7b29", keywords: "music play ut3 jesper kyd" },
+    { group: "UT99 Console (~)", cmd: "play foregone4", title: "play foregone4", sub: "Play Foregone Destruction (UT4 Remake)", accent: "#2ee68a", keywords: "music play foregone ut4" },
     { group: "UT99 Console (~)", cmd: "monsterkill", title: "monsterkill", sub: "Fire real UT99 M-M-M-Monster Kill announcer", accent: "#ff5a48", keywords: "easter egg announcer monsterkill" },
     { group: "UT99 Console (~)", cmd: "headshot", title: "headshot", sub: "Fire real UT99 Headshot announcer", accent: "#ff5a48", keywords: "easter egg announcer headshot" },
     { group: "UT99 Console (~)", cmd: "shock", title: "shock", sub: "Detonate ASMD Shock Combo SFX", accent: "#52d3ff", keywords: "shock combo sfx easter egg" },
@@ -359,27 +377,32 @@
 
     // Fallback sound commands on sub-sites that don't have the homepage audio engine
     const sfxMap = {
-      monsterkill: "sounds/audio/announcer/monsterkill.mp3",
-      headshot: "sounds/audio/announcer/headshot.mp3",
-      godlike: "sounds/audio/announcer/godlike.mp3",
-      god: "sounds/audio/announcer/godlike.mp3",
-      iamtheone: "sounds/audio/announcer/godlike.mp3",
-      unstoppable: "sounds/audio/announcer/unstoppable.mp3",
-      firstblood: "sounds/audio/announcer/firstblood.mp3",
-      rampage: "sounds/audio/announcer/rampage.mp3",
-      shock: "sounds/audio/sfx/shock-combo.mp3",
-      redeemer: "sounds/audio/sfx/redeemer-nuke.mp3",
+      monsterkill: "sounds/ut99/audio/announcer/monsterkill.mp3",
+      headshot: "sounds/ut99/audio/announcer/headshot.mp3",
+      godlike: "sounds/ut99/audio/announcer/godlike.mp3",
+      god: "sounds/ut99/audio/announcer/godlike.mp3",
+      iamtheone: "sounds/ut99/audio/announcer/godlike.mp3",
+      unstoppable: "sounds/ut99/audio/announcer/unstoppable.mp3",
+      firstblood: "sounds/ut99/audio/announcer/firstblood.mp3",
+      rampage: "sounds/ut99/audio/announcer/rampage.mp3",
+      shock: "sounds/ut99/audio/sfx/shock-combo.mp3",
+      redeemer: "sounds/ut99/audio/sfx/redeemer-nuke.mp3",
     };
     if (sfxMap[clean]) {
       playFallbackAudio(sfxMap[clean]);
       return true;
     }
     const trackMap = {
-      "play foregone": "sounds/audio/music/foregone.mp3",
-      "play godown": "sounds/audio/music/godown.mp3",
-      "play mech8": "sounds/audio/music/mech8.mp3",
-      "play razor": "sounds/audio/music/razor-ub.mp3",
-      "play skyward": "sounds/audio/music/skyward.mp3",
+      "play foregone": "sounds/ut99/audio/music/foregone.mp3",
+      "play godown": "sounds/ut99/audio/music/godown.mp3",
+      "play mech8": "sounds/ut99/audio/music/mech8.mp3",
+      "play razor": "sounds/ut99/audio/music/razor-ub.mp3",
+      "play skyward": "sounds/ut99/audio/music/skyward.mp3",
+      "play dusk": "sounds/unreal/audio/music/dusk.m4a",
+      "play ut2003": "sounds/ut2003/audio/music/kr-ut2003-menu.m4a",
+      "play ut2004": "sounds/ut2004/audio/music/kr-ut2004-menu.m4a",
+      "play ut3": "sounds/ut3/audio/music/ut2007menu01.m4a",
+      "play foregone4": "sounds/ut4/audio/music/foregone.m4a",
     };
     if (trackMap[clean]) {
       if (sharedAudio) { sharedAudio.pause(); }
