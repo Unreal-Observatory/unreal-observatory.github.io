@@ -1127,7 +1127,7 @@
 
       const [meshData] = await Promise.all([
         meshPromise,
-        texUrl ? this._loadTexture(texUrl) : Promise.resolve(),
+        texUrl ? this._loadTexture(texUrl, token) : Promise.resolve(),
       ]);
       if (token !== this._loadToken || this.destroyed) return;
 
@@ -1293,12 +1293,12 @@
       gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh._wireIdx, gl.STATIC_DRAW);
     }
 
-    _loadTexture(url) {
+    _loadTexture(url, token) {
       return new Promise((resolve) => {
         const img = new Image();
         img.crossOrigin = 'anonymous';
         img.onload = () => {
-          if (this.destroyed) return resolve();
+          if (this.destroyed || (token !== undefined && token !== this._loadToken)) return resolve();
           const gl = this.gl;
           gl.bindTexture(gl.TEXTURE_2D, this.tex);
           gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);

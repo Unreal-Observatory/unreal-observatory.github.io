@@ -152,11 +152,15 @@
       initExtras();
 
       // Support deep links like /bots/ut99/#bot=boss-boss-xan
-      const hashBot = (window.location.hash || '').match(/^#bot=([^&]+)/i);
-      if (hashBot) {
-        const target = state.byId.get(decodeURIComponent(hashBot[1]));
-        if (target) selectStudioBot(target.id, true);
-      }
+      const applyHashBot = () => {
+        const hashBot = (window.location.hash || '').match(/^#bot=([^&]+)/i);
+        if (hashBot) {
+          const target = state.byId.get(decodeURIComponent(hashBot[1]));
+          if (target && state.selectedBot?.id !== target.id) selectBot(target.id, true);
+        }
+      };
+      applyHashBot();
+      window.addEventListener('hashchange', applyHashBot);
     } catch (err) {
       console.error('Failed to initialize /bots/ut99:', err);
     }
@@ -338,9 +342,10 @@
       else if (e.key.toLowerCase() === 'f') state.studioStage.focusFace(true);
     });
 
-    // Initial bot (check ?bot= query param or default to Xan)
-    const qBot = new URLSearchParams(location.search).get('bot');
-    selectBot(state.byId.has(qBot) ? qBot : state.bots[0].id);
+    // Initial bot (check #bot= hash or ?bot= query param, else default to Xan)
+    const hBot = (window.location.hash || '').match(/^#bot=([^&]+)/i);
+    const qBot = (hBot ? decodeURIComponent(hBot[1]) : null) || new URLSearchParams(location.search).get('bot');
+    selectBot(state.byId.has(qBot) ? qBot : state.bots[0].id, Boolean(hBot && state.byId.has(qBot)));
   }
 
   function stepBot(delta) {

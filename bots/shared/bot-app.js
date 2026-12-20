@@ -247,7 +247,13 @@
       else if (e.key.toLowerCase() === 'f') state.studioStage.focusFace(true);
     });
 
-    selectStudioBot(state.bots[0].id, false);
+    const initHash = (window.location.hash || '').replace(/^#/, '').match(/^bot=([^&]+)/i);
+    const initId = initHash ? decodeURIComponent(initHash[1]) : null;
+    if (initId && state.byId.has(initId)) {
+      selectStudioBot(initId, true);
+    } else {
+      selectStudioBot(state.bots[0].id, false);
+    }
   }
 
   function renderAnimPills(seqs, activeId) {
@@ -901,7 +907,7 @@
     const mBot = h.match(/^bot=([^&]+)/i);
     if (mBot) {
       const id = decodeURIComponent(mBot[1]);
-      if (state.byId.has(id)) selectStudioBot(id, true);
+      if (state.byId.has(id) && state.selectedId !== id) selectStudioBot(id, true);
     }
     const mVs = h.match(/^vs=([^,&]+),([^&]+)/i);
     if (mVs) {
