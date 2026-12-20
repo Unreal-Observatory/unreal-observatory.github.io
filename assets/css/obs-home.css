@@ -50,6 +50,14 @@ code, kbd { font-family: var(--mono); }
   white-space: nowrap;
   min-width: 0;
 }
+.brand-emblem {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  object-fit: cover;
+  box-shadow: 0 0 12px rgba(255, 140, 56, 0.35);
+}
 .brand-pulse {
   width: 9px;
   height: 9px;
