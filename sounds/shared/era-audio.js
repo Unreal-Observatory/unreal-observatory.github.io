@@ -12,7 +12,7 @@
   const CFG = window.ERA_AUDIO_CONFIG || {};
   const ERA = CFG.era || 'unreal';
   const ACCENT = CFG.accent || '#7fe3c8';
-  const MAP_ATLAS_BASE = `../../map-atlas/${ERA}/#map=`;
+  const MAP_ATLAS_BASE = `https://bustacell.github.io/map-atlas/${ERA}/#map=`;
   const BOT_BASE = `../../bots/${ERA}/`;
 
   /* ==================== WEB AUDIO DSP ENGINE ==================== */

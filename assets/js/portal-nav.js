@@ -1,5 +1,9 @@
-/* bustacell.github.io — Universal Portal Switcher Drawer & ⌘K / ~ Warp Palette
- * Shared across all public pages. Intentionally excludes unlisted dashboards (/insights, /youtube).
+/* Universal Portal Switcher Drawer & ⌘K / ~ Warp Palette
+ * Shared by two sister sites (identical file in both repos):
+ *   - main: bustacell.github.io           → AI Toolkits, Map Atlas, 50 Caps, Discords
+ *   - obs:  unreal-observatory.github.io  → Bot Observatory, Audio Observatory
+ * Each page declares <body data-portal-site="main|obs"> (defaults to "main").
+ * Intentionally excludes unlisted dashboards (/insights, /youtube).
  */
 (() => {
   "use strict";
@@ -8,7 +12,16 @@
   const CURRENT = body.dataset.portalPage || "";
   const ROOT = (body.dataset.portalRoot !== undefined ? body.dataset.portalRoot : "./");
 
-  const url = (rel) => ROOT + rel;
+  const SITE = body.dataset.portalSite === "obs" ? "obs" : "main";
+  const BASES = {
+    main: "https://bustacell.github.io/",
+    obs: "https://unreal-observatory.github.io/",
+  };
+  // Same-site links stay relative (work locally); sister-site links are absolute.
+  const on = (site, rel) => (site === SITE ? ROOT + rel : BASES[site] + rel);
+  const M = (rel) => on("main", rel);
+  const O = (rel) => on("obs", rel);
+  const url = M;
 
   const PORTALS = [
     {
@@ -34,10 +47,25 @@
       featured: true,
       kicker: "PORTAL · OBSERVATORY HUB",
       title: "bustacell.github.io",
-      desc: "Interactive 3D holographic Unreal stage, all 6 AI Toolkits, 433-map blueprint deck, 387 WebGL bots, 182-track 6-era Audio Observatory, and ~ / ⌘K Commander.",
+      desc: "Interactive 3D Unreal stage, all 6 AI Toolkits, the 433-map Atlas, 50 Caps telemetry replay, and ~ / ⌘K Commander.",
       href: url(""),
       accent: "#38b6ff",
-      keywords: "home portal hub main landing 3d hologram observatory",
+      keywords: "home portal hub main landing 3d hologram bustacell toolkits atlas",
+    },
+    {
+      id: "obs-home",
+      site: "obs",
+      featured: true,
+      kicker: "SISTER SITE · BOTS & AUDIO",
+      title: "Unreal Observatory",
+      desc: "387 animated WebGL bots & monsters and 182 soundtracks across all 6 Unreal eras — voice taunts, AI Brain Labs, Theme Evolution & Announcer Showdown.",
+      href: O(""),
+      accent: "#ff8c38",
+      sublinks: [
+        { label: "Bot Observatory", href: O("bots/"), id: "obs-bots-link", accent: "#ff8c38" },
+        { label: "Audio Observatory", href: O("sounds/"), id: "obs-sounds-link", accent: "#f472b6" },
+      ],
+      keywords: "unreal observatory sister site bots audio sounds music voices webgl",
     },
     {
       id: "map-atlas",
@@ -58,41 +86,43 @@
     },
     {
       id: "bots",
-      kicker: "02 · 387 SPECIMENS · ALL 6 ERAS",
+      site: "obs",
+      kicker: "01 · 387 SPECIMENS · ALL 6 ERAS",
       title: "Bot Observatory",
       desc: "All 387 character entries & Na Pali monsters in animated WebGL 3D, playable voice taunts, Returning Legends, 6 AI Brain Labs, and Loque vs. Xan Mind Replay.",
-      href: url("bots/"),
+      href: O("bots/"),
       accent: "#ff8c38",
       sublinks: [
-        { label: "Unreal · 50", href: url("bots/unreal/"), id: "bots-unreal", accent: "#7fe3c8" },
-        { label: "UT99 · 67", href: url("bots/ut99/"), id: "bots-ut99", accent: "#f4b740" },
-        { label: "UT2003 · 49", href: url("bots/ut2003/"), id: "bots-ut2003", accent: "#b57dff" },
-        { label: "UT2004 · 88", href: url("bots/ut2004/"), id: "bots-ut2004", accent: "#38b6ff" },
-        { label: "UT3 · 76", href: url("bots/ut3/"), id: "bots-ut3", accent: "#ff7b29" },
-        { label: "UT4 · 57", href: url("bots/ut4/"), id: "bots-ut4", accent: "#2ee68a" },
+        { label: "Unreal · 50", href: O("bots/unreal/"), id: "bots-unreal", accent: "#7fe3c8" },
+        { label: "UT99 · 67", href: O("bots/ut99/"), id: "bots-ut99", accent: "#f4b740" },
+        { label: "UT2003 · 49", href: O("bots/ut2003/"), id: "bots-ut2003", accent: "#b57dff" },
+        { label: "UT2004 · 88", href: O("bots/ut2004/"), id: "bots-ut2004", accent: "#38b6ff" },
+        { label: "UT3 · 76", href: O("bots/ut3/"), id: "bots-ut3", accent: "#ff7b29" },
+        { label: "UT4 · 57", href: O("bots/ut4/"), id: "bots-ut4", accent: "#2ee68a" },
       ],
       keywords: "bots yearbook bestiary skaarj xan loque malcolm brock lauren gorge reaper akasha garog krall titan ddmind deck16 brain lab 3d lodmesh voices taunts",
     },
     {
       id: "sounds",
-      kicker: "03 · 182 TRACKS · ALL 6 ERAS",
+      site: "obs",
+      kicker: "02 · 182 TRACKS · ALL 6 ERAS",
       title: "Audio Observatory",
       desc: "All 182 unique soundtracks (.umx, .ogg, .upk & .pak), Theme Evolution A/B Lab, 8-voice Cross-Era Announcer Showdown, 48 Voice Packs (957 lines) & 101 Weapon SFX.",
-      href: url("sounds/"),
+      href: O("sounds/"),
       accent: "#f472b6",
       sublinks: [
-        { label: "Unreal · 48", href: url("sounds/unreal/"), id: "sounds-unreal", accent: "#7fe3c8" },
-        { label: "UT99 · 27", href: url("sounds/ut99/"), id: "sounds-ut99", accent: "#f4b740" },
-        { label: "UT2003 · 35", href: url("sounds/ut2003/"), id: "sounds-ut2003", accent: "#b57dff" },
-        { label: "UT2004 · 64", href: url("sounds/ut2004/"), id: "sounds-ut2004", accent: "#38b6ff" },
-        { label: "UT3 · 28", href: url("sounds/ut3/"), id: "sounds-ut3", accent: "#ff7b29" },
-        { label: "UT4 · 14", href: url("sounds/ut4/"), id: "sounds-ut4", accent: "#2ee68a" },
+        { label: "Unreal · 48", href: O("sounds/unreal/"), id: "sounds-unreal", accent: "#7fe3c8" },
+        { label: "UT99 · 27", href: O("sounds/ut99/"), id: "sounds-ut99", accent: "#f4b740" },
+        { label: "UT2003 · 35", href: O("sounds/ut2003/"), id: "sounds-ut2003", accent: "#b57dff" },
+        { label: "UT2004 · 64", href: O("sounds/ut2004/"), id: "sounds-ut2004", accent: "#38b6ff" },
+        { label: "UT3 · 28", href: O("sounds/ut3/"), id: "sounds-ut3", accent: "#ff7b29" },
+        { label: "UT4 · 14", href: O("sounds/ut4/"), id: "sounds-ut4", accent: "#2ee68a" },
       ],
       keywords: "sounds audio music ost soundtrack umx ogg foregone destruction dusk horizon godown kevin riepl jesper kyd rom di prisco announcer monster kill sexy evil voice packs fft",
     },
     {
       id: "discords",
-      kicker: "04 · 20 SERVERS",
+      kicker: "03 · 20 SERVERS",
       title: "UT99 Discords",
       desc: "Verified permanent invites to OldUnreal, UT99.org, PassionateGaming, PlayUnreal, BunnyTrack, Siege, and more.",
       href: url("discords/"),
@@ -126,21 +156,21 @@
     { group: "Direct Jumps", title: "UT4 AI Toolkit", sub: "/toolkit/ut4/", href: url("toolkit/ut4/"), accent: "#2ee68a", keywords: "ut4 toolkit download start maps parallax 3d trial" },
     { group: "Direct Jumps", title: "Start here · first steps with an AI agent", sub: "/toolkit/#start", href: url("toolkit/#start"), accent: "#f4b740", keywords: "start here beginner newbie getting started install setup how to begin /start claude code" },
     { group: "Direct Jumps", title: "UT99 AI Toolkit · Latest ZIP Releases", sub: "/toolkit/ut99/#releases", href: url("toolkit/ut99/#releases"), accent: "#f4b740", keywords: "download zip latest release version" },
-    { group: "Direct Jumps", title: "Audio Observatory · Theme Evolution A/B Lab (1998–UT4)", sub: "/sounds/#evolution", href: url("sounds/#evolution"), accent: "#f472b6", keywords: "foregone godown mech8 skyward remix theme evolution music" },
-    { group: "Direct Jumps", title: "Audio Observatory · Cross-Era Announcer Showdown", sub: "/sounds/#showdown", href: url("sounds/#showdown"), accent: "#f472b6", keywords: "monster kill headshot godlike sexy evil announcer showdown" },
-    { group: "Direct Jumps", title: "Audio Lab · Unreal (1998) 48 .UMX & Na Pali Bestiary", sub: "/sounds/unreal/", href: url("sounds/unreal/"), accent: "#7fe3c8", keywords: "unreal 1998 dusk horizon vortex rikers skaarj roar umx music" },
-    { group: "Direct Jumps", title: "Audio Lab · UT99 Kill-Streak Lab & 27 .UMX", sub: "/sounds/ut99/#announcer", href: url("sounds/ut99/#announcer"), accent: "#f4b740", keywords: "ut99 monster kill headshot godlike foregone announcer" },
-    { group: "Direct Jumps", title: "Audio Lab · UT2003 35 OGG & 4 Announcer Voices", sub: "/sounds/ut2003/", href: url("sounds/ut2003/"), accent: "#b57dff", keywords: "ut2003 kevin riepl starsky partridge sexy evil announcer music" },
-    { group: "Direct Jumps", title: "Audio Lab · UT2004 64 Tracks & 5 Announcer Voices", sub: "/sounds/ut2004/", href: url("sounds/ut2004/"), accent: "#38b6ff", keywords: "ut2004 onslaught hyperblast rankin convoy sexy evil announcer music" },
-    { group: "Direct Jumps", title: "Audio Lab · UT3 Jesper Kyd, Rom Di Prisco & 15 Voices", sub: "/sounds/ut3/", href: url("sounds/ut3/"), accent: "#ff7b29", keywords: "ut3 jesper kyd rom di prisco darkwalker reaper music announcer" },
-    { group: "Direct Jumps", title: "Audio Lab · UT4 Foregone Remake & UE4 Audio", sub: "/sounds/ut4/", href: url("sounds/ut4/"), accent: "#2ee68a", keywords: "ut4 foregone godown district theta mekalopolis announcer music" },
-    { group: "Direct Jumps", title: "Bot Lab · Unreal (1998) Skaarj Warrior & Bestiary", sub: "/bots/unreal/#bot=sp-skaarj-warrior", href: url("bots/unreal/#bot=sp-skaarj-warrior"), accent: "#7fe3c8", keywords: "unreal 1998 skaarj titan queen monster bestiary bot" },
-    { group: "Direct Jumps", title: "Bot Lab · UT99 Loque vs. Xan Mind Replay", sub: "/bots/ut99/#mind-replay", href: url("bots/ut99/#mind-replay"), accent: "#f4b740", keywords: "ut99 loque xan mind replay ddmind bot" },
-    { group: "Direct Jumps", title: "Bot Lab · UT2003 Gorge & Skeletal Roster (49)", sub: "/bots/ut2003/#bot=gorge", href: url("bots/ut2003/#bot=gorge"), accent: "#b57dff", keywords: "ut2003 gorge juggernaut skeletal bot" },
-    { group: "Direct Jumps", title: "Bot Lab · UT2004 Malcolm & Onslaught AI (88)", sub: "/bots/ut2004/#bot=malcolm", href: url("bots/ut2004/#bot=malcolm"), accent: "#38b6ff", keywords: "ut2004 malcolm xan onslaught bot" },
-    { group: "Direct Jumps", title: "Bot Lab · UT3 Reaper Modular Armor (76)", sub: "/bots/ut3/#bot=reaper", href: url("bots/ut3/#bot=reaper"), accent: "#ff7b29", keywords: "ut3 reaper akasha ronin necris krall bot" },
-    { group: "Direct Jumps", title: "Bot Lab · UT4 Iron Skull Garog & C++ UTBot (57)", sub: "/bots/ut4/#bot=ironskull-garog", href: url("bots/ut4/#bot=ironskull-garog"), accent: "#2ee68a", keywords: "ut4 garog skaarj loque malcolm cpp utbot" },
-    { group: "Direct Jumps", title: "Bot Observatory · Returning Legends (1998–UT4)", sub: "/bots/#legends", href: url("bots/#legends"), accent: "#ff8c38", keywords: "returning legends malcolm xan lauren loque evolution" },
+    { site: "obs", group: "Direct Jumps", title: "Audio Observatory · Theme Evolution A/B Lab (1998–UT4)", sub: "/sounds/#evolution", href: O("sounds/#evolution"), accent: "#f472b6", keywords: "foregone godown mech8 skyward remix theme evolution music" },
+    { site: "obs", group: "Direct Jumps", title: "Audio Observatory · Cross-Era Announcer Showdown", sub: "/sounds/#showdown", href: O("sounds/#showdown"), accent: "#f472b6", keywords: "monster kill headshot godlike sexy evil announcer showdown" },
+    { site: "obs", group: "Direct Jumps", title: "Audio Lab · Unreal (1998) 48 .UMX & Na Pali Bestiary", sub: "/sounds/unreal/", href: O("sounds/unreal/"), accent: "#7fe3c8", keywords: "unreal 1998 dusk horizon vortex rikers skaarj roar umx music" },
+    { site: "obs", group: "Direct Jumps", title: "Audio Lab · UT99 Kill-Streak Lab & 27 .UMX", sub: "/sounds/ut99/#announcer", href: O("sounds/ut99/#announcer"), accent: "#f4b740", keywords: "ut99 monster kill headshot godlike foregone announcer" },
+    { site: "obs", group: "Direct Jumps", title: "Audio Lab · UT2003 35 OGG & 4 Announcer Voices", sub: "/sounds/ut2003/", href: O("sounds/ut2003/"), accent: "#b57dff", keywords: "ut2003 kevin riepl starsky partridge sexy evil announcer music" },
+    { site: "obs", group: "Direct Jumps", title: "Audio Lab · UT2004 64 Tracks & 5 Announcer Voices", sub: "/sounds/ut2004/", href: O("sounds/ut2004/"), accent: "#38b6ff", keywords: "ut2004 onslaught hyperblast rankin convoy sexy evil announcer music" },
+    { site: "obs", group: "Direct Jumps", title: "Audio Lab · UT3 Jesper Kyd, Rom Di Prisco & 15 Voices", sub: "/sounds/ut3/", href: O("sounds/ut3/"), accent: "#ff7b29", keywords: "ut3 jesper kyd rom di prisco darkwalker reaper music announcer" },
+    { site: "obs", group: "Direct Jumps", title: "Audio Lab · UT4 Foregone Remake & UE4 Audio", sub: "/sounds/ut4/", href: O("sounds/ut4/"), accent: "#2ee68a", keywords: "ut4 foregone godown district theta mekalopolis announcer music" },
+    { site: "obs", group: "Direct Jumps", title: "Bot Lab · Unreal (1998) Skaarj Warrior & Bestiary", sub: "/bots/unreal/#bot=sp-skaarj-warrior", href: O("bots/unreal/#bot=sp-skaarj-warrior"), accent: "#7fe3c8", keywords: "unreal 1998 skaarj titan queen monster bestiary bot" },
+    { site: "obs", group: "Direct Jumps", title: "Bot Lab · UT99 Loque vs. Xan Mind Replay", sub: "/bots/ut99/#mind-replay", href: O("bots/ut99/#mind-replay"), accent: "#f4b740", keywords: "ut99 loque xan mind replay ddmind bot" },
+    { site: "obs", group: "Direct Jumps", title: "Bot Lab · UT2003 Gorge & Skeletal Roster (49)", sub: "/bots/ut2003/#bot=gorge", href: O("bots/ut2003/#bot=gorge"), accent: "#b57dff", keywords: "ut2003 gorge juggernaut skeletal bot" },
+    { site: "obs", group: "Direct Jumps", title: "Bot Lab · UT2004 Malcolm & Onslaught AI (88)", sub: "/bots/ut2004/#bot=malcolm", href: O("bots/ut2004/#bot=malcolm"), accent: "#38b6ff", keywords: "ut2004 malcolm xan onslaught bot" },
+    { site: "obs", group: "Direct Jumps", title: "Bot Lab · UT3 Reaper Modular Armor (76)", sub: "/bots/ut3/#bot=reaper", href: O("bots/ut3/#bot=reaper"), accent: "#ff7b29", keywords: "ut3 reaper akasha ronin necris krall bot" },
+    { site: "obs", group: "Direct Jumps", title: "Bot Lab · UT4 Iron Skull Garog & C++ UTBot (57)", sub: "/bots/ut4/#bot=ironskull-garog", href: O("bots/ut4/#bot=ironskull-garog"), accent: "#2ee68a", keywords: "ut4 garog skaarj loque malcolm cpp utbot" },
+    { site: "obs", group: "Direct Jumps", title: "Bot Observatory · Returning Legends (1998–UT4)", sub: "/bots/#legends", href: O("bots/#legends"), accent: "#ff8c38", keywords: "returning legends malcolm xan lauren loque evolution" },
     { group: "External", title: "Unreal AI Toolkit on GitHub", sub: "github.com/bustacell/unreal-ai-toolkit", href: "https://github.com/bustacell/unreal-ai-toolkit", external: true, accent: "#7fe3c8", keywords: "github repo source mit code unreal 1998" },
     { group: "External", title: "UT99 AI Toolkit on GitHub", sub: "github.com/bustacell/ut99-ai-toolkit", href: "https://github.com/bustacell/ut99-ai-toolkit", external: true, accent: "#f4b740", keywords: "github repo source mit code ut99" },
     { group: "External", title: "UT2003 AI Toolkit on GitHub", sub: "github.com/bustacell/ut2003-ai-toolkit", href: "https://github.com/bustacell/ut2003-ai-toolkit", external: true, accent: "#b57dff", keywords: "github repo source mit code ut2003" },
@@ -151,19 +181,61 @@
   ];
 
   const CONSOLE_CMDS = [
-    { group: "UT99 Console (~)", cmd: "play foregone", title: "play foregone", sub: "Play Foregone Destruction (UT99 .umx)", accent: "#f4b740", keywords: "music play foregone umx audio" },
-    { group: "UT99 Console (~)", cmd: "play dusk", title: "play dusk", sub: "Play Dusk Horizon (Unreal 1998 .umx)", accent: "#7fe3c8", keywords: "music play dusk unreal 1998 nyleve" },
-    { group: "UT99 Console (~)", cmd: "play godown", title: "play godown", sub: "Play Go Down (DM-Deck16][ theme)", accent: "#f4b740", keywords: "music play godown deck16" },
-    { group: "UT99 Console (~)", cmd: "play ut2004", title: "play ut2004", sub: "Play UT2004 Main Theme (Kevin Riepl)", accent: "#38b6ff", keywords: "music play ut2004 kevin riepl" },
-    { group: "UT99 Console (~)", cmd: "play ut3", title: "play ut3", sub: "Play UT3 Main Theme (Jesper Kyd)", accent: "#ff7b29", keywords: "music play ut3 jesper kyd" },
-    { group: "UT99 Console (~)", cmd: "play foregone4", title: "play foregone4", sub: "Play Foregone Destruction (UT4 Remake)", accent: "#2ee68a", keywords: "music play foregone ut4" },
-    { group: "UT99 Console (~)", cmd: "monsterkill", title: "monsterkill", sub: "Fire real UT99 M-M-M-Monster Kill announcer", accent: "#ff5a48", keywords: "easter egg announcer monsterkill" },
-    { group: "UT99 Console (~)", cmd: "headshot", title: "headshot", sub: "Fire real UT99 Headshot announcer", accent: "#ff5a48", keywords: "easter egg announcer headshot" },
-    { group: "UT99 Console (~)", cmd: "shock", title: "shock", sub: "Detonate ASMD Shock Combo SFX", accent: "#52d3ff", keywords: "shock combo sfx easter egg" },
+    { audio: true, group: "UT99 Console (~)", cmd: "play foregone", title: "play foregone", sub: "Play Foregone Destruction (UT99 .umx)", accent: "#f4b740", keywords: "music play foregone umx audio" },
+    { audio: true, group: "UT99 Console (~)", cmd: "play dusk", title: "play dusk", sub: "Play Dusk Horizon (Unreal 1998 .umx)", accent: "#7fe3c8", keywords: "music play dusk unreal 1998 nyleve" },
+    { audio: true, group: "UT99 Console (~)", cmd: "play godown", title: "play godown", sub: "Play Go Down (DM-Deck16][ theme)", accent: "#f4b740", keywords: "music play godown deck16" },
+    { audio: true, group: "UT99 Console (~)", cmd: "play ut2004", title: "play ut2004", sub: "Play UT2004 Main Theme (Kevin Riepl)", accent: "#38b6ff", keywords: "music play ut2004 kevin riepl" },
+    { audio: true, group: "UT99 Console (~)", cmd: "play ut3", title: "play ut3", sub: "Play UT3 Main Theme (Jesper Kyd)", accent: "#ff7b29", keywords: "music play ut3 jesper kyd" },
+    { audio: true, group: "UT99 Console (~)", cmd: "play foregone4", title: "play foregone4", sub: "Play Foregone Destruction (UT4 Remake)", accent: "#2ee68a", keywords: "music play foregone ut4" },
+    { audio: true, group: "UT99 Console (~)", cmd: "monsterkill", title: "monsterkill", sub: "Fire real UT99 M-M-M-Monster Kill announcer", accent: "#ff5a48", keywords: "easter egg announcer monsterkill" },
+    { audio: true, group: "UT99 Console (~)", cmd: "headshot", title: "headshot", sub: "Fire real UT99 Headshot announcer", accent: "#ff5a48", keywords: "easter egg announcer headshot" },
+    { audio: true, group: "UT99 Console (~)", cmd: "shock", title: "shock", sub: "Detonate ASMD Shock Combo SFX", accent: "#52d3ff", keywords: "shock combo sfx easter egg" },
     { group: "UT99 Console (~)", cmd: "slomo 0.25", title: "slomo 0.25", sub: "Bullet-time 3D orbit & race telemetry (Home)", accent: "#f4b740", keywords: "slomo bullet time slow motion" },
     { group: "UT99 Console (~)", cmd: "slomo 1", title: "slomo 1", sub: "Restore normal game speed (1.0x)", accent: "#f4b740", keywords: "slomo normal speed reset" },
-    { group: "UT99 Console (~)", cmd: "god", title: "god", sub: "Toggle Godlike HUD mode + announcer", accent: "#f4b740", keywords: "god godlike cheat iamtheone" },
+    { audio: true, group: "UT99 Console (~)", cmd: "god", title: "god", sub: "Toggle Godlike HUD mode + announcer", accent: "#f4b740", keywords: "god godlike cheat iamtheone" },
   ];
+
+  // ---- Per-site curation -------------------------------------------------
+  // main (bustacell): Toolkits + Map Atlas focus; Bots/Audio appear only as one sister-site card.
+  // obs (Unreal Observatory): Bots + Audio focus; Toolkits/Atlas appear as one sister-site card.
+  const MAIN_SISTER = {
+    id: "main-home",
+    featured: true,
+    kicker: "SISTER SITE · TOOLKITS & MAPS",
+    title: "bustacell · AI Toolkits & Map Atlas",
+    desc: "Six open-source Unreal AI Toolkits (Unreal 1998 → UT4) and the interactive 433-map Atlas with 2D blueprints & 3D views.",
+    href: M(""),
+    accent: "#f4b740",
+    sublinks: [
+      { label: "AI Toolkits", href: M("toolkit/"), id: "main-toolkit-link", accent: "#f4b740" },
+      { label: "Map Atlas", href: M("map-atlas/"), id: "main-atlas-link", accent: "#38b6ff" },
+    ],
+    keywords: "bustacell toolkit toolkits map atlas sister site",
+  };
+  if (SITE === "main") {
+    for (let i = PORTALS.length - 1; i >= 0; i--) {
+      if (PORTALS[i].id === "bots" || PORTALS[i].id === "sounds") PORTALS.splice(i, 1);
+    }
+    for (let i = QUICK_JUMPS.length - 1; i >= 0; i--) {
+      if (QUICK_JUMPS[i].site === "obs") QUICK_JUMPS.splice(i, 1);
+    }
+    for (let i = CONSOLE_CMDS.length - 1; i >= 0; i--) {
+      if (CONSOLE_CMDS[i].audio) CONSOLE_CMDS.splice(i, 1);
+    }
+  } else {
+    const keep = { "obs-home": 1, bots: 1, sounds: 1 };
+    for (let i = PORTALS.length - 1; i >= 0; i--) {
+      if (!keep[PORTALS[i].id]) PORTALS.splice(i, 1);
+    }
+    const obsHome = PORTALS.find((p) => p.id === "obs-home");
+    if (obsHome) {
+      obsHome.id = "home";
+      obsHome.kicker = "OBSERVATORY HUB · ALL 6 ERAS";
+      delete obsHome.sublinks;
+    }
+    PORTALS.forEach((p) => { if (p.id === "bots" || p.id === "sounds") p.featured = false; });
+    PORTALS.push(MAIN_SISTER);
+  }
 
   // Build Drawer DOM
   const drawerOverlay = document.createElement("div");
@@ -172,7 +244,7 @@
   drawerOverlay.hidden = true;
   drawerOverlay.setAttribute("role", "dialog");
   drawerOverlay.setAttribute("aria-modal", "true");
-  drawerOverlay.setAttribute("aria-label", "bustacell Portal Switcher");
+  drawerOverlay.setAttribute("aria-label", SITE === "obs" ? "Unreal Observatory Portal Switcher" : "bustacell Portal Switcher");
 
   const isActivePortal = (p) => {
     if (p.id === CURRENT) return true;
@@ -215,8 +287,8 @@
         <div class="pnav-brand">
           <span class="pnav-gem" aria-hidden="true"></span>
           <div>
-            <div class="pnav-brand-title">BUSTACELL // PORTALS</div>
-            <div class="pnav-brand-sub">UNREAL TOURNAMENT × AI ECOSYSTEM</div>
+            <div class="pnav-brand-title">${SITE === "obs" ? "UNREAL OBSERVATORY // PORTALS" : "BUSTACELL // PORTALS"}</div>
+            <div class="pnav-brand-sub">${SITE === "obs" ? "BOTS × AUDIO · ALL 6 UNREAL ERAS" : "UNREAL AI TOOLKITS × MAP ATLAS"}</div>
           </div>
         </div>
         <div class="pnav-head-actions">
@@ -226,7 +298,7 @@
       </div>
       <div class="pnav-scroll">
         <div>
-          <p class="pnav-sec-label">Flagship &amp; Entry</p>
+          <p class="pnav-sec-label">${SITE === "obs" ? "Observatory &amp; Sister Site" : "Flagship, Entry &amp; Sister Site"}</p>
           <div class="pnav-featured-row">
             ${featuredPortals.map(renderCard).join("")}
           </div>
@@ -240,7 +312,8 @@
       </div>
       <div class="pnav-foot">
         <div class="pnav-foot-links">
-          <a href="${url("toolkit/")}">All AI Toolkits</a>
+          <a href="${M("toolkit/")}">All AI Toolkits</a>
+          <a href="${SITE === "obs" ? M("map-atlas/") : O("")}">${SITE === "obs" ? "Map Atlas" : "Unreal Observatory (Bots & Audio)"}</a>
           <a href="https://github.com/bustacell" target="_blank" rel="noopener">GitHub @bustacell ↗</a>
           <a href="https://www.youtube.com/channel/UC4-L5hYz8TsFAzuUN4xvjNg" target="_blank" rel="noopener">▶ YouTube @bustacell ↗</a>
         </div>
@@ -267,7 +340,7 @@
       <ul class="pnav-warp-list" id="pnavWarpList" role="listbox"></ul>
       <div class="pnav-warp-hint">
         <span><kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Enter</kbd> warp / execute</span>
-        <span>Try: <kbd>play foregone</kbd> · <kbd>slomo 0.25</kbd> · <kbd>monsterkill</kbd></span>
+        <span>Try: ${SITE === "obs" ? "<kbd>play foregone</kbd> · <kbd>monsterkill</kbd> · <kbd>open bots</kbd>" : "<kbd>open ctf-face</kbd> · <kbd>slomo 0.25</kbd> · <kbd>open ut2004</kbd>"}</span>
       </div>
     </div>`;
 
@@ -286,7 +359,7 @@
   let sharedAudio = null;
   function playFallbackAudio(relPath) {
     try {
-      const a = new Audio(url(relPath));
+      const a = new Audio(O(relPath));
       a.volume = 0.65;
       a.play().catch(() => {});
       return a;
@@ -338,9 +411,10 @@
         "ut4": url("map-atlas/ut4/"),
         "race": url("50-caps-one-race/"),
         "50-caps": url("50-caps-one-race/"),
-        "bots": url("bots/"),
-        "sounds": url("sounds/"),
-        "audio": url("sounds/"),
+        "bots": O("bots/"),
+        "sounds": O("sounds/"),
+        "audio": O("sounds/"),
+        "observatory": O(""),
         "discords": url("discords/"),
         "ctf-face": url("map-atlas/ut99/#map=ctf-face"),
         "face": url("map-atlas/ut99/#map=ctf-face"),
@@ -382,6 +456,7 @@
       shock: "sounds/ut99/audio/sfx/shock-combo.mp3",
       redeemer: "sounds/ut99/audio/sfx/redeemer-nuke.mp3",
     };
+    if (SITE !== "obs") return false; // audio console commands live on the Observatory only
     if (sfxMap[clean]) {
       playFallbackAudio(sfxMap[clean]);
       return true;
@@ -434,7 +509,10 @@
     });
 
     // If user typed a custom console command like "slomo 0.5" or "open ctf-face", offer direct execution
-    if (q && /^(slomo|play|stop|open|god|iamtheone|headshot|monsterkill|godlike|unstoppable|firstblood|shock|redeemer)\b/.test(q)) {
+    const cmdRe = SITE === "obs"
+      ? /^(slomo|play|stop|open|god|iamtheone|headshot|monsterkill|godlike|unstoppable|firstblood|shock|redeemer)\b/
+      : /^(slomo|open|god)\b/;
+    if (q && cmdRe.test(q)) {
       const alreadyExact = filteredItems.some((i) => i.cmd === q);
       if (!alreadyExact) {
         filteredItems.unshift({
@@ -449,7 +527,7 @@
 
     selectedIdx = Math.min(selectedIdx, Math.max(0, filteredItems.length - 1));
     if (!filteredItems.length) {
-      warpList.innerHTML = `<li class="pnav-warp-empty">No matches for "${q.replace(/[<>&"]/g, "")}".<br>Try: <b>ut2003</b>, <b>ut2004</b>, <b>ut4</b>, <b>toolkit</b>, <b>map-atlas</b>, <b>play foregone</b>, or <b>headshot</b>.</li>`;
+      warpList.innerHTML = `<li class="pnav-warp-empty">No matches for "${q.replace(/[<>&"]/g, "")}".<br>Try: ${SITE === "obs" ? "<b>xan</b>, <b>skaarj</b>, <b>foregone</b>, <b>announcer</b>, <b>play foregone</b>, or <b>headshot</b>" : "<b>ut2003</b>, <b>ut2004</b>, <b>ut4</b>, <b>toolkit</b>, <b>map-atlas</b>, or <b>ctf-face</b>"}.</li>`;
       return;
     }
 
@@ -650,5 +728,5 @@
     }
   });
 
-  window.BustacellPortalNav = { openDrawer, openWarp, closeAll, runConsoleCommand };
+  window.BustacellPortalNav = { openDrawer, openWarp, closeAll, runConsoleCommand, SITE, BASES };
 })();

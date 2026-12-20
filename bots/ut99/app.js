@@ -120,7 +120,7 @@
       const [botsRes, duelRes, mapRes, soundsRes] = await Promise.all([
         fetch('data/bots.json'),
         fetch('data/mind-duel.json'),
-        fetch('../../map-atlas/ut99/data/maps/dm-deck16-2.json'),
+        fetch('./data/dm-deck16-2.json'),
         fetch('../../sounds/ut99/data/sounds.json').catch(() => null),
       ]);
       state.botsData = await botsRes.json();

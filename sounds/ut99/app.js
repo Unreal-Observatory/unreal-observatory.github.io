@@ -428,7 +428,7 @@
       const active = audio.currentTrack?.id === t.id && !audio.musicEl.paused;
       const barsHtml = t.wave.map((v, i) => `<span class="tc-bar" data-bi="${i}" style="height:${Math.round(16 + v * 84)}%"></span>`).join('');
       const mapsHtml = t.maps.length
-        ? t.maps.slice(0, 5).map((m) => `<a class="tc-map-chip" href="../../map-atlas/ut99/#map=${encodeURIComponent(m.id)}" title="Open ${esc(m.name)} in UT99 Map Atlas">${esc(m.name)} →</a>`).join('')
+        ? t.maps.slice(0, 5).map((m) => `<a class="tc-map-chip" href="https://bustacell.github.io/map-atlas/ut99/#map=${encodeURIComponent(m.id)}" title="Open ${esc(m.name)} in UT99 Map Atlas">${esc(m.name)} →</a>`).join('')
         : `<span class="tc-map-chip">Menu / Campaign Theme</span>`;
 
       return `
