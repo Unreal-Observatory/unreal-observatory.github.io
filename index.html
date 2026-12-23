@@ -1,238 +1,49 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="--paper:#051c4d;--ink:#eef4fd;--soft:#c0c9da;--pool:#1c325e;--edge:#031436;color-scheme:dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unreal Observatory — 387 WebGL 3D Bots &amp; 182 Soundtracks Across All 6 Unreal Eras</title>
-  <meta name="description" content="Explore the Unreal Bot Observatory (387 animated WebGL 3D fighters &amp; Na Pali monsters, 6 AI Brain Labs) and Unreal Audio Observatory (182 full soundtracks, Theme Evolution A/B Lab, 8-voice Announcer Showdown, 48 voice packs &amp; 101 weapon SFX) across Unreal (1998), UT99, UT2003, UT2004, UT3 &amp; UT4.">
-  <meta property="og:site_name" content="Unreal Observatory">
-  <meta property="og:title" content="Unreal Observatory — 387 3D Bots &amp; 182 Soundtracks (1998 → UT4)">
-  <meta property="og:description" content="Interactive WebGL 3D Bot Observatory (387 characters &amp; monsters) and Web Audio Observatory (182 soundtracks, 48 voice packs, Announcer Showdown) spanning all six Unreal generations.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://unreal-observatory.github.io/">
-  <meta property="og:image" content="https://unreal-observatory.github.io/bots/img/og.jpg?v=2">
-  <meta property="og:image:secure_url" content="https://unreal-observatory.github.io/bots/img/og.jpg?v=2">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Unreal Observatory — 387 3D Bots &amp; 182 Soundtracks (1998 → UT4)">
-  <meta name="twitter:description" content="387 animated WebGL 3D fighters &amp; monsters, 6 AI Brain Labs, 182 full soundtracks, and 8-voice Announcer Showdown across Unreal (1998) through UT4.">
-  <meta name="twitter:image" content="https://unreal-observatory.github.io/bots/img/og.jpg?v=2">
-  <meta name="theme-color" content="#ff8c38">
-  <link rel="canonical" href="https://unreal-observatory.github.io/">
-  <link rel="icon" href="assets/img/favicon-64.png" type="image/png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tokens.css?v=3">
-  <link rel="stylesheet" href="assets/css/obs-home.css?v=2">
-  <link rel="stylesheet" href="assets/css/portal-nav.css?v=4">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unreal Observatory: bots and music from six Unreal games</title>
+<meta name="description" content="387 fighters and monsters in 3D and 182 pieces of music from six Unreal games, 1998 to 2016. Turn them, pose them, hear them talk, and put the music on.">
+<meta property="og:site_name" content="Unreal Observatory">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unreal Observatory">
+<meta property="og:description" content="387 fighters and monsters in 3D and 182 pieces of music from six Unreal games, 1998 to 2016. Turn them, pose them, hear them talk, and put the music on.">
+<meta property="og:url" content="https://unreal-observatory.github.io/">
+<meta property="og:image" content="https://unreal-observatory.github.io/bots/img/og.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#051c4d">
+<link rel="canonical" href="https://unreal-observatory.github.io/">
+<link rel="icon" href="/assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v=8a47666a">
+<script type="importmap">{"imports":{"/assets/js/app.js":"/assets/js/app.js?v=8a47666a","/assets/js/meshes.js":"/assets/js/meshes.js?v=8a47666a","/assets/js/paper.js":"/assets/js/paper.js?v=8a47666a","/assets/js/player.js":"/assets/js/player.js?v=8a47666a","/assets/js/stage.js":"/assets/js/stage.js?v=8a47666a","/assets/js/ui.js":"/assets/js/ui.js?v=8a47666a","/assets/js/views/bots.js":"/assets/js/views/bots.js?v=8a47666a","/assets/js/views/home.js":"/assets/js/views/home.js?v=8a47666a","/assets/js/views/minds.js":"/assets/js/views/minds.js?v=8a47666a","/assets/js/views/roster.js":"/assets/js/views/roster.js?v=8a47666a","/assets/js/views/sounds.js":"/assets/js/views/sounds.js?v=8a47666a","/assets/js/views/themes.js":"/assets/js/views/themes.js?v=8a47666a","/assets/js/views/versus.js":"/assets/js/views/versus.js?v=8a47666a"}}</script>
 </head>
-<body data-portal-page="home" data-portal-root="" data-portal-site="obs">
-  <a class="skip" href="#top">Skip to content</a>
-
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#top">
-        <img class="brand-emblem" src="assets/img/logo-96.png" alt="" width="24" height="24">
-        <span>UNREAL <span class="brand-sep">/</span> OBSERVATORY<span class="brand-sub"></span></span>
-      </a>
-      <nav class="nav-links" aria-label="Observatory sections">
-        <a href="bots/">Bot Observatory</a>
-        <a href="sounds/">Audio Observatory</a>
-        <a href="#sister">Toolkits &amp; Atlas ↗</a>
-      </nav>
-      <div class="topbar-actions">
-        <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Portals — open Unreal Observatory portal menu">
-          <span class="pnav-gem" aria-hidden="true"></span>
-          <span class="pnav-label">Portals</span>
-          <span class="pnav-caret" aria-hidden="true">▾</span>
-        </button>
-        <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="⌘K — Open Warp Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
-        <a class="btn btn-amber btn-sm topbar-quick" href="bots/">Bots</a>
-        <a class="btn btn-pink btn-sm topbar-quick" href="sounds/">Audio</a>
-      </div>
-    </div>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="hero-grid" aria-hidden="true"></div>
-
-      <div class="wrap hero-content">
-        <div class="hero-header">
-          <div class="hero-eyebrow">
-            <span class="pill-live">ALL 6 UNREAL ERAS · 1998 → UT4</span>
-            <span class="eyebrow-text">WEBGL 3D SPECIMENS · WEB AUDIO FFT · ZERO INSTALL</span>
-          </div>
-
-          <h1 class="hero-title">
-            THE <span class="accent-mint">UNREAL</span>
-            <span class="accent-ember">OB</span><span class="accent-gold">SER</span><span class="accent-violet">VA</span><span class="accent-cyan">TO</span><span class="accent-pink">RY.</span>
-          </h1>
-
-          <p class="hero-lead">
-            Two interactive browser preservation labs spanning all six Unreal generations — <strong>Unreal (1998)</strong>, <strong>UT99</strong>, <strong>UT2003</strong>, <strong>UT2004</strong>, <strong>UT3</strong>, and <strong>UT4</strong>. Inspect <strong>387 animated WebGL 3D fighters &amp; monsters</strong> alongside <strong>182 full-length soundtracks</strong>, real AI Brain Labs, and voice archives.
-          </p>
-
-          <div class="hero-ctas">
-            <a class="btn btn-amber btn-lg" href="bots/">Explore Bot Observatory →</a>
-            <a class="btn btn-pink btn-lg" href="sounds/">Explore Audio Observatory →</a>
-            <button type="button" class="btn btn-ghost btn-lg" data-pnav-warp>~ / ⌘K Warp Console</button>
-          </div>
-        </div>
-
-        <!-- TWO CORE PILLARS -->
-        <div class="pillars">
-          <!-- PILLAR 1: BOT OBSERVATORY -->
-          <article class="pillar pillar-bots">
-            <a class="pillar-media" href="bots/" aria-label="Open Unreal Bot Observatory">
-              <span class="pillar-tag">01 · 387 SPECIMENS · WEBGL 3D</span>
-              <img src="bots/img/og.jpg" alt="Unreal Bot Observatory — 3D characters and monsters across all 6 Unreal eras" width="1200" height="630">
-            </a>
-            <div class="pillar-body">
-              <div>
-                <h2 class="pillar-title"><a href="bots/">Bot Observatory</a></h2>
-              </div>
-              <p class="pillar-desc">
-                All 387 animated WebGL 3D tournament fighters &amp; Na Pali monsters across all 6 eras — complete with playable voice taunts, 6 source-code AI Brain Labs, Returning Legends lineage, and the Loque vs. Xan Mind Replay on DM-Deck16][.
-              </p>
-
-              <div class="era-pills" aria-label="Bot Observatory eras">
-                <a class="era-pill" href="bots/unreal/" style="--ep-accent:#7fe3c8"><i></i>Unreal · 50</a>
-                <a class="era-pill" href="bots/ut99/" style="--ep-accent:#f4b740"><i></i>UT99 · 67</a>
-                <a class="era-pill" href="bots/ut2003/" style="--ep-accent:#b57dff"><i></i>UT2003 · 49</a>
-                <a class="era-pill" href="bots/ut2004/" style="--ep-accent:#38b6ff"><i></i>UT2004 · 88</a>
-                <a class="era-pill" href="bots/ut3/" style="--ep-accent:#ff7b29"><i></i>UT3 · 76</a>
-                <a class="era-pill" href="bots/ut4/" style="--ep-accent:#2ee68a"><i></i>UT4 · 57</a>
-              </div>
-
-              <div class="pillar-highlights">
-                <a href="bots/#legends">Returning Legends →</a>
-                <a href="bots/ut99/#mind-replay">Loque vs. Xan Mind Replay →</a>
-                <a href="bots/#compare">Cross-Era Versus →</a>
-              </div>
-
-              <div class="pillar-foot">
-                <a class="btn btn-amber" href="bots/">Launch Bot Observatory →</a>
-                <a class="btn btn-ghost btn-sm" href="bots/#search">Search 387 Specimens</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PILLAR 2: AUDIO OBSERVATORY -->
-          <article class="pillar pillar-sounds">
-            <a class="pillar-media" href="sounds/" aria-label="Open Unreal Audio Observatory">
-              <span class="pillar-tag">02 · 182 SOUNDTRACKS · WEB AUDIO FFT</span>
-              <img src="sounds/img/og.jpg" alt="Unreal Audio Observatory — Soundtracks, Announcer Showdown and Voice Packs across all 6 eras" width="1200" height="630">
-            </a>
-            <div class="pillar-body">
-              <div>
-                <h2 class="pillar-title"><a href="sounds/">Audio Observatory</a></h2>
-              </div>
-              <p class="pillar-desc">
-                All 182 unique full-length soundtracks (<code>.umx</code>, <code>.ogg</code>, <code>.upk</code> &amp; <code>.pak</code>) through a real-time Web Audio FFT analyzer with Arena Reverb, Theme Evolution A/B Lab, 8-voice Cross-Era Announcer Showdown, 48 voice packs (957 lines) &amp; 101 weapon/monster SFX.
-              </p>
-
-              <div class="era-pills" aria-label="Audio Observatory eras">
-                <a class="era-pill" href="sounds/unreal/" style="--ep-accent:#7fe3c8"><i></i>Unreal · 48</a>
-                <a class="era-pill" href="sounds/ut99/" style="--ep-accent:#f4b740"><i></i>UT99 · 27</a>
-                <a class="era-pill" href="sounds/ut2003/" style="--ep-accent:#b57dff"><i></i>UT2003 · 35</a>
-                <a class="era-pill" href="sounds/ut2004/" style="--ep-accent:#38b6ff"><i></i>UT2004 · 64</a>
-                <a class="era-pill" href="sounds/ut3/" style="--ep-accent:#ff7b29"><i></i>UT3 · 28</a>
-                <a class="era-pill" href="sounds/ut4/" style="--ep-accent:#2ee68a"><i></i>UT4 · 14</a>
-              </div>
-
-              <div class="pillar-highlights">
-                <a href="sounds/#evolution">Theme Evolution A/B Lab →</a>
-                <a href="sounds/#showdown">8-Voice Announcer Showdown →</a>
-                <a href="sounds/ut99/#announcer">UT99 Kill-Streak Lab →</a>
-              </div>
-
-              <div class="pillar-foot">
-                <a class="btn btn-pink" href="sounds/">Launch Audio Observatory →</a>
-                <a class="btn btn-ghost btn-sm" href="sounds/#search">Search Soundtracks</a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <!-- COMBINED STATS -->
-        <div class="stats-strip" aria-label="Unreal Observatory totals">
-          <div class="stat-card">
-            <div class="stat-k">Animated 3D Specimens</div>
-            <div class="stat-v accent-ember">387</div>
-            <div class="stat-s">251 animated WebGL meshes across UE1, UE2, UE3 &amp; UE4</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-k">Unique Soundtracks</div>
-            <div class="stat-v accent-pink">182</div>
-            <div class="stat-s">Tracker .umx, Ogg Vorbis, stitched UE3 stems &amp; UE4 remakes</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-k">Voice Packs &amp; SFX</div>
-            <div class="stat-v accent-cyan">957 / 101</div>
-            <div class="stat-s">48 voice packs, 146 announcer &amp; bestiary pads, 101 weapon SFX</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-k">Source-Code AI Labs</div>
-            <div class="stat-v accent-mint">6 Eras</div>
-            <div class="stat-s">ScriptedPawn, Bot.uc, SquadAI, UTBot.uc &amp; C++ UTBot.cpp</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SISTER SITE STRIP -->
-    <section class="sister-section" id="sister" aria-label="Sister site bustacell.github.io">
-      <div class="wrap">
-        <div class="sister-card">
-          <div>
-            <div class="sister-kicker">SISTER SITE · BUSTACELL.GITHUB.IO</div>
-            <h2 class="sister-title">Looking for the 6 Open-Source AI Toolkits or 433-Map Atlas?</h2>
-            <p class="sister-desc">
-              Every character model, soundtrack, voice line, and telemetry file in this Observatory was extracted using our MIT open-source <strong>Unreal AI Toolkits</strong>. Visit the sister hub for all 6 AI Toolkits (Unreal 1998 → UT4), the 433-map interactive <strong>Map Atlas</strong>, <strong>50 Caps, One Race</strong>, and verified UT99 community Discords.
-            </p>
-          </div>
-          <div class="sister-links">
-            <a class="btn btn-gold" href="https://bustacell.github.io/">Visit bustacell.github.io ↗</a>
-            <a class="btn btn-ghost btn-sm" href="https://bustacell.github.io/toolkit/">All 6 AI Toolkits</a>
-            <a class="btn btn-ghost btn-sm" href="https://bustacell.github.io/map-atlas/">433-Map Atlas</a>
-            <a class="btn btn-ghost btn-sm" href="https://bustacell.github.io/50-caps-one-race/">50 Caps</a>
-            <a class="btn btn-ghost btn-sm" href="https://bustacell.github.io/discords/">Discords</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <div>
-        <div class="footer-brand">UNREAL OBSERVATORY · BOTS &amp; AUDIO (1998 → UT4)</div>
-        <p class="footer-copy">
-          Unofficial fan preservation project built with the open-source Unreal AI Toolkits on
-          <a href="https://bustacell.github.io/">bustacell.github.io</a> and
-          <a href="https://github.com/bustacell" target="_blank" rel="noopener">GitHub @bustacell</a>.
-          Original music by Alexander Brandon, Michiel van den Bos, Andrew Sega, Dan Gardopée, Peter Hajba, Kevin Riepl, Starsky Partridge, Jesper Kyd, Rom Di Prisco, and community contributors.
-          Unreal &amp; Unreal Tournament, characters, and audio assets are trademarks and copyright of Epic Games, Inc. and Digital Extremes.
-        </p>
-      </div>
-      <div class="footer-right">
-        <a class="btn btn-ghost btn-sm" href="bots/">Bot Observatory</a>
-        <a class="btn btn-ghost btn-sm" href="sounds/">Audio Observatory</a>
-        <a class="btn btn-ghost btn-sm" href="https://bustacell.github.io/toolkit/">AI Toolkits ↗</a>
-        <a class="btn btn-ghost btn-sm" href="https://bustacell.github.io/map-atlas/">Map Atlas ↗</a>
-        <a class="btn btn-ghost btn-sm" href="#top">Back to top ↑</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="assets/js/portal-nav.js?v=10" defer></script>
-  <script data-goatcounter="https://bustacell.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="home" href="/"><img src="/assets/img/logo-96.png" width="40" height="40" alt=""><span>Unreal Observatory</span></a>
+  <nav aria-label="Main"><a href="/bots/">Bots</a><a href="/sounds/">Sounds</a></nav>
+  <button class="search">Search</button>
+</header>
+<main id="main">
+<div class="view plain"><h1>Unreal Observatory</h1><p>387 fighters and monsters in 3D and 182 pieces of music from six Unreal games, 1998 to 2016. Turn them, pose them, hear them talk, and put the music on.</p><noscript><p>The characters, the music and the search need JavaScript.</p></noscript></div>
+</main>
+<footer>
+  <div>
+    <p>A fan project. Unreal and Unreal Tournament, their characters, music and sounds belong to Epic Games and Digital Extremes. This site is not connected to either.</p>
+    <p>Music by Alexander Brandon, Michiel van den Bos, Andrew Sega, Dan Gardopée, Peter Hajba, Kevin Riepl, Starsky Partridge, Jesper Kyd, Rom Di Prisco and others named with each track.</p>
+  </div>
+  <nav aria-label="More"><a href="https://bustacell.github.io/">bustacell.github.io</a><a href="https://bustacell.github.io/toolkit/">Unreal AI Toolkits</a><a href="https://bustacell.github.io/map-atlas/">Map Atlas</a></nav>
+</footer>
+<div id="player" role="region" aria-label="Music player" hidden></div>
+<dialog id="find" aria-label="Search"><input type="search" placeholder="A bot, a track, an announcer word" autocomplete="off"><ul></ul></dialog>
+<script type="module" src="/assets/js/app.js?v=8a47666a"></script>
+<script data-goatcounter="https://bustacell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

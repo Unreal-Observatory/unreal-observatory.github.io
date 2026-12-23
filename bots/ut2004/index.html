@@ -1,440 +1,49 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="--paper:#514353;--ink:#f8f0f9;--soft:#d7ced8;--pool:#625564;--edge:#392f3a;color-scheme:dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UT2004 Bot Yearbook &amp; Mind Lab — All 88 Characters in Live 3D</title>
-  <meta name="description" content="Inspect all 88 UT2004 bots in real-time animated WebGL 3D with original UE2 skeletal meshes, skins, portraits, playable voice taunts, .upl AI stats, and interactive Bot.uc Brain Lab.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="UT2004 Bot Yearbook &amp; Mind Lab — All 88 Characters in Live 3D">
-  <meta property="og:description" content="Inspect all 88 UT2004 bots in real-time animated WebGL 3D with original UE2 skeletal meshes, skins, portraits, playable voice taunts, .upl AI stats, and interactive Bot.uc Brain Lab.">
-  <meta property="og:url" content="https://unreal-observatory.github.io/bots/ut2004/">
-  <meta property="og:image" content="https://unreal-observatory.github.io/bots/ut2004/img/og.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://unreal-observatory.github.io/bots/ut2004/img/og.jpg">
-  <meta name="theme-color" content="#38b6ff">
-  <link rel="canonical" href="https://unreal-observatory.github.io/bots/ut2004/">
-  <link rel="icon" href="../favicon-64.png" type="image/png">
-  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/tokens.css?v=3">
-  <link rel="stylesheet" href="../shared/bot-styles.css?v=2">
-  <link rel="stylesheet" href="../../assets/css/portal-nav.css?v=4">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unreal Tournament 2004: 88 bots in 3D | Unreal Observatory</title>
+<meta name="description" content="All 88 characters of Unreal Tournament 2004 (2004) in 3D: turn them, pose them, look at their hitbox, hear their taunts and try how their bots think.">
+<meta property="og:site_name" content="Unreal Observatory">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unreal Tournament 2004: 88 bots in 3D">
+<meta property="og:description" content="All 88 characters of Unreal Tournament 2004 (2004) in 3D: turn them, pose them, look at their hitbox, hear their taunts and try how their bots think.">
+<meta property="og:url" content="https://unreal-observatory.github.io/bots/ut2004/">
+<meta property="og:image" content="https://unreal-observatory.github.io/bots/ut2004/img/og.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#514353">
+<link rel="canonical" href="https://unreal-observatory.github.io/bots/ut2004/">
+<link rel="icon" href="/assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v=8a47666a">
+<script type="importmap">{"imports":{"/assets/js/app.js":"/assets/js/app.js?v=8a47666a","/assets/js/meshes.js":"/assets/js/meshes.js?v=8a47666a","/assets/js/paper.js":"/assets/js/paper.js?v=8a47666a","/assets/js/player.js":"/assets/js/player.js?v=8a47666a","/assets/js/stage.js":"/assets/js/stage.js?v=8a47666a","/assets/js/ui.js":"/assets/js/ui.js?v=8a47666a","/assets/js/views/bots.js":"/assets/js/views/bots.js?v=8a47666a","/assets/js/views/home.js":"/assets/js/views/home.js?v=8a47666a","/assets/js/views/minds.js":"/assets/js/views/minds.js?v=8a47666a","/assets/js/views/roster.js":"/assets/js/views/roster.js?v=8a47666a","/assets/js/views/sounds.js":"/assets/js/views/sounds.js?v=8a47666a","/assets/js/views/themes.js":"/assets/js/views/themes.js?v=8a47666a","/assets/js/views/versus.js":"/assets/js/views/versus.js?v=8a47666a"}}</script>
 </head>
-<body data-portal-page="bots-ut2004" data-portal-root="../../" data-portal-site="obs" data-era="ut2004" data-accent="#38b6ff">
-  <a class="skip" href="#top">Skip to content</a>
-
-  <header class="topbar" id="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#top">
-        <span class="brand-pulse" aria-hidden="true"></span>
-        <span class="brand-title">UT2004 <span class="brand-sep">/</span> BOT LAB</span>
-      </a>
-      <nav class="nav-links" aria-label="Page sections">
-        <a href="#studio">3D Studio</a>
-        <a href="#brain-lab">Brain Lab</a>
-        <a href="#yearbook">All 88 Bots</a>
-        <a href="#versus">Comparator</a>
-      </nav>
-      <div class="topbar-actions">
-        <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Portals — open Unreal Observatory portal menu">
-          <span class="pnav-gem" aria-hidden="true"></span>
-          <span class="pnav-label">Portals</span>
-          <span class="pnav-caret" aria-hidden="true">▾</span>
-        </button>
-        <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="⌘K — Open Warp Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
-        <a class="btn btn-ghost btn-sm" href="../" title="All 6 Unreal Bot Labs">← Bot Hub</a>
-        <a class="btn btn-glass btn-sm era-pill" href="../unreal/">Unreal</a>
-        <a class="btn btn-glass btn-sm era-pill" href="../ut99/">UT99</a>
-        <a class="btn btn-glass btn-sm era-pill" href="../ut2003/">UT2003</a>
-        <a class="btn btn-glass btn-sm era-pill" href="../ut3/">UT3</a>
-        <a class="btn btn-glass btn-sm era-pill" href="../ut4/">UT4</a>
-        <button class="btn btn-era btn-sm" id="btnRandomTop" type="button" title="Load a random specimen">✦ Random</button>
-      </div>
-    </div>
-  </header>
-
-  <main id="top">
-    <!-- ==================== HERO ==================== -->
-    <section class="hero">
-      <div class="hero-backdrop" aria-hidden="true">
-        <div class="hero-grid"></div>
-        <div class="hero-glow hero-glow-gold"></div>
-        <div class="hero-glow hero-glow-cyan"></div>
-      </div>
-
-      <div class="wrap hero-grid-layout">
-        <div class="hero-copy">
-          <div class="hero-eyebrow">
-            <span class="pill-live">2004 · UNREAL ENGINE 2 · 88 BOTS</span>
-            <span class="eyebrow-text">UE2 SKELETAL .UKX MESHES · REAL .UPL AI STATS · PLAYABLE TAUNTS</span>
-          </div>
-
-          <h1 class="hero-title">
-            THE UT2004<br><span class="title-accent">TOURNAMENT ROSTER.</span>
-          </h1>
-
-          <p class="hero-lead">
-            Inspect all <strong>88 official UT2004 characters</strong> in live GPU-skinned WebGL 3D with their authentic UE2 skeletal animations, stitched Body+Head skins, official <code>XPlayers.int</code> biographies, playable <code>.uax</code> voice taunts, and real <code>.upl</code> AI personality sliders.
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-era btn-lg" href="#studio">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M12 22V12m0 0 9-5m-9 5L3 7"/></svg>
-              Enter 3D Bot Studio
-            </a>
-            <a class="btn btn-glass btn-lg" href="#brain-lab">
-              Explore AI Brain Lab ↓
-            </a>
-            <a class="btn btn-ghost btn-lg" href="#yearbook">
-              Browse 88-Bot Yearbook
-            </a>
-          </div>
-
-          <div class="hero-stats" aria-label="Archive summary">
-            <div class="stat-tile">
-              <div class="stat-label">3D Roster</div>
-              <div class="stat-val stat-era">88</div>
-              <div class="stat-sub">Complete .upl character roster</div>
-            </div>
-            <div class="stat-tile">
-              <div class="stat-label">Skeletal Meshes</div>
-              <div class="stat-val stat-cyan">46</div>
-              <div class="stat-sub">UE2 .ukx -&gt; compact .bsk</div>
-            </div>
-            <div class="stat-tile">
-              <div class="stat-label">Voice Packs</div>
-              <div class="stat-val ">7</div>
-              <div class="stat-sub">Playable .uax taunt audio</div>
-            </div>
-            <div class="stat-tile">
-              <div class="stat-label">AI Engine</div>
-              <div class="stat-val ">UE2</div>
-              <div class="stat-sub">Bot.uc + SquadAI + ONS</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-stage-card">
-          <div class="hero-stage-hud-top">
-            <div class="hs-id">
-              <span class="ping"><i></i></span>
-              <div>
-                <div class="hs-kicker">LIVE WEBGL SPECIMEN</div>
-                <div class="hs-name" id="heroBotName">Loading…</div>
-              </div>
-            </div>
-            <span class="hs-chip" id="heroBotMeta">UT2004</span>
-          </div>
-
-          <div class="hero-canvas-wrap">
-            <canvas id="heroCanvas" aria-label="Interactive 3D character showcase"></canvas>
-            <div class="hero-reticle" aria-hidden="true">
-              <span class="ret-tl"></span><span class="ret-tr"></span>
-              <span class="ret-bl"></span><span class="ret-br"></span>
-            </div>
-            <div class="hero-hitbox-readout" aria-hidden="true">
-              <span>COLLISION CYLINDER</span>
-              <code id="heroHitboxReadout">r=25 uu · h=88 uu · UE2 xPawn</code>
-            </div>
-          </div>
-
-          <div class="hero-stage-bar">
-            <div class="hero-specimen-pills" id="heroSpecimens" role="group" aria-label="Featured 3D specimens"></div>
-            <button class="btn btn-ghost btn-xs" id="btnHeroHitbox" type="button" title="Toggle real collision cylinder &amp; headshot zone">Hitbox X-Ray</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SECTION 01: 3D BOT STUDIO & DOSSIER ==================== -->
-    <section class="section" id="studio">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="kicker">01 · INTERACTIVE 3D BOT STUDIO &amp; DOSSIER</div>
-            <h2 class="section-title">Inspect Any of the 88 UT2004 Bots in Live 3D</h2>
-          </div>
-          <p class="section-note">Every skeletal mesh, bone animation track, DXT skin texture, portrait, and voice taunt is extracted directly from your <code>UT2004</code> install. Orbit 360°, apply Red/Blue/Green/Gold team tints (preserving faces!), or fire their iconic taunts.</p>
-        </div>
-
-        <div class="studio-picker-bar">
-          <div class="quick-nav-btns">
-            <button class="btn btn-ghost btn-sm" id="btnPrevBot" type="button" title="Previous (←)">← Prev</button>
-            <button class="btn btn-ghost btn-sm" id="btnNextBot" type="button" title="Next (→)">Next →</button>
-            <button class="btn btn-glass btn-sm" id="btnRandomStudio" type="button">✦ Random</button>
-          </div>
-          <div class="quick-select-wrap">
-            <label for="studioBotSelect" class="qs-label">JUMP TO ANY OF 88 BOTS</label>
-            <select id="studioBotSelect" class="qs-select" aria-label="Select character"></select>
-          </div>
-        </div>
-
-        <div class="studio-grid">
-          <div class="stage-shell">
-            <div class="stage-hud-top">
-              <div class="stage-bot-id">
-                <span class="yearbook-num" id="studioNum">#01</span>
-                <div>
-                  <div class="stage-bot-name" id="studioName">Loading…</div>
-                  <div class="stage-bot-sub" id="studioSub"></div>
-                </div>
-              </div>
-
-              <div class="stage-mode-switch" id="shaderGroup" role="group" aria-label="3D render shader">
-                <button class="seg-btn active" data-mode="0" type="button">Studio</button>
-                <button class="seg-btn" data-mode="1" type="button">Hologram</button>
-                <button class="seg-btn" data-mode="2" type="button">Wireframe</button>
-                <button class="seg-btn" data-mode="3" type="button">Hitbox X-Ray</button>
-                <button class="seg-btn" data-mode="4" type="button">2004 Crisp</button>
-              </div>
-            </div>
-
-            <div class="studio-canvas-wrap">
-              <canvas id="studioCanvas" aria-label="Interactive 3D bot viewer"></canvas>
-
-              <div class="stage-loading" id="studioLoading" hidden>
-                <div class="loader-ring"></div>
-                <span>Loading 3D mesh &amp; skin…</span>
-              </div>
-
-              <div class="stage-float-tools">
-                <button class="float-tool active" id="btnTurntable" type="button" title="Toggle auto-turntable">↻</button>
-                <button class="float-tool" id="btnHitboxOverlay" type="button" title="Overlay real collision cylinder &amp; headshot zone">⌖</button>
-                <button class="float-tool" id="btnResetOrbit" type="button" title="Reset 3D camera (R)">◎</button>
-                <button class="float-tool" id="btnSnapshotStudio" type="button" title="Save 3D viewport snapshot as PNG">⬇</button>
-              </div>
-
-              <div class="hitbox-legend" id="hitboxLegend" hidden></div>
-
-              <div class="canvas-hint">Drag to orbit 360° · Scroll over face to zoom in · Right/Shift+Drag pan · Double-click reset · ←/→ cycle</div>
-            </div>
-
-            <div class="transport-deck">
-              <div class="deck-row">
-                <span class="ctrl-label">ANIMATION</span>
-                <div class="anim-pills" id="animPills" role="group" aria-label="Character animation"></div>
-              </div>
-
-              <div class="deck-row deck-row-split">
-                <div class="ctrl-group">
-                  <button class="ctrl-btn ctrl-play" id="btnAnimPlay" type="button">❚❚ Pause</button>
-                  <span class="ctrl-label">SPEED</span>
-                  <div class="pill-group" id="animSpeedGroup">
-                    <button class="pill-btn" data-speed="0.25" type="button">0.25×</button>
-                    <button class="pill-btn" data-speed="0.5" type="button">0.5×</button>
-                    <button class="pill-btn active" data-speed="1" type="button">1×</button>
-                    <button class="pill-btn" data-speed="1.5" type="button">1.5×</button>
-                  </div>
-                </div>
-                
-                <div class="ctrl-group">
-                  <span class="ctrl-label">TEAM</span>
-                  <div class="team-tint-row" id="teamTintGroup" role="group" aria-label="Team armor tint">
-                    <button class="swatch-btn active" data-team="default" style="background:linear-gradient(135deg,#667,#aab)" type="button" title="Original skin" aria-label="Original skin"></button>
-                    <button class="swatch-btn" data-team="red" style="background:#ef4444" type="button" title="Red team" aria-label="Red team"></button>
-                    <button class="swatch-btn" data-team="blue" style="background:#3b82f6" type="button" title="Blue team" aria-label="Blue team"></button>
-                    <button class="swatch-btn" data-team="green" style="background:#22c55e" type="button" title="Green team" aria-label="Green team"></button>
-                    <button class="swatch-btn" data-team="gold" style="background:#f59e0b" type="button" title="Gold team" aria-label="Gold team"></button>
-                  </div>
-                </div>
-                <div class="ctrl-group">
-                  <span class="ctrl-label">CAMERA</span>
-                  <div class="pill-group" id="camFocusGroup" role="group" aria-label="Camera framing">
-                    <button class="pill-btn active" data-focus="body" type="button" title="Full-body framing (R)">Full Body</button>
-                    <button class="pill-btn" data-focus="face" type="button" title="Zoom in to face close-up (F)">Face Close-Up</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <aside class="dossier-panel" aria-label="Selected character dossier">
-            <div class="dossier-head">
-              <div>
-                <span class="team-pill" id="dosTeamPill">Faction</span>
-                <h3 class="dos-name" id="dosName">Loading…</h3>
-                <p class="dos-alias" id="dosAlias" hidden></p>
-              </div>
-              <button class="btn btn-glass btn-xs" id="btnSendToVs" type="button" title="Compare head-to-head">Compare VS →</button>
-            </div>
-
-            <blockquote class="dos-taunt" id="dosTaunt">
-              <div class="taunt-top">
-                <span class="taunt-kicker">VOICE COMM · <span id="dosVoice">Voice</span></span>
-                <div class="taunt-audio-btns">
-                  <button class="taunt-play-btn" id="btnPlayTaunt" type="button" title="Play extracted voice / roar clip">▶ Play Voice</button>
-                  <button class="taunt-next-btn" id="btnNextTaunt" type="button" title="Next clip">↻</button>
-                </div>
-              </div>
-              <p id="dosTauntText">“Ready.”</p>
-              <div class="voice-chips" id="voiceChips" hidden></div>
-            </blockquote>
-
-            <div class="dos-block">
-              <div class="dos-kicker">OFFICIAL UT2004 XPLAYERS.INT BIO</div>
-              <p class="dos-bio" id="dosBio"></p>
-            </div>
-
-            <div class="dos-specs" id="dosSpecs"></div>
-
-            <div class="dos-block dos-radar-block">
-              <div class="dos-kicker">
-                <span>AI PROFILE</span>
-                <span class="dos-ai-src" id="dosAiSrc">.upl Character Profile</span>
-              </div>
-              <div class="radar-wrap" id="dosRadarWrap"></div>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SECTION 02: INTERACTIVE AI BRAIN LAB ==================== -->
-    <section class="section section-alt" id="brain-lab">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="kicker">02 · INTERACTIVE UT2004 BOT.UC &amp; SQUADAI LAB</div>
-            <h2 class="section-title">Inside Unreal Engine 2&#x27;s Tournament AI</h2>
-          </div>
-          <p class="section-note">Test the real <code>Bot.uc</code> and <code>SquadAI</code> parameters that govern UT2004's double-jumping, wall-dodging, Adrenaline combos, and weapon tracking.</p>
-        </div>
-
-        <div class="lab-grid" id="brainLabGrid"></div>
-
-        <article class="lab-card lab-card-wide">
-          <div class="lab-wide-head">
-            <div>
-              <span class="lab-tag">XGAME / BOT.UC · UT2004 AI ARCHITECTURE</span>
-              <h3>How UT2004 Bots Fight, Dodge &amp; Coordinate</h3>
-            </div>
-            <span class="lab-hint">Click any AI state to inspect its real engine trigger, behavior &amp; counter</span>
-          </div>
-          <div class="fsm-layout">
-            <div class="fsm-nodes" id="fsmNodes" role="group" aria-label="AI states"></div>
-            <div class="fsm-detail" id="fsmDetail"></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ==================== SECTION 03: YEARBOOK / BESTIARY GALLERY ==================== -->
-    <section class="section" id="yearbook">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="kicker">03 · COMPLETE UT2004 CHARACTER ARCHIVE</div>
-            <h2 class="section-title">All 88 Official UT2004 Characters</h2>
-          </div>
-          <p class="section-note">Every official portrait from <code>PlayerPictures.utx</code> and UT2004 Bonus Packs, filterable by faction, species, and weapon. Click any portrait to beam them into the live 3D Studio.</p>
-        </div>
-
-        <div class="yearbook-toolbar">
-          <div class="scope-tabs" id="teamFilterTabs" role="group" aria-label="Filter by faction"></div>
-          <div class="yb-filters">
-            <div class="search-box">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-              <input type="search" id="ybSearch" placeholder="Search Malcolm, Gorge, Xan, Brock, Flak…" autocomplete="off">
-              <button class="search-clear" id="ybSearchClear" type="button" hidden aria-label="Clear search">×</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="trait-bar">
-          <div class="quick-pills" id="subFilterPills"></div>
-          <span class="gallery-count" id="ybCount"></span>
-        </div>
-
-        <div class="yearbook-grid" id="yearbookGrid"></div>
-      </div>
-    </section>
-
-    <!-- ==================== SECTION 04: COMPARATOR & ROSTER LEDGER ==================== -->
-    <section class="section section-alt" id="versus">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="kicker">04 · HEAD-TO-HEAD COMPARATOR &amp; FULL ROSTER LEDGER</div>
-            <h2 class="section-title">Head-to-Head UT2004 Bot Comparator &amp; .UPL Ledger</h2>
-          </div>
-          <p class="section-note">Compare any two UT2004 bots across their real <code>.upl</code> Accuracy, Aggressiveness, StrafingAbility, Tactics, and ReactionTime parameters.</p>
-        </div>
-
-        <div class="vs-shell">
-          <div class="vs-pickers">
-            <div class="vs-pick vs-pick-a">
-              <label for="vsSelectA">FIGHTER A</label>
-              <select id="vsSelectA" class="qs-select"></select>
-            </div>
-            <button class="vs-swap-btn" id="btnVsSwap" type="button" title="Swap fighters">⇄ VS</button>
-            <div class="vs-pick vs-pick-b">
-              <label for="vsSelectB">FIGHTER B</label>
-              <select id="vsSelectB" class="qs-select"></select>
-            </div>
-          </div>
-          <div class="vs-arena" id="vsArena"></div>
-        </div>
-
-        <div class="ledger-header-row">
-          <div>
-            <div class="card-kicker">SYSTEM/*.UPL · COMPLETE AI PARAMETER LEDGER</div>
-            <h3 class="ledger-sub-title">All 88 UT2004 Bots (Sortable .UPL Stats)</h3>
-          </div>
-          <span class="ledger-tip">Click column headers to sort · Click 3D → to beam into the WebGL Studio</span>
-        </div>
-
-        <div class="table-shell">
-          <table class="ledger-table" id="rosterTable">
-            <thead>
-              <tr>
-                <th class="sortable active-sort" data-sort="num"># <i class="sort-ic">▲</i></th>
-                <th class="sortable" data-sort="name">Name <i class="sort-ic"></i></th>
-                <th class="sortable" data-sort="team">Faction <i class="sort-ic"></i></th>
-                <th class="sortable" data-sort="species">Class / Species <i class="sort-ic"></i></th>
-                <th class="sortable" data-sort="s0">Accuracy <i class="sort-ic"></i></th>
-                <th class="sortable" data-sort="s1">Aggr <i class="sort-ic"></i></th>
-                <th class="sortable" data-sort="s2">Strafe <i class="sort-ic"></i></th>
-                <th class="sortable" data-sort="s3">Tactics <i class="sort-ic"></i></th>
-                <th class="sortable" data-sort="favWeapon">Weapon / Attack <i class="sort-ic"></i></th>
-                <th>Inspect</th>
-              </tr>
-            </thead>
-            <tbody id="rosterBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <div class="footer-left">
-        <div class="footer-brand">UT2004 BOT YEARBOOK &amp; MIND LAB</div>
-        <p class="footer-copy">
-          All 88 UT2004 characters in interactive WebGL 3D with extracted UE2 skeletal animations, voice taunts, and interactive Bot.uc Brain Lab.
-          Also explore the <a class="inline-link" href="../">6-Era Bot Hub</a>, <a class="inline-link" href="https://bustacell.github.io/map-atlas/ut2004/">UT2004 Map Atlas</a>, and <a class="inline-link" href="https://bustacell.github.io/toolkit/ut2004/">UT2004 AI Toolkit</a>.
-          Unreal &amp; Unreal Tournament characters are copyright Epic Games, Inc. Unofficial fan archive.
-        </p>
-      </div>
-      <div class="footer-right">
-        <a class="btn btn-ghost btn-sm" href="../">← 6-Era Bot Hub</a>
-        <a class="btn btn-ghost btn-sm" href="https://bustacell.github.io/map-atlas/ut2004/">Map Atlas</a>
-        <a class="btn btn-ghost btn-sm" href="https://bustacell.github.io/toolkit/ut2004/">AI Toolkit</a>
-        <a class="btn btn-ghost btn-sm" href="../../sounds/">Audio Lab</a>
-        <a class="btn btn-ghost btn-sm" href="#top">Back to top ↑</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../shared/bot-webgl.js?v=3" defer></script>
-  <script src="../shared/bot-app.js?v=3" defer></script>
-  <script src="../../assets/js/portal-nav.js?v=10" defer></script>
-  <script data-goatcounter="https://bustacell.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="home" href="/"><img src="/assets/img/logo-96.png" width="40" height="40" alt=""><span>Unreal Observatory</span></a>
+  <nav aria-label="Main"><a href="/bots/">Bots</a><a href="/sounds/">Sounds</a></nav>
+  <button class="search">Search</button>
+</header>
+<main id="main">
+<div class="view plain"><h1>Unreal Tournament 2004: 88 bots in 3D</h1><p>All 88 characters of Unreal Tournament 2004 (2004) in 3D: turn them, pose them, look at their hitbox, hear their taunts and try how their bots think.</p><noscript><p>The characters, the music and the search need JavaScript.</p></noscript></div>
+</main>
+<footer>
+  <div>
+    <p>A fan project. Unreal and Unreal Tournament, their characters, music and sounds belong to Epic Games and Digital Extremes. This site is not connected to either.</p>
+    <p>Music by Alexander Brandon, Michiel van den Bos, Andrew Sega, Dan Gardopée, Peter Hajba, Kevin Riepl, Starsky Partridge, Jesper Kyd, Rom Di Prisco and others named with each track.</p>
+  </div>
+  <nav aria-label="More"><a href="https://bustacell.github.io/">bustacell.github.io</a><a href="https://bustacell.github.io/toolkit/">Unreal AI Toolkits</a><a href="https://bustacell.github.io/map-atlas/">Map Atlas</a></nav>
+</footer>
+<div id="player" role="region" aria-label="Music player" hidden></div>
+<dialog id="find" aria-label="Search"><input type="search" placeholder="A bot, a track, an announcer word" autocomplete="off"><ul></ul></dialog>
+<script type="module" src="/assets/js/app.js?v=8a47666a"></script>
+<script data-goatcounter="https://bustacell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

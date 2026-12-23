@@ -1,286 +1,49 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="--paper:#051c4d;--ink:#eef4fd;--soft:#c0c9da;--pool:#1c325e;--edge:#031436;color-scheme:dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unreal Audio Observatory &amp; Sound Lab — All 6 Eras · 182 Full Tracks, Announcers &amp; 48 Voice Packs</title>
-  <meta name="description" content="Stream all 182 unique full-length Unreal soundtracks (.umx, .ogg, .upk &amp; .pak), compare Announcers &amp; Theme Remixes across Unreal (1998), UT99, UT2003, UT2004, UT3 &amp; UT4, and audition 957 voice lines &amp; 101 weapon SFX with live Web Audio FFT &amp; Arena Reverb.">
-  <meta property="og:site_name" content="Unreal Observatory · Audio Lab">
-  <meta property="og:title" content="Unreal Audio Observatory — All 6 Generations · 182 Soundtracks &amp; 48 Voice Packs">
-  <meta property="og:description" content="182 full-length soundtracks, 146 announcer &amp; bestiary callouts, 48 voice packs (957 lines), Theme Evolution A/B Lab, and Cross-Era Announcer Showdown across Unreal (1998) through UT4.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://unreal-observatory.github.io/sounds/">
-  <meta property="og:image" content="https://unreal-observatory.github.io/sounds/img/og.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://unreal-observatory.github.io/sounds/img/og.jpg">
-  <meta name="theme-color" content="#f472b6">
-  <link rel="canonical" href="https://unreal-observatory.github.io/sounds/">
-  <link rel="icon" href="favicon-64.png" type="image/png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <script>
-    // Preserve legacy shared UT99 /sounds/ deep anchors (#announcer, #voices, #foley, #soundtrack, #films)
-    (function () {
-      function checkLegacyHash() {
-        var h = window.location.hash.replace(/^#/, "");
-        if (!h) return;
-        if (/^(?:announcer|voices|foley|soundtrack|films|track=)/i.test(h)) {
-          window.location.replace("ut99/#" + h);
-        }
-      }
-      checkLegacyHash();
-      window.addEventListener("hashchange", checkLegacyHash);
-    })();
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=3">
-  <link rel="stylesheet" href="hub.css?v=1">
-  <link rel="stylesheet" href="../assets/css/portal-nav.css?v=4">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music from six Unreal games | Unreal Observatory</title>
+<meta name="description" content="All 182 pieces of music in full, plus announcers, 957 voice lines and the weapon sounds.">
+<meta property="og:site_name" content="Unreal Observatory">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Music from six Unreal games">
+<meta property="og:description" content="All 182 pieces of music in full, plus announcers, 957 voice lines and the weapon sounds.">
+<meta property="og:url" content="https://unreal-observatory.github.io/sounds/">
+<meta property="og:image" content="https://unreal-observatory.github.io/sounds/img/og.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#051c4d">
+<link rel="canonical" href="https://unreal-observatory.github.io/sounds/">
+<link rel="icon" href="/assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v=8a47666a">
+<script type="importmap">{"imports":{"/assets/js/app.js":"/assets/js/app.js?v=8a47666a","/assets/js/meshes.js":"/assets/js/meshes.js?v=8a47666a","/assets/js/paper.js":"/assets/js/paper.js?v=8a47666a","/assets/js/player.js":"/assets/js/player.js?v=8a47666a","/assets/js/stage.js":"/assets/js/stage.js?v=8a47666a","/assets/js/ui.js":"/assets/js/ui.js?v=8a47666a","/assets/js/views/bots.js":"/assets/js/views/bots.js?v=8a47666a","/assets/js/views/home.js":"/assets/js/views/home.js?v=8a47666a","/assets/js/views/minds.js":"/assets/js/views/minds.js?v=8a47666a","/assets/js/views/roster.js":"/assets/js/views/roster.js?v=8a47666a","/assets/js/views/sounds.js":"/assets/js/views/sounds.js?v=8a47666a","/assets/js/views/themes.js":"/assets/js/views/themes.js?v=8a47666a","/assets/js/views/versus.js":"/assets/js/views/versus.js?v=8a47666a"}}</script>
 </head>
-<body data-portal-page="sounds" data-portal-root="../" data-portal-site="obs">
-  <a class="skip" href="#top">Skip to content</a>
-
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#top">
-        <span class="brand-pulse" aria-hidden="true"></span>
-        <span>UNREAL <span class="brand-sep">/</span> AUDIO LAB</span>
-      </a>
-      <nav class="nav-links" aria-label="Hub sections">
-        <a href="unreal/">Unreal</a>
-        <a href="ut99/">UT99</a>
-        <a href="ut2003/">UT2003</a>
-        <a href="ut2004/">UT2004</a>
-        <a href="ut3/">UT3</a>
-        <a href="ut4/">UT4</a>
-        <a href="#search">Search</a>
-        <a href="#evolution">Remixes</a>
-        <a href="#showdown">Announcers</a>
-      </nav>
-      <div class="topbar-actions">
-        <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Portals — open Unreal Observatory portal menu">
-          <span class="pnav-gem" aria-hidden="true"></span>
-          <span class="pnav-label">Portals</span>
-          <span class="pnav-caret" aria-hidden="true">▾</span>
-        </button>
-        <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="⌘K — Open Warp Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
-        <a class="btn btn-mint btn-sm" href="unreal/">Unreal</a>
-        <a class="btn btn-gold btn-sm" href="ut99/">UT99</a>
-        <a class="btn btn-violet btn-sm" href="ut2003/">UT2003</a>
-        <a class="btn btn-cyan btn-sm" href="ut2004/">UT2004</a>
-        <a class="btn btn-ember btn-sm" href="ut3/">UT3</a>
-        <a class="btn btn-emerald btn-sm" href="ut4/">UT4</a>
-      </div>
-    </div>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="hero-grid-overlay" aria-hidden="true"></div>
-
-      <div class="wrap">
-        <div class="hero-top">
-          <div>
-            <div class="hero-eyebrow">
-              <span class="pill-live">ALL SIX ERAS LIVE · 182 FULL SOUNDTRACKS</span>
-              <span class="eyebrow-text">.UMX TRACKERS · OGG VORBIS · UE3 STEMS · UE4 PAK</span>
-            </div>
-
-            <h1 class="hero-title">
-              THE <span class="accent-mint">UNREAL</span><br>
-              <span class="accent-gold">AUDIO</span> <span class="accent-violet">OB</span><span class="accent-cyan">SER</span><span class="accent-ember">VA</span><span class="accent-emerald">TORY.</span>
-            </h1>
-
-            <p class="hero-lead">
-              Every original soundtrack, announcer callout, voice pack, Na Pali monster roar, and iconic weapon foley across all six Unreal generations: <strong>Unreal (1998)</strong>, <strong>UT99</strong>, <strong>UT2003</strong>, <strong>UT2004</strong>, <strong>UT3</strong>, and <strong>UT4</strong> — routed live through a real-time <strong>Web Audio FFT Analyzer</strong> with <strong>1.1× Hardcore Mode</strong> and <strong>Arena Reverb</strong>.
-            </p>
-
-            <div class="hero-ctas">
-              <button type="button" class="btn btn-pink btn-lg" id="btnHeroForegone">▶ Play Foregone Destruction</button>
-              <a class="btn btn-ghost btn-lg" href="#evolution">Theme Evolution A/B ↓</a>
-              <a class="btn btn-ghost btn-lg" href="#showdown">Announcer Showdown</a>
-            </div>
-          </div>
-
-          <!-- LIVE 6-ERA WEB AUDIO FFT & DSP CONSOLE -->
-          <div class="deck-card">
-            <div class="deck-head">
-              <div class="deck-id">
-                <span class="ping"><i id="audioStatusDot"></i></span>
-                <div>
-                  <div class="deck-kicker" id="nowPlayingType">6-ERA WEB AUDIO DSP · STANDBY</div>
-                  <div class="deck-title" id="nowPlayingTitle">Pick any era anthem below</div>
-                </div>
-              </div>
-              <button class="btn btn-ghost btn-xs" id="btnStopAll" type="button" title="Stop audio">■ Stop</button>
-            </div>
-            <div class="fft-wrap">
-              <canvas id="fftCanvas" aria-label="Real-time 6-era Web Audio FFT spectrum and oscilloscope"></canvas>
-              <div class="fft-overlay-meta" aria-hidden="true">
-                <span id="fftRateTag">SPEED 1.00×</span>
-                <span id="fftReverbTag">REVERB: DRY</span>
-              </div>
-            </div>
-            <div class="deck-controls">
-              <div class="deck-ctrl-row">
-                <span class="ctrl-label">SPEED</span>
-                <div class="pill-group" id="dspSpeedGroup" role="group" aria-label="Playback speed">
-                  <button class="pill-btn" data-rate="0.5" type="button">0.5×</button>
-                  <button class="pill-btn" data-rate="0.85" type="button">0.85×</button>
-                  <button class="pill-btn active" data-rate="1" type="button">1.0×</button>
-                  <button class="pill-btn" data-rate="1.1" type="button">1.1× HC</button>
-                  <button class="pill-btn" data-rate="1.25" type="button">1.25×</button>
-                </div>
-              </div>
-              <div class="deck-ctrl-row">
-                <button class="lchip" id="btnReverbToggle" type="button">◌ Arena Reverb</button>
-                <label class="vol-wrap">
-                  <span class="ctrl-label">VOL</span>
-                  <input type="range" id="masterVol" min="0" max="1" step="0.02" value="0.82" aria-label="Master volume">
-                </label>
-              </div>
-            </div>
-            <div class="deck-era-strip" id="deckEraStrip" role="group" aria-label="Quick-play flagship track per era"></div>
-          </div>
-        </div>
-
-        <!-- 2x3 CHRONOLOGICAL 6-ERA PORTAL GRID -->
-        <div class="portals" id="portalGrid"></div>
-
-        <!-- COMBINED TOTALS -->
-        <div class="combined-strip" aria-label="Combined 6-era Audio Observatory inventory">
-          <div class="cstat">
-            <div class="cstat-k">Unique Full Soundtracks</div>
-            <div class="cstat-v" id="combTracks" style="color:var(--gold)">182</div>
-            <div class="cstat-s">48 Unreal · 27 UT99 · 35 UT2003 · 64 UT2004 (34 shared) · 28 UT3 · 14 UT4</div>
-          </div>
-          <div class="cstat">
-            <div class="cstat-k">Announcer &amp; Bestiary</div>
-            <div class="cstat-v" id="combAnn" style="color:var(--pink)">146</div>
-            <div class="cstat-s">Multi-voice Kill-Streak Sequencers + Na Pali Monster Bestiary</div>
-          </div>
-          <div class="cstat">
-            <div class="cstat-k">Voice Packs / Lines</div>
-            <div class="cstat-v" id="combVoices" style="color:var(--cyan)">48 / 957</div>
-            <div class="cstat-s">Playable taunts, orders, battle comms &amp; alien roars across 6 eras</div>
-          </div>
-          <div class="cstat">
-            <div class="cstat-k">Weapon &amp; Vehicle SFX</div>
-            <div class="cstat-v" id="combSfx" style="color:var(--emerald)">101</div>
-            <div class="cstat-s">ASMD Shock, Flak, Redeemer, Lightning, DarkWalker &amp; Dodge Roll</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 01 · GLOBAL CROSS-ERA SOUNDTRACK SEARCH -->
-    <section class="section section-alt" id="search">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="kicker">01 · CROSS-ERA SOUNDTRACK FINDER</div>
-            <h2 class="section-title">Search All 216 Soundtrack Entries</h2>
-          </div>
-          <p class="section-note">
-            Filter by era or search across 1998–UT4 by track title, composer (Alexander Brandon, Michiel van den Bos, Kevin Riepl, Jesper Kyd, Rom Di Prisco), genre, or arena name. Play inline or jump into that era's full Sound Lab.
-          </p>
-        </div>
-
-        <div class="search-bar-row">
-          <div class="uni-search-wrap">
-            <svg class="uni-search-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <input class="uni-search" id="uniSearch" type="search" placeholder="Try: Foregone, Go Down, Dusk, Kevin Riepl, Jesper Kyd, Onslaught, Torlan, Deck16, Rankin…" autocomplete="off">
-            <button class="uni-clear" id="uniClear" type="button" hidden aria-label="Clear search">×</button>
-          </div>
-          <div class="era-filter-pills" id="eraFilterPills"></div>
-        </div>
-
-        <div class="uni-results" id="uniResults"></div>
-        <div class="show-more-wrap" id="showMoreWrap"></div>
-      </div>
-    </section>
-
-    <!-- 02 · THEME EVOLUTION LAB -->
-    <section class="section" id="evolution">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="kicker">02 · SAME ANTHEM · DIFFERENT GENERATIONS</div>
-            <h2 class="section-title">Theme Evolution A/B Lab (1998 → UT4)</h2>
-          </div>
-          <p class="section-note">
-            Click between eras to hear how Unreal's most legendary themes evolved from 1998 Impulse Tracker modules to 2007 orchestral-industrial rearrangements and modern UE4 remakes.
-          </p>
-        </div>
-
-        <div class="evo-grid" id="evoGrid"></div>
-      </div>
-    </section>
-
-    <!-- 03 · CROSS-ERA ANNOUNCER SHOWDOWN -->
-    <section class="section section-alt" id="showdown">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="kicker">03 · 1999 – UT4 · 8 ANNOUNCER VOICES SIDE-BY-SIDE</div>
-            <h2 class="section-title">Cross-Era Announcer Showdown</h2>
-          </div>
-          <p class="section-note">
-            Audition the exact same kill-streak callout across <strong>UT99 Male</strong>, <strong>UT2003 Male/Sexy/Evil</strong>, <strong>UT2004 Male/Female</strong>, <strong>UT3</strong>, and <strong>UT4</strong> — or hit <strong>▶ Sequence</strong> on any row to hear it evolve chronologically!
-          </p>
-        </div>
-
-        <div class="showdown-wrap">
-          <table class="showdown-table" aria-label="Cross-era Unreal announcer comparison matrix">
-            <thead id="showdownHead"></thead>
-            <tbody id="showdownBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <div>
-        <div class="footer-brand">UNREAL AUDIO OBSERVATORY · ALL 6 ERAS</div>
-        <p class="footer-copy">
-          182 unique full-length soundtracks, 146 announcer &amp; bestiary pads, 48 voice packs (957 lines), and 101 weapon/vehicle SFX across Unreal (1998), UT99, UT2003, UT2004, UT3 &amp; UT4.
-          Also explore <a href="https://bustacell.github.io/toolkit/">All 6 AI Toolkits</a>, <a href="https://bustacell.github.io/map-atlas/">6-Era Map Atlas (433)</a>, <a href="../bots/">6-Era Bot Observatory (387)</a>, and <a href="https://bustacell.github.io/50-caps-one-race/">50 Caps, One Race</a>.
-          Unreal &amp; Unreal Tournament audio assets are copyright Epic Games, Inc. and Digital Extremes. Unofficial fan preservation project.
-        </p>
-      </div>
-      <div class="footer-right">
-        <a class="btn btn-ghost btn-sm" href="../">← Observatory Home</a>
-        <a class="btn btn-ghost btn-sm" href="https://bustacell.github.io/toolkit/">6 AI Toolkits</a>
-        <a class="btn btn-ghost btn-sm" href="https://bustacell.github.io/map-atlas/">Map Atlas</a>
-        <a class="btn btn-ghost btn-sm" href="../bots/">Bot Lab</a>
-        <a class="btn btn-ghost btn-sm" href="https://bustacell.github.io/discords/">Discords</a>
-      </div>
-    </div>
-  </footer>
-
-  <div class="mini-player" id="miniPlayer" hidden>
-    <div class="wrap mini-inner">
-      <button class="mp-btn" id="mpPlayPause" type="button" aria-label="Play or pause">❚❚</button>
-      <div class="mp-meta">
-        <strong id="mpTitle">Foregone Destruction</strong>
-        <span id="mpSub">UT99 · Michiel van den Bos</span>
-      </div>
-      <div class="mp-prog-wrap" id="mpProgWrap"><div class="mp-prog-fill" id="mpProgFill"></div></div>
-      <span class="mp-time" id="mpTime">0:00 / 0:00</span>
-      <a class="btn btn-ghost btn-xs" id="mpLabLink" href="ut99/">Era Lab →</a>
-      <button class="btn btn-ghost btn-xs" id="mpStop" type="button">✕</button>
-    </div>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="home" href="/"><img src="/assets/img/logo-96.png" width="40" height="40" alt=""><span>Unreal Observatory</span></a>
+  <nav aria-label="Main"><a href="/bots/">Bots</a><a href="/sounds/">Sounds</a></nav>
+  <button class="search">Search</button>
+</header>
+<main id="main">
+<div class="view plain"><h1>Music from six Unreal games</h1><p>All 182 pieces of music in full, plus announcers, 957 voice lines and the weapon sounds.</p><noscript><p>The characters, the music and the search need JavaScript.</p></noscript></div>
+</main>
+<footer>
+  <div>
+    <p>A fan project. Unreal and Unreal Tournament, their characters, music and sounds belong to Epic Games and Digital Extremes. This site is not connected to either.</p>
+    <p>Music by Alexander Brandon, Michiel van den Bos, Andrew Sega, Dan Gardopée, Peter Hajba, Kevin Riepl, Starsky Partridge, Jesper Kyd, Rom Di Prisco and others named with each track.</p>
   </div>
-
-  <script src="hub.js?v=1" defer></script>
-  <script src="../assets/js/portal-nav.js?v=10" defer></script>
-  <script data-goatcounter="https://bustacell.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
+  <nav aria-label="More"><a href="https://bustacell.github.io/">bustacell.github.io</a><a href="https://bustacell.github.io/toolkit/">Unreal AI Toolkits</a><a href="https://bustacell.github.io/map-atlas/">Map Atlas</a></nav>
+</footer>
+<div id="player" role="region" aria-label="Music player" hidden></div>
+<dialog id="find" aria-label="Search"><input type="search" placeholder="A bot, a track, an announcer word" autocomplete="off"><ul></ul></dialog>
+<script type="module" src="/assets/js/app.js?v=8a47666a"></script>
+<script data-goatcounter="https://bustacell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

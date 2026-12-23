@@ -1,34 +1,32 @@
 # Unreal Observatory
 
-**Live site:** [https://unreal-observatory.github.io/](https://unreal-observatory.github.io/)  
-**Sister site (AI Toolkits & 433-Map Atlas):** [https://bustacell.github.io/](https://bustacell.github.io/)
+**https://unreal-observatory.github.io/**
 
-An interactive, zero-install browser preservation lab dedicated to the characters, AI brains, soundtracks, announcers, voice packs, and weapon SFX of all six Unreal generations: **Unreal (1998)**, **UT99**, **UT2003**, **UT2004**, **UT3**, and **UT4**.
+All 387 bots and monsters and 182 pieces of music from six Unreal games: Unreal, Unreal Tournament, UT2003, UT2004, UT3 and UT4.
 
-## What's Inside
+- `/bots/<game>/`: every character in 3D with poses, voice, hitbox and team colours, a line-up, a comparison and small models of how the bots think. UT99 also has a recorded duel between Loque and Xan with everything they were thinking.
+- `/sounds/<game>/`: the soundtrack in full, the announcer, the voices and the weapons. The music keeps playing while you move around the site.
+- Press `/` or `Ctrl+K` to search everything.
 
-- **Bot Observatory (`/bots/`)** — All **387** animated WebGL 3D fighters & Na Pali monsters across all 6 eras (`Unreal · 50`, `UT99 · 67`, `UT2003 · 49`, `UT2004 · 88`, `UT3 · 76`, `UT4 · 57`), playable voice taunts, Returning Legends lineage, Cross-Era Versus Comparator, 6 source-code AI Brain Labs, and the **Loque vs. Xan Mind Replay** on `DM-Deck16][`.
-- **Audio Observatory (`/sounds/`)** — All **182** unique full-length soundtracks (`.umx`, `.ogg`, `.upk` & `.pak`) routed through a real-time Web Audio FFT analyzer with Arena Reverb, **Theme Evolution A/B Lab**, **8-Voice Cross-Era Announcer Showdown**, **48 voice packs (957 lines)**, and **101 weapon/monster SFX**. (`/audio/` redirects cleanly to `/sounds/`.)
-- **Universal Portal Switcher & `~ / ⌘K` Warp Console** — Shared across both `unreal-observatory.github.io` and `bustacell.github.io` with UT99 console commands (`play foregone`, `monsterkill`, `headshot`, `shock`, `open bots`).
+## The backdrop follows the skin
 
-## Sister Site & Open-Source Toolkits
+Each game has its own hue, and the skin decides how bright the backdrop is: dark skins get light paper, light skins get dark paper, mixed ones get a tinted grey. The measured tones are in `bots/data/skins.json`, the colours in `assets/js/paper.js`. Visitors can choose light, grey, dark or any colour of their own instead.
 
-Every 3D model, texture, audio track, voice line, and match telemetry capture was extracted with our open-source MIT Unreal AI Toolkits hosted on the sister portal:
+## How it is built
 
-- **Main Portal:** [https://bustacell.github.io/](https://bustacell.github.io/)
-- **All 6 Unreal AI Toolkits:** [https://bustacell.github.io/toolkit/](https://bustacell.github.io/toolkit/)
-- **6-Era Map Atlas (433 maps):** [https://bustacell.github.io/map-atlas/](https://bustacell.github.io/map-atlas/)
-- **50 Caps, One Race:** [https://bustacell.github.io/50-caps-one-race/](https://bustacell.github.io/50-caps-one-race/)
-- **UT99 Community Discords:** [https://bustacell.github.io/discords/](https://bustacell.github.io/discords/)
+Plain HTML, CSS and JavaScript modules, no build tools and no dependencies. The scripts need Node 22+ and Chrome.
 
-## Local Verification
+| Script | What it does |
+| --- | --- |
+| `node scripts/build-pages.mjs` | Writes the HTML file of every address. Run it after every change to scripts or styles, it also renews their version number. |
+| `node scripts/render-figures.mjs [game ...]` | Renders the still picture of every character and measures how bright its skin is. |
+| `node scripts/render-og.mjs` | Renders the preview pictures for shared links. |
+| `node scripts/check-site.mjs` | Opens every page on a desktop and on two phones and uses it like a visitor (about half a minute). |
 
-Run the zero-dependency headless Chrome smoke test (requires Node 22+ and Chrome):
+Pushing to `main` publishes the site.
 
-```bash
-node scripts/check-site.mjs
-```
+## Credits
 
-## Legal & Credits
+The models, skins, music and voices were read out of the original games with the open-source [Unreal AI Toolkits](https://bustacell.github.io/toolkit/). The [Map Atlas](https://bustacell.github.io/map-atlas/) shows the maps of the same six games.
 
-Unreal, Unreal Tournament, character models, textures, music, and voice assets are trademarks and copyright of Epic Games, Inc. and Digital Extremes. Original soundtracks by Alexander Brandon, Michiel van den Bos, Andrew Sega, Dan Gardopée, Peter Hajba, Kevin Riepl, Starsky Partridge, Jesper Kyd, Rom Di Prisco, and community contributors. Unofficial fan preservation project.
+Unreal and Unreal Tournament, their characters, music and sounds belong to Epic Games and Digital Extremes. This is an unofficial fan project and not connected to either. Music by Alexander Brandon, Michiel van den Bos, Andrew Sega, Dan Gardopée, Peter Hajba, Kevin Riepl, Starsky Partridge, Jesper Kyd, Rom Di Prisco and others named with each track.

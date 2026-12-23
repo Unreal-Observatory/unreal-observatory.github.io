@@ -1,295 +1,49 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="--paper:#5b423d;--ink:#fdf0ee;--soft:#dccdcb;--pool:#6b534f;--edge:#402e2b;color-scheme:dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unreal Bot Observatory &amp; Mind Lab — All 6 Eras · 387 3D Characters &amp; Monsters</title>
-  <meta name="description" content="Explore all 387 unique characters, tournament bots, and iconic single-player monsters in real-time animated WebGL 3D across Unreal (1998), UT99, UT2003, UT2004, UT3, and UT4 — with playable voice taunts, per-era AI Brain Labs, Returning Legends lineage, and Cross-Era Versus Comparator.">
-  <meta property="og:site_name" content="Unreal Observatory · Bot Lab">
-  <meta property="og:title" content="Unreal Bot Observatory — All 6 Generations · 387 3D Specimens">
-  <meta property="og:description" content="387 animated WebGL 3D fighters &amp; monsters, 6 real AI Brain Labs, 57 playable voice packs, and Returning Legends across Unreal (1998), UT99, UT2003, UT2004, UT3 &amp; UT4.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://unreal-observatory.github.io/bots/">
-  <meta property="og:image" content="https://unreal-observatory.github.io/bots/img/og.jpg?v=2">
-  <meta property="og:image:secure_url" content="https://unreal-observatory.github.io/bots/img/og.jpg?v=2">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Unreal Bot Observatory — All 6 Generations · 387 3D Specimens">
-  <meta name="twitter:description" content="387 animated WebGL 3D fighters &amp; monsters, 6 real AI Brain Labs, and playable voice taunts across all 6 Unreal eras.">
-  <meta name="twitter:image" content="https://unreal-observatory.github.io/bots/img/og.jpg?v=2">
-  <meta name="theme-color" content="#f4b740">
-  <link rel="canonical" href="https://unreal-observatory.github.io/bots/">
-  <link rel="icon" href="favicon-64.png" type="image/png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <script>
-    // Preserve legacy shared UT99 /bots/ deep links (#mind-replay, #brain-lab, #bot=..., #yearbook, #versus, #film)
-    (function () {
-      function checkLegacyHash() {
-        var h = window.location.hash.replace(/^#/, "");
-        if (!h) return;
-        if (/^(?:bot=|mind-replay|brain-lab|yearbook|versus|film|studio|ledger)/i.test(h)) {
-          window.location.replace("ut99/#" + h);
-        }
-      }
-      checkLegacyHash();
-      window.addEventListener("hashchange", checkLegacyHash);
-    })();
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=3">
-  <link rel="stylesheet" href="hub.css?v=1">
-  <link rel="stylesheet" href="../assets/css/portal-nav.css?v=4">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All 387 bots and monsters | Unreal Observatory</title>
+<meta name="description" content="Every opponent from Unreal, UT99, UT2003, UT2004, UT3 and UT4 in 3D, with poses, voices and their real bot settings.">
+<meta property="og:site_name" content="Unreal Observatory">
+<meta property="og:type" content="website">
+<meta property="og:title" content="All 387 bots and monsters">
+<meta property="og:description" content="Every opponent from Unreal, UT99, UT2003, UT2004, UT3 and UT4 in 3D, with poses, voices and their real bot settings.">
+<meta property="og:url" content="https://unreal-observatory.github.io/bots/">
+<meta property="og:image" content="https://unreal-observatory.github.io/bots/img/og.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5b423d">
+<link rel="canonical" href="https://unreal-observatory.github.io/bots/">
+<link rel="icon" href="/assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v=8a47666a">
+<script type="importmap">{"imports":{"/assets/js/app.js":"/assets/js/app.js?v=8a47666a","/assets/js/meshes.js":"/assets/js/meshes.js?v=8a47666a","/assets/js/paper.js":"/assets/js/paper.js?v=8a47666a","/assets/js/player.js":"/assets/js/player.js?v=8a47666a","/assets/js/stage.js":"/assets/js/stage.js?v=8a47666a","/assets/js/ui.js":"/assets/js/ui.js?v=8a47666a","/assets/js/views/bots.js":"/assets/js/views/bots.js?v=8a47666a","/assets/js/views/home.js":"/assets/js/views/home.js?v=8a47666a","/assets/js/views/minds.js":"/assets/js/views/minds.js?v=8a47666a","/assets/js/views/roster.js":"/assets/js/views/roster.js?v=8a47666a","/assets/js/views/sounds.js":"/assets/js/views/sounds.js?v=8a47666a","/assets/js/views/themes.js":"/assets/js/views/themes.js?v=8a47666a","/assets/js/views/versus.js":"/assets/js/views/versus.js?v=8a47666a"}}</script>
 </head>
-<body data-portal-page="bots" data-portal-root="../" data-portal-site="obs">
-  <a class="skip" href="#top">Skip to content</a>
-
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#top">
-        <span class="brand-pulse" aria-hidden="true"></span>
-        <span>UNREAL <span class="brand-sep">/</span> BOT LAB</span>
-      </a>
-      <nav class="nav-links" aria-label="Hub sections">
-        <a href="unreal/">Unreal</a>
-        <a href="ut99/">UT99</a>
-        <a href="ut2003/">UT2003</a>
-        <a href="ut2004/">UT2004</a>
-        <a href="ut3/">UT3</a>
-        <a href="ut4/">UT4</a>
-        <a href="#search">Search</a>
-        <a href="#legends">Legends</a>
-        <a href="#compare">Compare</a>
-      </nav>
-      <div class="topbar-actions">
-        <button type="button" class="pnav-trigger" data-pnav-open aria-haspopup="dialog" aria-expanded="false" aria-label="Portals — open Unreal Observatory portal menu">
-          <span class="pnav-gem" aria-hidden="true"></span>
-          <span class="pnav-label">Portals</span>
-          <span class="pnav-caret" aria-hidden="true">▾</span>
-        </button>
-        <button type="button" class="pnav-kbd-btn" data-pnav-warp aria-label="⌘K — Open Warp Palette (Ctrl+K or ~)" title="Warp Palette (Ctrl+K / ~)">⌘K</button>
-        <a class="btn btn-mint btn-sm" href="unreal/">Unreal</a>
-        <a class="btn btn-gold btn-sm" href="ut99/">UT99</a>
-        <a class="btn btn-violet btn-sm" href="ut2003/">UT2003</a>
-        <a class="btn btn-cyan btn-sm" href="ut2004/">UT2004</a>
-        <a class="btn btn-ember btn-sm" href="ut3/">UT3</a>
-        <a class="btn btn-emerald btn-sm" href="ut4/">UT4</a>
-      </div>
-    </div>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="hero-grid-overlay" aria-hidden="true"></div>
-
-      <div class="wrap hero-content">
-        <div class="hero-top">
-          <div>
-            <div class="hero-eyebrow">
-              <span class="pill-live">ALL SIX ERAS LIVE · 387 3D SPECIMENS</span>
-              <span class="eyebrow-text">UE1 MORPHS · UE2 SKELETAL · UE3 MODULAR · UE4 C++</span>
-            </div>
-
-            <h1 class="hero-title">
-              THE <span class="accent-mint">UNREAL</span><br>
-              <span class="accent-gold">BOT</span> <span class="accent-violet">OB</span><span class="accent-cyan">SER</span><span class="accent-ember">VA</span><span class="accent-emerald">TORY.</span>
-            </h1>
-
-            <p class="hero-lead">
-              Every tournament bot, faction legend, and iconic single-player Na Pali monster — animated live in zero-dependency WebGL 3D with playable voice taunts and source-authentic AI Brain Labs across all six Unreal generations: <strong>Unreal (1998)</strong>, <strong>UT99</strong>, <strong>UT2003</strong>, <strong>UT2004</strong>, <strong>UT3</strong>, and <strong>UT4</strong>.
-            </p>
-
-            <div class="hero-ctas">
-              <a class="btn btn-gold btn-lg" href="ut99/#mind-replay">Loque vs. Xan Mind Replay →</a>
-              <a class="btn btn-ghost btn-lg" href="#legends">Returning Legends</a>
-              <a class="btn btn-ghost btn-lg" href="#compare">Cross-Era Versus</a>
-            </div>
-          </div>
-
-          <!-- LIVE MULTI-ERA 3D SPECIMEN STAGE -->
-          <div class="hero-stage-card" id="heroStageCard">
-            <div class="stage-canvas-wrap">
-              <canvas id="hubGlCanvas" aria-label="Interactive 6-era WebGL 3D character showcase — drag to orbit"></canvas>
-              <div class="stage-hud-top">
-                <span class="stage-era-tag" id="stageEraTag">1999 · UT99</span>
-                <div class="stage-mini-btns">
-                  <button type="button" class="stage-mini-btn is-active" data-hmode="0">Studio</button>
-                  <button type="button" class="stage-mini-btn" data-hmode="1">Holo</button>
-                  <button type="button" class="stage-mini-btn" data-hmode="2">Wire</button>
-                  <button type="button" class="stage-mini-btn" id="btnHubVoice" title="Play voice taunt">🔊</button>
-                </div>
-              </div>
-            </div>
-            <div class="stage-meta-bar">
-              <div class="stage-bot-row">
-                <div>
-                  <div class="stage-bot-name" id="stageBotName">Loading 3D Specimen…</div>
-                  <div class="stage-bot-sub" id="stageBotSub">Drag to orbit · Scroll to zoom</div>
-                </div>
-                <a class="btn btn-ghost btn-sm" id="stageBotLink" href="ut99/">Inspect →</a>
-              </div>
-              <div class="stage-switcher" id="stageSwitcher" role="group" aria-label="Switch 3D specimen era"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2x3 CHRONOLOGICAL 6-ERA PORTAL GRID -->
-        <div class="portals" id="portalGrid"></div>
-
-        <!-- COMBINED STATS -->
-        <div class="combined-strip" aria-label="Combined Unreal Bot Observatory totals">
-          <div class="cstat">
-            <div class="cstat-k">Total 3D Specimens</div>
-            <div class="cstat-v" id="combBots">387</div>
-            <div class="cstat-s">50 Unreal · 67 UT99 · 49 UT2003 · 88 UT2004 · 76 UT3 · 57 UT4</div>
-          </div>
-          <div class="cstat">
-            <div class="cstat-k">Animated 3D Meshes</div>
-            <div class="cstat-v" id="combMeshes" style="color:var(--gold-2)">251</div>
-            <div class="cstat-s">UE1 Vertex Morphs, UE2/UE4 Skeletal &amp; UE3 Modular Armor</div>
-          </div>
-          <div class="cstat">
-            <div class="cstat-k">Playable Voice Packs</div>
-            <div class="cstat-v" id="combVoices" style="color:var(--cyan-2)">57</div>
-            <div class="cstat-s">Authentic taunts, battle cries &amp; monster roars per era</div>
-          </div>
-          <div class="cstat">
-            <div class="cstat-k">Real AI Brain Labs</div>
-            <div class="cstat-v" style="color:#7df5c7">6</div>
-            <div class="cstat-s">ScriptedPawn, Bot.uc, SquadAI, UTBot.uc &amp; C++ UTBot.cpp</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 01 · GLOBAL CROSS-ERA SEARCH -->
-    <section class="section section-alt" id="search">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="kicker">01 · CROSS-ERA CHARACTER &amp; MONSTER FINDER</div>
-            <h2 class="section-title">Search All 387 Bots &amp; Monsters</h2>
-          </div>
-          <p class="section-note">
-            Filter by era or search across 1998–UT4 by name, faction, species, favorite weapon, or bio. Click any card to jump straight into that game's live 3D Studio.
-          </p>
-        </div>
-
-        <div class="search-bar-row">
-          <div class="uni-search-wrap">
-            <svg class="uni-search-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <input class="uni-search" id="uniSearch" type="search" placeholder="Try: Malcolm, Xan, Skaarj, Loque, Lauren, Gorge, Reaper, Akasha, Titan, Shock Rifle, Necris…" autocomplete="off">
-            <button class="uni-clear" id="uniClear" type="button" hidden aria-label="Clear search">×</button>
-          </div>
-          <div class="era-filter-pills" id="eraFilterPills"></div>
-        </div>
-
-        <div class="uni-results" id="uniResults"></div>
-      </div>
-    </section>
-
-    <!-- 02 · RETURNING LEGENDS LINEAGE TRACKER -->
-    <section class="section" id="legends">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="kicker">02 · 1998 – UT4 · CHARACTER EVOLUTION</div>
-            <h2 class="section-title">Returning Legends Across Six Generations</h2>
-          </div>
-          <p class="section-note">
-            Trace Unreal's most iconic fighters, villains, and alien species as they evolved across engines, polygons, and factions. Click any era portrait to inspect that incarnation in 3D.
-          </p>
-        </div>
-
-        <div class="legends-grid" id="legendsGrid"></div>
-      </div>
-    </section>
-
-    <!-- 03 · CROSS-ERA VERSUS COMPARATOR -->
-    <section class="section section-alt" id="compare">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="kicker">03 · CROSS-ERA AI COMBAT COMPARATOR</div>
-            <h2 class="section-title">Pit Any Two Legends From Any Era</h2>
-          </div>
-          <p class="section-note">
-            Select two characters or monsters from any combination of Unreal games to compare normalized Accuracy, Aggression, Tactics, Mobility, and Awareness — and trigger their real voice taunts.
-          </p>
-        </div>
-
-        <div class="vs-shell">
-          <div class="vs-fighter" id="vsLeftCard" style="--vf-accent:#f4b740">
-            <div class="vs-selects">
-              <select class="vs-select" id="vsEraA" aria-label="Fighter A Era"></select>
-              <select class="vs-select" id="vsBotA" aria-label="Fighter A Character"></select>
-            </div>
-            <div class="vs-profile" id="vsProfA"></div>
-            <p class="vs-p-bio" id="vsBioA"></p>
-            <div class="vs-p-actions">
-              <button type="button" class="btn btn-ghost btn-sm" id="vsVoiceA">🔊 Taunt</button>
-              <a class="btn btn-ghost btn-sm" id="vsLinkA" href="ut99/">Open in 3D →</a>
-            </div>
-          </div>
-
-          <div class="vs-center">
-            <svg class="vs-radar" id="vsRadar" viewBox="-22 -8 304 276" aria-label="Normalized 5-axis AI stat comparison radar"></svg>
-            <div class="vs-bars" id="vsBars"></div>
-          </div>
-
-          <div class="vs-fighter" id="vsRightCard" style="--vf-accent:#38b6ff">
-            <div class="vs-selects">
-              <select class="vs-select" id="vsEraB" aria-label="Fighter B Era"></select>
-              <select class="vs-select" id="vsBotB" aria-label="Fighter B Character"></select>
-            </div>
-            <div class="vs-profile" id="vsProfB"></div>
-            <p class="vs-p-bio" id="vsBioB"></p>
-            <div class="vs-p-actions">
-              <button type="button" class="btn btn-ghost btn-sm" id="vsVoiceB">🔊 Taunt</button>
-              <a class="btn btn-ghost btn-sm" id="vsLinkB" href="ut2004/">Open in 3D →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <div>
-        <div class="footer-brand">UNREAL BOT OBSERVATORY</div>
-        <p class="footer-copy">
-          Animated 3D WebGL character preservation, authentic voice taunts, and real source-code AI Brain Labs across all six Unreal generations, powered by
-          <a href="https://github.com/bustacell/unreal-ai-toolkit" target="_blank" rel="noopener">unreal-ai-toolkit</a>,
-          <a href="https://github.com/bustacell/ut99-ai-toolkit" target="_blank" rel="noopener">ut99-ai-toolkit</a>,
-          <a href="https://github.com/bustacell/ut2003-ai-toolkit" target="_blank" rel="noopener">ut2003-ai-toolkit</a>,
-          <a href="https://github.com/bustacell/ut2004-ai-toolkit" target="_blank" rel="noopener">ut2004-ai-toolkit</a>,
-          <a href="https://github.com/bustacell/ut3-ai-toolkit" target="_blank" rel="noopener">ut3-ai-toolkit</a>, and
-          <a href="https://github.com/bustacell/ut4-ai-toolkit" target="_blank" rel="noopener">ut4-ai-toolkit</a>.
-          Unreal &amp; Unreal Tournament are trademarks of Epic Games, Inc. Unofficial fan project.
-        </p>
-      </div>
-      <div class="footer-right">
-        <a class="btn btn-mint btn-sm" href="unreal/">Unreal</a>
-        <a class="btn btn-gold btn-sm" href="ut99/">UT99</a>
-        <a class="btn btn-violet btn-sm" href="ut2003/">UT2003</a>
-        <a class="btn btn-cyan btn-sm" href="ut2004/">UT2004</a>
-        <a class="btn btn-ember btn-sm" href="ut3/">UT3</a>
-        <a class="btn btn-emerald btn-sm" href="ut4/">UT4</a>
-        <a class="btn btn-ghost btn-sm" href="https://bustacell.github.io/map-atlas/">Map Atlas</a>
-        <a class="btn btn-ghost btn-sm" href="../">← Observatory Home</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="shared/bot-webgl.js?v=3" defer></script>
-  <script src="hub.js?v=2" defer></script>
-  <script src="../assets/js/portal-nav.js?v=10" defer></script>
-  <script data-goatcounter="https://bustacell.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="home" href="/"><img src="/assets/img/logo-96.png" width="40" height="40" alt=""><span>Unreal Observatory</span></a>
+  <nav aria-label="Main"><a href="/bots/">Bots</a><a href="/sounds/">Sounds</a></nav>
+  <button class="search">Search</button>
+</header>
+<main id="main">
+<div class="view plain"><h1>All 387 bots and monsters</h1><p>Every opponent from Unreal, UT99, UT2003, UT2004, UT3 and UT4 in 3D, with poses, voices and their real bot settings.</p><noscript><p>The characters, the music and the search need JavaScript.</p></noscript></div>
+</main>
+<footer>
+  <div>
+    <p>A fan project. Unreal and Unreal Tournament, their characters, music and sounds belong to Epic Games and Digital Extremes. This site is not connected to either.</p>
+    <p>Music by Alexander Brandon, Michiel van den Bos, Andrew Sega, Dan Gardopée, Peter Hajba, Kevin Riepl, Starsky Partridge, Jesper Kyd, Rom Di Prisco and others named with each track.</p>
+  </div>
+  <nav aria-label="More"><a href="https://bustacell.github.io/">bustacell.github.io</a><a href="https://bustacell.github.io/toolkit/">Unreal AI Toolkits</a><a href="https://bustacell.github.io/map-atlas/">Map Atlas</a></nav>
+</footer>
+<div id="player" role="region" aria-label="Music player" hidden></div>
+<dialog id="find" aria-label="Search"><input type="search" placeholder="A bot, a track, an announcer word" autocomplete="off"><ul></ul></dialog>
+<script type="module" src="/assets/js/app.js?v=8a47666a"></script>
+<script data-goatcounter="https://bustacell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
