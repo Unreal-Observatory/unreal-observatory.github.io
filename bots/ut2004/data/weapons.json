@@ -1,0 +1,95 @@
+{
+ "weapons": [
+  {
+   "id": "assault-rifle",
+   "name": "Assault Rifle",
+   "pose": "Idle_Rifle"
+  },
+  {
+   "id": "shield-gun",
+   "name": "Shield Gun",
+   "pose": "Idle_Biggun"
+  },
+  {
+   "id": "bio-rifle",
+   "name": "Bio-Rifle",
+   "pose": "Idle_Biggun"
+  },
+  {
+   "id": "shock-rifle",
+   "name": "Shock Rifle",
+   "pose": "Idle_Rifle"
+  },
+  {
+   "id": "link-gun",
+   "name": "Link Gun",
+   "pose": "Idle_Rifle"
+  },
+  {
+   "id": "minigun",
+   "name": "Minigun",
+   "pose": "Idle_Biggun"
+  },
+  {
+   "id": "flak-cannon",
+   "name": "Flak Cannon",
+   "pose": "Idle_Biggun"
+  },
+  {
+   "id": "rocket-launcher",
+   "name": "Rocket Launcher",
+   "pose": "Idle_Biggun"
+  },
+  {
+   "id": "lightning-gun",
+   "name": "Lightning Gun",
+   "pose": "Idle_Rifle"
+  },
+  {
+   "id": "sniper-rifle",
+   "name": "Sniper Rifle",
+   "pose": "Idle_Rifle"
+  },
+  {
+   "id": "avril",
+   "name": "AVRiL",
+   "pose": "Idle_Biggun"
+  },
+  {
+   "id": "grenade-launcher",
+   "name": "Grenade Launcher",
+   "pose": "Idle_Biggun"
+  },
+  {
+   "id": "mine-layer",
+   "name": "Mine Layer",
+   "pose": "Idle_Biggun"
+  },
+  {
+   "id": "translocator",
+   "name": "Translocator",
+   "pose": "Idle_Biggun"
+  },
+  {
+   "id": "ball-launcher",
+   "name": "Ball Launcher",
+   "pose": "Idle_Biggun"
+  },
+  {
+   "id": "ion-painter",
+   "name": "Ion Painter",
+   "pose": "Idle_Rifle"
+  },
+  {
+   "id": "target-painter",
+   "name": "Target Painter",
+   "pose": "Idle_Rifle"
+  },
+  {
+   "id": "redeemer",
+   "name": "Redeemer",
+   "pose": "Idle_Biggun"
+  }
+ ],
+ "bone": "Bone_weapon"
+}

@@ -3,11 +3,11 @@
  * Stage   = one figure with camera, poses and pointer control (Bots page).
  * The backdrop itself is CSS; the canvas is transparent and only adds figure and shadow.
  */
-import { loadMesh, frame, footing, mat4Mul, mat4Perspective, mat4LookAt } from './meshes.js';
+import { loadMesh, loadGun, loadGrips, frame, held, footing, mat4Mul, mat4Perspective, mat4LookAt } from './meshes.js';
 
 const FOV = (28 * Math.PI) / 180;
 // Idle poses are not all built facing the same way; this turns each game to the same three-quarter view.
-export const FRONT = { unreal: -0.4, ut99: -0.35, ut2003: 0.45, ut2004: 0.4, ut3: 0.5, ut4: 0.3 };
+export const FRONT = { unreal: -0.4, ut99: -0.35, ut2003: -0.45, ut2004: -0.4, ut3: -0.5, ut4: -0.3 };
 const FLYERS = { 'sp-gasbag': 0.75, 'sp-fly': 0.6, 'sp-manta': 0.45, 'sp-devilfish': 0.4 };
 
 const VS_FIGURE = `
@@ -113,6 +113,13 @@ function program(gl, vs, fs) {
   return { p, u, a };
 }
 
+const picture = (src) => new Promise((res) => {
+  const i = new Image();
+  i.onload = () => res(i);
+  i.onerror = () => res(null);
+  i.src = src;
+});
+
 export const MODES = { lit: 0, holo: 1, wire: 2, hitbox: 3, retro: 4 };
 
 export class Painter {
@@ -143,15 +150,7 @@ export class Painter {
 
   async load(bot, base) {
     const gl = this.gl;
-    const [mesh, img] = await Promise.all([
-      loadMesh(bot, base),
-      new Promise((res) => {
-        const i = new Image();
-        i.onload = () => res(i);
-        i.onerror = () => res(null);
-        i.src = base + bot.skinImg;
-      }),
-    ]);
+    const [mesh, img] = await Promise.all([loadMesh(bot, base), picture(base + bot.skinImg)]);
     const fig = {
       bot, mesh,
       uv: this.buffer(mesh._uv),
@@ -162,23 +161,74 @@ export class Painter {
       posA: gl.createBuffer(), posB: gl.createBuffer(), nrmA: gl.createBuffer(), nrmB: gl.createBuffer(),
       fa: -1, fb: -1,
       type: mesh._idx instanceof Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT,
-      tex: gl.createTexture(),
+      tex: this.texture(img),
       poses: mesh.seqs, pose: mesh.seqs[0], time: 0,
       yaw: 0, lift: FLYERS[bot.id] || 0,
     };
-    gl.bindTexture(gl.TEXTURE_2D, fig.tex);
-    if (img) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-    else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([128, 128, 128, 255]));
-    if (this.v2) gl.generateMipmap(gl.TEXTURE_2D);
-    for (const w of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE);
     fig.foot = footing(mesh, fig.pose);
     fig.size = { height: fig.foot.height, radius: fig.foot.radius };
     return fig;
   }
 
+  texture(img) {
+    const gl = this.gl, tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    if (img) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([128, 128, 128, 255]));
+    if (this.v2) gl.generateMipmap(gl.TEXTURE_2D);
+    for (const w of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE);
+    return tex;
+  }
+
+  /* Puts a weapon into the figure's hand. weapon = an entry of data/weapons.json, null = empty hand. */
+  async arm(fig, weapon, base) {
+    const want = (fig.wants = weapon ? weapon.id : null);
+    if (!weapon) { this.drop(fig); return; }
+    const [mesh, img] = await Promise.all([
+      loadGun(`${base}data/weapons/${weapon.id}.bvm`), picture(`${base}img/weapons/${weapon.id}.webp`),
+      loadGrips(fig.mesh, `${base}data/weapons/grips.json`),
+    ]);
+    if (fig.wants !== want || fig.gone) return;
+    const gl = this.gl;
+    this.drop(fig);
+    fig.gun = {
+      weapon, mesh, face: 0, fa: -1, fb: -1, wire: null, tex: this.texture(img),
+      uv: this.buffer(mesh._uv), slot: this.buffer(mesh._slot), idx: this.buffer(mesh._idx, gl.ELEMENT_ARRAY_BUFFER),
+      type: gl.UNSIGNED_SHORT,
+      posA: gl.createBuffer(), posB: gl.createBuffer(), nrmA: gl.createBuffer(), nrmB: gl.createBuffer(),
+    };
+    fig.fa = fig.fb = -1;
+    this.reach(fig);
+  }
+
+  drop(fig) {
+    if (fig.gun) this.release(fig.gun);
+    fig.gun = null;
+    this.reach(fig);
+  }
+
+  // A long gun needs more room in the picture than the empty hand, and UT3's Redeemer rises above the head.
+  reach(fig) {
+    const { cx, cz } = fig.foot, f = fig.pose.frames;
+    let r = fig.body ?? (fig.body = fig.size.radius), top = 0;
+    if (fig.gun) {
+      for (let i = 0; i < f.length; i += Math.ceil(f.length / 3)) {
+        const { pos } = held(fig.gun.mesh, fig.mesh, f[i]);
+        for (let v = 0; v < pos.length; v += 3) {
+          r = Math.max(r, Math.hypot(pos[v] - cx, pos[v + 2] - cz) * 0.9);
+          top = Math.max(top, pos[v + 1] - fig.foot.floor);
+        }
+      }
+    }
+    fig.size.radius = r;
+    fig.size.over = Math.max(0, top - fig.size.height);
+  }
+
   release(fig) {
     if (!fig) return;
     const gl = this.gl;
+    fig.gone = true;
+    if (fig.gun) this.release(fig.gun);
     for (const k of ['uv', 'slot', 'idx', 'wire', 'posA', 'posB', 'nrmA', 'nrmB']) if (fig[k]) gl.deleteBuffer(fig[k]);
     gl.deleteTexture(fig.tex);
   }
@@ -189,6 +239,7 @@ export class Painter {
     fig.pose = p;
     fig.time = 0;
     fig.foot = footing(fig.mesh, p);
+    this.reach(fig);
   }
 
   advance(fig, dt) {
@@ -223,15 +274,17 @@ export class Painter {
     const gl = this.gl, f = fig.pose.frames, n = f.length;
     const i = Math.floor(fig.time) % n;
     const j = fig.pose.loop === false ? Math.min(i + 1, n - 1) : (i + 1) % n;
-    const put = (key, want, pos, nrm) => {
-      if (fig[key] === want) return;
-      const d = frame(fig.mesh, want);
+    const put = (part, key, want, pos, nrm) => {
+      if (part[key] === want) return;
+      const d = part === fig ? frame(fig.mesh, want) : held(part.mesh, fig.mesh, want);
       gl.bindBuffer(gl.ARRAY_BUFFER, pos); gl.bufferData(gl.ARRAY_BUFFER, d.pos, gl.DYNAMIC_DRAW);
       gl.bindBuffer(gl.ARRAY_BUFFER, nrm); gl.bufferData(gl.ARRAY_BUFFER, d.nrm, gl.DYNAMIC_DRAW);
-      fig[key] = want;
+      part[key] = want;
     };
-    put('fa', f[i], fig.posA, fig.nrmA);
-    put('fb', f[j], fig.posB, fig.nrmB);
+    for (const part of fig.gun ? [fig, fig.gun] : [fig]) {
+      put(part, 'fa', f[i], part.posA, part.nrmA);
+      put(part, 'fb', f[j], part.posB, part.nrmB);
+    }
     return n > 1 ? fig.time - Math.floor(fig.time) : 0;
   }
 
@@ -257,6 +310,7 @@ export class Painter {
       -(c * cx + s * cz), fig.lift - floor, s * cx - c * cz, 1,
     ]);
     const lerp = this.frames(fig);
+    const parts = fig.gun ? [fig, fig.gun] : [fig];
 
     gl.enable(gl.BLEND);
     gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -280,13 +334,15 @@ export class Painter {
       gl.uniform3fv(q.u.uColor, look.shadow);
       gl.uniform1f(q.u.uAlpha, 0.42);
       gl.uniform1f(q.u.uReach, fig.size.height * 1.15 + fig.lift);
-      this.attr(q, 'aPosA', fig.posA, 3);
-      this.attr(q, 'aPosB', fig.posB, 3);
       gl.enable(gl.STENCIL_TEST);
       gl.stencilFunc(gl.EQUAL, 0, 255);
       gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR);
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, fig.idx);
-      gl.drawElements(gl.TRIANGLES, fig.mesh._idx.length, fig.type, 0);
+      for (const part of parts) {
+        this.attr(q, 'aPosA', part.posA, 3);
+        this.attr(q, 'aPosB', part.posB, 3);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, part.idx);
+        gl.drawElements(gl.TRIANGLES, part.mesh._idx.length, part.type, 0);
+      }
       gl.disable(gl.STENCIL_TEST);
     }
 
@@ -303,28 +359,32 @@ export class Painter {
     gl.uniform1f(p.u.uTime, performance.now() / 1000);
     gl.uniform1i(p.u.uMode, mode);
     gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, fig.tex);
     const near = mode === 4;
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, near ? gl.NEAREST : gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, near ? gl.NEAREST : this.v2 ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
-    this.attr(p, 'aPosA', fig.posA, 3); this.attr(p, 'aPosB', fig.posB, 3);
-    this.attr(p, 'aNrmA', fig.nrmA, 3); this.attr(p, 'aNrmB', fig.nrmB, 3);
-    this.attr(p, 'aUv', fig.uv, 2);
-    this.attr(p, 'aSlot', fig.slot, 1);
-    gl.uniform1f(p.u.uFace, fig.face);
-    gl.uniform4fv(p.u.uTeam, view.team || [0, 0, 0, 0]);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, fig.idx);
     if (mode === 1) gl.depthMask(false);
-    gl.drawElements(gl.TRIANGLES, fig.mesh._idx.length, fig.type, 0);
+    for (const part of parts) {
+      gl.bindTexture(gl.TEXTURE_2D, part.tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, near ? gl.NEAREST : gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, near ? gl.NEAREST : this.v2 ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+      this.attr(p, 'aPosA', part.posA, 3); this.attr(p, 'aPosB', part.posB, 3);
+      this.attr(p, 'aNrmA', part.nrmA, 3); this.attr(p, 'aNrmB', part.nrmB, 3);
+      this.attr(p, 'aUv', part.uv, 2);
+      this.attr(p, 'aSlot', part.slot, 1);
+      gl.uniform1f(p.u.uFace, part.face);
+      gl.uniform4fv(p.u.uTeam, part === fig && view.team ? view.team : [0, 0, 0, 0]);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, part.idx);
+      gl.drawElements(gl.TRIANGLES, part.mesh._idx.length, part.type, 0);
+    }
     gl.depthMask(true);
 
     if (mode === 1 || mode === 2) {
-      if (!fig.wire) fig.wire = this.buffer(fig.mesh._wireIdx, gl.ELEMENT_ARRAY_BUFFER);
       const f = this.useFlat(vp, model, lerp, [...look.ink, mode === 2 ? 0.75 : 0.14]);
-      this.attr(f, 'aPosA', fig.posA, 3); this.attr(f, 'aPosB', fig.posB, 3);
       gl.depthFunc(gl.LEQUAL);
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, fig.wire);
-      gl.drawElements(gl.LINES, fig.mesh._wireIdx.length, fig.mesh._wireIdx instanceof Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0);
+      for (const part of parts) {
+        if (!part.wire) part.wire = this.buffer(part.mesh._wireIdx, gl.ELEMENT_ARRAY_BUFFER);
+        this.attr(f, 'aPosA', part.posA, 3); this.attr(f, 'aPosB', part.posB, 3);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, part.wire);
+        gl.drawElements(gl.LINES, part.mesh._wireIdx.length, part.mesh._wireIdx instanceof Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0);
+      }
       gl.depthFunc(gl.LESS);
     }
     if (mode === 3) this.hitbox(fig, vp, look);
@@ -372,7 +432,7 @@ export class Painter {
 }
 
 export const fit = (fig, w, h, fillH = 0.8, fillW = 0.86) => {
-  const t = 2 * Math.tan(FOV / 2), H = fig.size.height + fig.lift;
+  const t = 2 * Math.tan(FOV / 2), H = fig.size.height + (fig.size.over || 0) + fig.lift;
   return Math.max(H / (t * fillH), (fig.size.radius * 2) / (t * fillW * (w / h))) + fig.size.radius * 0.35;
 };
 
@@ -411,12 +471,16 @@ export class Stage {
 
   get ok() { return this.paint.ok; }
 
-  async show(bot, base) {
+  async show(bot, base, weapon = null) {
     const token = ++this.token;
     this.canvas.style.opacity = 0;
     let fig;
     try {
       fig = await this.paint.load(bot, base);
+      if (weapon) {
+        await this.paint.arm(fig, weapon, base);
+        this.paint.setPose(fig, weapon.pose);
+      }
     } catch (err) {
       if (token === this.token) throw err;
       return null;
@@ -435,10 +499,20 @@ export class Stage {
     return fig;
   }
 
+  /* Weapon into the hand and the figure into the pose that goes with it; null puts it away again. */
+  async arm(weapon) {
+    const fig = this.fig;
+    if (!fig) return;
+    await this.paint.arm(fig, weapon, this.base);
+    if (fig !== this.fig || (fig.gun?.weapon ?? null) !== weapon) return;
+    if (weapon) this.setPose(weapon.pose);
+    else if (fig.pose.held) this.setPose(fig.poses[0].id);
+  }
+
   setPose(id) { if (this.fig) { this.paint.setPose(this.fig, id); this.playing = true; } }
 
   goal() {
-    const f = this.fig, H = f.size.height + f.lift;
+    const f = this.fig, H = f.size.height + (f.size.over || 0) + f.lift;
     const whole = fit(f, this.canvas.clientWidth, this.canvas.clientHeight, ...this.fill);
     const close = this.aim !== null;
     return {
@@ -513,7 +587,8 @@ export class Stage {
     const c = document.createElement('canvas');
     c.width = w; c.height = h;
     const other = new Painter(c);
-    return other.load(this.fig.bot, this.base || '').then((f) => {
+    return other.load(this.fig.bot, this.base || '').then(async (f) => {
+      if (this.fig.gun) await other.arm(f, this.fig.gun.weapon, this.base);
       const from = this.fig;
       f.yaw = from.yaw;
       other.setPose(f, from.pose.id);

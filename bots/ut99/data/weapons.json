@@ -1,0 +1,74 @@
+{
+ "weapons": [
+  {
+   "id": "impact-hammer",
+   "name": "Impact Hammer",
+   "pose": "Breath1L"
+  },
+  {
+   "id": "enforcer",
+   "name": "Enforcer",
+   "pose": "Breath1"
+  },
+  {
+   "id": "bio-rifle",
+   "name": "GES Bio Rifle",
+   "pose": "Breath1L"
+  },
+  {
+   "id": "shock-rifle",
+   "name": "Shock Rifle",
+   "pose": "Breath1L"
+  },
+  {
+   "id": "pulse-gun",
+   "name": "Pulse Gun",
+   "pose": "Breath1L"
+  },
+  {
+   "id": "ripper",
+   "name": "Ripper",
+   "pose": "Breath1L"
+  },
+  {
+   "id": "minigun",
+   "name": "Minigun",
+   "pose": "Breath1L"
+  },
+  {
+   "id": "flak-cannon",
+   "name": "Flak Cannon",
+   "pose": "Breath1L"
+  },
+  {
+   "id": "rocket-launcher",
+   "name": "Rocket Launcher",
+   "pose": "Breath1L"
+  },
+  {
+   "id": "sniper-rifle",
+   "name": "Sniper Rifle",
+   "pose": "Breath1L"
+  },
+  {
+   "id": "redeemer",
+   "name": "Redeemer",
+   "pose": "Breath1L"
+  },
+  {
+   "id": "enhanced-shock-rifle",
+   "name": "Enhanced Shock Rifle",
+   "pose": "Breath1L"
+  },
+  {
+   "id": "translocator",
+   "name": "Translocator",
+   "pose": "Breath1"
+  },
+  {
+   "id": "chainsaw",
+   "name": "Chainsaw",
+   "pose": "Breath1L"
+  }
+ ]
+}

@@ -24,6 +24,8 @@ for (const { id } of ERAS) {
     need(`bots/${id}/${b.skinImg}`);
     ok(['light', 'grey', 'dark'].includes(skins[id]?.[b.id]?.paper), `${id}/${b.id} has no measured backdrop`);
   }
+  for (const w of read(`bots/${id}/data/weapons.json`).weapons) { need(`bots/${id}/data/weapons/${w.id}.bvm`); need(`bots/${id}/img/weapons/${w.id}.webp`); }
+  need(`bots/${id}/data/weapons/grips.json`);
   const s = read(`sounds/${id}/data/sounds.json`);
   const files = [...s.tracks, ...s.sfx, ...s.announcer, ...s.voicePacks.flatMap((p) => p.lines)].flatMap((x) => [x.audio, ...Object.values(x.voices || {})]);
   files.filter(Boolean).forEach((f) => need(join(`sounds/${id}`, f)));
@@ -100,6 +102,27 @@ for (const { id } of ERAS) {
     check(labs === 2, `${labs} labs instead of 2`);
     const moved = await p.run(`(()=>{const l=document.querySelector('.lab'),i=l.querySelector('input'),a=l.querySelector('.meters').innerHTML+l.querySelector('.verdict').textContent;i.value=i.min;i.dispatchEvent(new Event('input',{bubbles:true}));const x=l.querySelector('.meters').innerHTML+l.querySelector('.verdict').textContent;i.value=i.max;i.dispatchEvent(new Event('input',{bubbles:true}));return a!==x||x!==l.querySelector('.meters').innerHTML+l.querySelector('.verdict').textContent})()`);
     check(moved, 'the lab does not react to its slider');
+  });
+  /* Every weapon in the hand of one character, then one weapon in the hands of every body of the game. */
+  job(`weapons ${id}`, `/bots/${id}/`, DESK, async (p, check) => {
+    const arms = read(`bots/${id}/data/weapons.json`), all = read(`bots/${id}/data/bots.json`).bots;
+    const who = all.filter((b) => !arms.bots || arms.bots.includes(b.id));
+    await p.run(until(`document.querySelector('.view').dataset.shown`));
+    check((await p.run(`document.querySelector('.weapon select').value+(document.querySelector('.view').dataset.weapon||'')`)) === '', 'hands are not empty at first');
+    const go = (b) => p.run(`(async()=>{document.querySelector('.film a[data-id="${b.id}"]').click();return ${until(`document.querySelector('.view').dataset.shown==='${b.id}'`)}})()`);
+    const take = (w) => p.run(`(async()=>{const s=document.querySelector('.weapon select');s.value='${w}';s.dispatchEvent(new Event('change',{bubbles:true}));return ${until(`document.querySelector('.view').dataset.weapon==='${w}'`)}})()`);
+    check(await go(who[0]), `${who[0].id} does not appear`);
+    for (const w of arms.weapons) check(await take(w.id), `${w.id} does not get into the hand`);
+    if (id !== 'unreal') check(await p.run(`document.querySelector('[data-pose][aria-pressed=true]').textContent==='Armed'`), 'no armed pose');
+    const last = arms.weapons.at(-1).id;
+    for (const b of new Map(who.map((x) => [x.mesh || x.meshFile || x.id, x])).values()) check(await go(b) && (await p.run(until(`document.querySelector('.view').dataset.weapon==='${last}'`))), `${b.id} does not keep the weapon`);
+    if (arms.bots) {
+      await go(all.find((b) => !arms.bots.includes(b.id)));
+      check(await p.run(`document.querySelector('.weapon').hidden&&!document.querySelector('.view').dataset.weapon`), 'a monster gets a weapon');
+      await go(who[0]);
+    }
+    check(await take(''), 'the weapon cannot be put away');
+    check(await p.run(`![...document.querySelectorAll('[data-pose]')].some(b=>b.textContent==='Armed')`), 'the armed pose stays without a weapon');
   });
   job(`sounds ${id}`, `/sounds/${id}/`, DESK, async (p, check) => {
     await p.run(`document.querySelector('.big').click()`);

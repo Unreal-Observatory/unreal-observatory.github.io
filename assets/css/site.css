@@ -150,6 +150,7 @@ legend { padding: 0; font: 600 1rem var(--head); margin-bottom: .15rem; }
 .own { display: inline-flex; align-items: center; gap: .5rem; }
 .own.on { color: var(--ink); border-color: currentColor; }
 .own input { width: 1.6rem; height: 1.2rem; padding: 0; border: 1px solid var(--ink); background: none; }
+.weapon select { min-width: 13rem; max-width: 100%; padding: .22rem 0; font-size: 1rem; cursor: pointer; }
 .hint { position: absolute; z-index: 1; bottom: 6.8rem; left: 50%; transform: translateX(-50%); font-size: .88rem; white-space: nowrap; margin: 0; pointer-events: none; }
 .reel { grid-area: 2 / 1 / 3 / 4; position: relative; z-index: 2; display: flex; align-items: center; gap: 1rem; padding: 0 var(--pad); height: 6.4rem; background: var(--edge); color: var(--ink); }
 .reel button { font: 600 1.05rem var(--head); white-space: nowrap; padding: .5rem 0; }
@@ -341,7 +342,7 @@ footer nav { display: grid; gap: .4rem; align-content: start; }
   .dials { order: 3; padding: 1.75rem var(--pad) 0; justify-items: start; text-align: left; }
   .dials legend { margin-left: 0; }
   .dials fieldset > div { justify-content: start; max-width: none; gap: 0 1.3rem; }
-  .dials button, .own { padding: .5rem 0; }
+  .dials button, .own, .weapon select { padding: .5rem 0; }
   .bio { max-height: none; }
   .split { grid-template-columns: 1fr; }
   .pair { grid-template-columns: 1fr 1fr; }

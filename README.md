@@ -4,7 +4,7 @@
 
 All 387 bots and monsters and 182 pieces of music from six Unreal games: Unreal, Unreal Tournament, UT2003, UT2004, UT3 and UT4.
 
-- `/bots/<game>/`: every character in 3D with poses, voice, hitbox and team colours, a line-up, a comparison and small models of how the bots think. UT99 also has a recorded duel between Loque and Xan with everything they were thinking.
+- `/bots/<game>/`: every character in 3D with poses, voice, hitbox and team colours, every weapon of the game to put in its hand, a line-up, a comparison and small models of how the bots think. UT99 also has a recorded duel between Loque and Xan with everything they were thinking.
 - `/sounds/<game>/`: the soundtrack in full, the announcer, the voices and the weapons. The music keeps playing while you move around the site.
 - Press `/` or `Ctrl+K` to search everything.
 

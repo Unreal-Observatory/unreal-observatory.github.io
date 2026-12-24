@@ -1,0 +1,64 @@
+{
+ "weapons": [
+  {
+   "id": "impact-hammer",
+   "name": "Impact Hammer",
+   "pose": "idle_ready_rif"
+  },
+  {
+   "id": "enforcer",
+   "name": "Enforcer",
+   "pose": "idle_ready_pis"
+  },
+  {
+   "id": "bio-rifle",
+   "name": "Bio Rifle",
+   "pose": "idle_ready_rif"
+  },
+  {
+   "id": "shock-rifle",
+   "name": "Shock Rifle",
+   "pose": "idle_ready_rif"
+  },
+  {
+   "id": "link-gun",
+   "name": "Link Gun",
+   "pose": "idle_ready_rif"
+  },
+  {
+   "id": "stinger-minigun",
+   "name": "Stinger Minigun",
+   "pose": "idle_ready_sti"
+  },
+  {
+   "id": "flak-cannon",
+   "name": "Flak Cannon",
+   "pose": "idle_ready_rif"
+  },
+  {
+   "id": "rocket-launcher",
+   "name": "Rocket Launcher",
+   "pose": "idle_ready_rif"
+  },
+  {
+   "id": "sniper-rifle",
+   "name": "Sniper Rifle",
+   "pose": "idle_ready_rif"
+  },
+  {
+   "id": "avril",
+   "name": "Longbow AVRiL",
+   "pose": "idle_ready_sti"
+  },
+  {
+   "id": "redeemer",
+   "name": "Redeemer",
+   "pose": "idle_ready_red"
+  },
+  {
+   "id": "translocator",
+   "name": "Translocator",
+   "pose": "idle_ready_pis"
+  }
+ ]
+}

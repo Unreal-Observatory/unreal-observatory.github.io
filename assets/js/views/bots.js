@@ -15,7 +15,7 @@ const tidy = (s) => { const t = String(s).toLowerCase(); return t[0].toUpperCase
 
 export default async function bots(root, { era, signal, colour, hash: firstHash, attach }) {
   const e = eraOf(era), base = `/bots/${era}/`;
-  const [table, data, hub] = await Promise.all([skins(), json(`${base}data/bots.json`), json('/bots/data/hub-index.json')]);
+  const [table, data, hub, arms] = await Promise.all([skins(), json(`${base}data/bots.json`), json('/bots/data/hub-index.json'), json(`${base}data/weapons.json`)]);
   const list = data.bots, byId = new Map(list.map((b) => [b.id, b]));
   const extra = new Map(hub.bots.filter((b) => b.era === era).map((b) => [b.id, b]));
   const wanted = (h) => /^#bot=(.+)$/.exec(decodeURIComponent(h || ''))?.[1];
@@ -28,6 +28,7 @@ export default async function bots(root, { era, signal, colour, hash: firstHash,
       <div class="who"></div>
       <div class="dials">
         <fieldset class="poses"><legend>Pose</legend><div></div></fieldset>
+        <fieldset class="weapon"><legend id="weapon">Weapon in hand</legend><div><select aria-labelledby="weapon"><option value="">Empty hands</option>${arms.weapons.map((w) => `<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select></div></fieldset>
         <fieldset class="paper"><legend>Backdrop</legend><div>${PAPERS.map(([k, l]) => `<button data-paper="${k}">${l}</button>`).join('')}<label class="own">Own colour <input type="color" value="#7a2e2a"></label></div></fieldset>
         <fieldset><legend>Look</legend><div>${LOOKS.map(([k, l]) => `<button data-look="${k}">${l}</button>`).join('')}</div></fieldset>
         <fieldset><legend>Team</legend><div>${TEAMS.map(([k, l]) => `<button data-team-tint="${k}">${l}</button>`).join('')}</div></fieldset>
@@ -77,6 +78,24 @@ export default async function bots(root, { era, signal, colour, hash: firstHash,
     press('[data-do=play]', () => stage.playing);
     press('[data-pose]', (b) => b.dataset.pose === stage.fig?.pose.id);
   };
+  // The choice stays while you go through the characters. The monsters of Unreal fight with what they were born with.
+  let weapon = null;
+  const armed = (b) => !arms.bots || arms.bots.includes(b.id);
+  const inHand = () => (armed(bot) ? weapon : null);
+  const poses = (fig) => {
+    const ready = inHand() && fig.poses.find((p) => p.held && p.id === inHand().pose);
+    const all = [...(ready ? [ready] : []), ...fig.poses.filter((p) => !p.held)];
+    $('.poses div', root).innerHTML = all.map((p) => `<button data-pose="${esc(p.id)}">${esc(p.label || p.id)}</button>`).join('');
+    buttons();
+  };
+  const arm = async () => {
+    if (!stage.fig) return;
+    try { await stage.arm(inHand()); } catch (err) { console.error(err); }
+    if (!stage.fig) return;
+    poses(stage.fig);
+    root.dataset.weapon = stage.fig.gun?.weapon.id || '';
+  };
+  $('.weapon select', root).addEventListener('change', (ev) => { weapon = arms.weapons.find((w) => w.id === ev.target.value) || null; arm(); });
   stage.onCamera = () => { buttons(); $('.hint', root).hidden = true; };
 
   let lines = [], turn = 0;
@@ -104,7 +123,7 @@ export default async function bots(root, { era, signal, colour, hash: firstHash,
     h.textContent = name;
     h.style.setProperty('--n', Math.max(4, name.length));
     document.title = `${name}, ${e.name} | Unreal Observatory`;
-    const facts = bot.specs || [['Skin', `${bot.skin} / ${bot.face}`], ['Fights with', bot.ai.favWeapon], ['Accuracy', Number(bot.ai.accuracy).toFixed(2)], ['Combat style', Number(bot.ai.combatStyle).toFixed(2)]];
+    const facts = bot.specs || [['Skin', `${bot.skin} / ${bot.face}`], ...(bot.ai ? [['Fights with', bot.ai.favWeapon], ['Accuracy', Number(bot.ai.accuracy).toFixed(2)], ['Combat style', Number(bot.ai.combatStyle).toFixed(2)]] : [])];
     const told = facts.filter(([k, v]) => !(/^faction/i.test(k) && String(v).includes(bot.team))).slice(0, 4);
     const s = extra.get(bot.id)?.stats || {}, axes = bot.radar ? data.radarAxes.map((a, i) => [a, bot.radar[i]]) : [['Accuracy', s.accuracy], ['Aggression', s.aggression], ['Tactics', s.tactics], ['Movement', s.mobility], ['Awareness', s.awareness]];
     $('.who', root).innerHTML = `<p class="team">${esc(more ? `${more}, ${bot.team}` : bot.team)}</p>
@@ -118,6 +137,7 @@ export default async function bots(root, { era, signal, colour, hash: firstHash,
       if (on && scroll) { const f = a.parentElement; f.scrollTo({ left: a.offsetLeft - f.clientWidth / 2 + a.clientWidth / 2, behavior: scroll === 'jump' ? 'instant' : 'smooth' }); }
     });
     $('canvas', root).setAttribute('aria-label', `${name} in 3D`);
+    $('.weapon', root).hidden = !armed(bot);
     paint();
     const mine = bot;
     voices().then((v) => {
@@ -131,10 +151,12 @@ export default async function bots(root, { era, signal, colour, hash: firstHash,
     }).catch(() => {});
     if (!stage.ok) return;
     try {
-      const fig = await stage.show(bot, base);
+      const fig = await stage.show(bot, base, inHand());
       if (!fig) return;
-      $('.poses div', root).innerHTML = fig.poses.map((p) => `<button data-pose="${esc(p.id)}">${esc(p.label || p.id)}</button>`).join('');
-      buttons();
+      poses(fig);
+      root.dataset.weapon = fig.gun?.weapon.id || '';
+      // Another weapon may have been picked while the character was loading.
+      if ((fig.gun?.weapon ?? null) !== inHand()) await arm();
       root.dataset.shown = bot.id;
     } catch (err) {
       console.error(err);

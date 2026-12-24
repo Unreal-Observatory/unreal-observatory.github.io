@@ -1,0 +1,93 @@
+{
+ "weapons": [
+  {
+   "id": "dispersion-pistol",
+   "name": "Dispersion Pistol",
+   "pose": "Breath1"
+  },
+  {
+   "id": "automag",
+   "name": "Automag",
+   "pose": "Breath1"
+  },
+  {
+   "id": "stinger",
+   "name": "Stinger",
+   "pose": "Breath1L"
+  },
+  {
+   "id": "asmd",
+   "name": "ASMD",
+   "pose": "Breath1L"
+  },
+  {
+   "id": "eightball",
+   "name": "Eightball Gun",
+   "pose": "Breath1L"
+  },
+  {
+   "id": "flak-cannon",
+   "name": "Flak Cannon",
+   "pose": "Breath1L"
+  },
+  {
+   "id": "razorjack",
+   "name": "Razorjack",
+   "pose": "Breath1"
+  },
+  {
+   "id": "ges-bio-rifle",
+   "name": "GES Bio Rifle",
+   "pose": "Breath1L"
+  },
+  {
+   "id": "sniper-rifle",
+   "name": "Sniper Rifle",
+   "pose": "Breath1L"
+  },
+  {
+   "id": "minigun",
+   "name": "Minigun",
+   "pose": "Breath1L"
+  },
+  {
+   "id": "combat-assault-rifle",
+   "name": "Combat Assault Rifle",
+   "pose": "Breath1L"
+  },
+  {
+   "id": "grenade-launcher",
+   "name": "Grenade Launcher",
+   "pose": "Breath1L"
+  },
+  {
+   "id": "rocket-launcher",
+   "name": "Rocket Launcher",
+   "pose": "Breath1L"
+  }
+ ],
+ "bots": [
+  "dm-gina",
+  "dm-kurgan",
+  "dm-carter",
+  "dm-ash",
+  "dm-ivan",
+  "dm-kristoph",
+  "dm-dante",
+  "dm-bane",
+  "dm-dregor",
+  "dm-krige",
+  "dm-drace",
+  "dm-nikita",
+  "dm-raquel",
+  "dm-tamika",
+  "dm-sonya",
+  "dm-dimitra",
+  "dm-katryn",
+  "dm-sktrooper",
+  "dm-skgunner",
+  "dm-skofficer",
+  "sp-skaarj-trooper-sp",
+  "rtnp-marine"
+ ]
+}

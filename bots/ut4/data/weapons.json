@@ -1,0 +1,69 @@
+{
+ "weapons": [
+  {
+   "id": "impact-hammer",
+   "name": "Impact Hammer",
+   "pose": "Rifle_Idle"
+  },
+  {
+   "id": "enforcer",
+   "name": "Enforcer",
+   "pose": "Pistol_Idle"
+  },
+  {
+   "id": "bio-rifle",
+   "name": "Bio Rifle",
+   "pose": "Rifle_Idle"
+  },
+  {
+   "id": "shock-rifle",
+   "name": "Shock Rifle",
+   "pose": "Rifle_Idle"
+  },
+  {
+   "id": "link-gun",
+   "name": "Link Gun",
+   "pose": "Rifle_Idle"
+  },
+  {
+   "id": "minigun",
+   "name": "Minigun",
+   "pose": "Rifle_Idle"
+  },
+  {
+   "id": "flak-cannon",
+   "name": "Flak Cannon",
+   "pose": "Rifle_Idle"
+  },
+  {
+   "id": "grenade-launcher",
+   "name": "Grenade Launcher",
+   "pose": "Rifle_Idle"
+  },
+  {
+   "id": "rocket-launcher",
+   "name": "Rocket Launcher",
+   "pose": "Rifle_Idle"
+  },
+  {
+   "id": "sniper-rifle",
+   "name": "Sniper Rifle",
+   "pose": "Rifle_Idle"
+  },
+  {
+   "id": "lightning-rifle",
+   "name": "Lightning Rifle",
+   "pose": "Rifle_Idle"
+  },
+  {
+   "id": "redeemer",
+   "name": "Redeemer",
+   "pose": "Rifle_Idle"
+  },
+  {
+   "id": "translocator",
+   "name": "Translocator",
+   "pose": "Pistol_Idle"
+  }
+ ]
+}

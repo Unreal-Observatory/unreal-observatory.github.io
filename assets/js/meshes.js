@@ -322,7 +322,7 @@ function attachAnimToBSK(mesh, anim) {
     const count = s.count ?? s.frameCount ?? 1;
     const frames = [];
     for (let i = 0; i < count; i++) frames.push(start + i);
-    return { id: s.id, label: s.label || s.id, fps: s.fps || 20, loop: s.loop !== false, frames };
+    return { id: s.id, label: s.label || s.id, fps: s.fps || 20, loop: s.loop !== false, held: !!s.held, frames };
   });
   if (!mesh.seqs.length) {
     mesh.seqs = [{ id: 'Bind', label: 'Bind Pose', fps: 1, loop: true, frames: [0] }];
@@ -338,8 +338,8 @@ function skinBSKFrame(mesh, frameIndex) {
   const anim = mesh._anim;
 
   if (!anim || frameIndex < 0 || frameIndex >= anim.totalFrames) {
-    const pos = new Float32Array(bindPos);
-    return { pos, nrm: smoothNormals(mesh, pos) };
+    const pos = mirror(new Float32Array(bindPos));
+    return { pos, nrm: smoothNormals(mesh, pos), grip: mesh.bindWorld[gripBone(mesh)] };
   }
 
   const world = new Array(bCount);
@@ -420,7 +420,21 @@ function skinBSKFrame(mesh, frameIndex) {
       pos[v * 3 + 2] = vz;
     }
   }
-  return { pos, nrm: smoothNormals(mesh, pos) };
+  mirror(pos);
+  return { pos, nrm: smoothNormals(mesh, pos), grip: world[gripBone(mesh)] };
+}
+
+// The skeletal files keep Unreal's left-handed space, where right and left are swapped for WebGL.
+function mirror(pos) {
+  for (let i = 0; i < pos.length; i += 3) pos[i] = -pos[i];
+  return pos;
+}
+
+// The bone that carries the weapon: UT2003 and UT2004, UT3, UT4.
+const GRIPS = ['bone_weapon', 'b_rightweapon', 'weapon_r'];
+function gripBone(mesh) {
+  if (mesh._grip === undefined) mesh._grip = mesh.bones.findIndex((b) => GRIPS.includes(String(b.name).toLowerCase()));
+  return mesh._grip;
 }
 
 // Merge modular BSK parts (e.g. UT3 Head + Torso + Arms + Legs) into one unified BSK
@@ -609,11 +623,41 @@ export function frame(mesh, index) {
       pos = new Float32Array(n);
       for (let i = 0; i < n; i++) pos[i] = mesh.posOffset[i % 3] + src[at + i] * mesh.posScale;
     }
-    out = { pos, nrm: smoothNormals(mesh, pos) };
+    out = { pos, nrm: smoothNormals(mesh, pos), grip: mesh.grips?.[index] };
   }
   if (mesh._decoded.size >= KEEP_FRAMES) mesh._decoded.delete(mesh._decoded.keys().next().value);
   mesh._decoded.set(index, out);
   return out;
+}
+
+// A weapon in the hand of the figure, in one frame of the figure's animation.
+export function held(gun, mesh, index) {
+  const g = frame(mesh, index).grip;
+  const m = g && mesh.hand ? mat4Mul(g, mesh.hand) : g;
+  const src = gun._still || (gun._still = frame(gun, 0).pos);
+  const pos = new Float32Array(src.length);
+  if (m) {
+    for (let i = 0; i < src.length; i += 3) {
+      const x = src[i], y = src[i + 1], z = src[i + 2];
+      pos[i] = m[0] * x + m[4] * y + m[8] * z + m[12];
+      pos[i + 1] = m[1] * x + m[5] * y + m[9] * z + m[13];
+      pos[i + 2] = m[2] * x + m[6] * y + m[10] * z + m[14];
+    }
+    if (mesh.kind === 'bsk') mirror(pos);
+  }
+  return { pos, nrm: smoothNormals(gun, pos) };
+}
+
+export const loadGun = (url) => once(meshes, url, async () => parseBVM(await bytes(url)));
+
+// Hands of the 1998 and 1999 figures: twelve numbers for every frame (three axes and the place).
+// For the later games: how much a body's grip differs from the human one, only where it does.
+export async function loadGrips(mesh, url) {
+  if (mesh.grips || mesh.hand) return;
+  const all = await once(anims, url, async () => JSON.parse(td.decode(await bytes(url))));
+  if (mesh.kind === 'bsk') { mesh.hand = all[mesh.mesh] || mat4Identity(); return; }
+  mesh.grips = (all[mesh.mesh] || []).map(([a, b, c, d, e, f, g, h, i, x, y, z]) => [a, b, c, 0, d, e, f, 0, g, h, i, 0, x, y, z, 1]);
+  mesh._decoded.clear();
 }
 
 // Where the figure really stands in one animation: floor height, centre and size.
