@@ -18,19 +18,27 @@ const missing = [];
 const need = (f) => { if (!has(f)) missing.push(f); };
 const join = (base, f) => path.posix.normalize(`${base}/${f}`);
 const skins = read('bots/data/skins.json');
+const weaponSkins = read('weapons/data/skins.json');
+const armory = read('weapons/data/armory.json');
 for (const { id } of ERAS) {
   for (const b of read(`bots/${id}/data/bots.json`).bots) {
     need(`bots/${id}/img/figures/${b.id}.webp`);
     need(`bots/${id}/${b.skinImg}`);
     ok(['light', 'grey', 'dark'].includes(skins[id]?.[b.id]?.paper), `${id}/${b.id} has no measured backdrop`);
   }
-  for (const w of read(`bots/${id}/data/weapons.json`).weapons) { need(`bots/${id}/data/weapons/${w.id}.bvm`); need(`bots/${id}/img/weapons/${w.id}.webp`); }
+  for (const w of read(`bots/${id}/data/weapons.json`).weapons) {
+    need(`bots/${id}/data/weapons/${w.id}.bvm`);
+    need(`bots/${id}/img/weapons/${w.id}.webp`);
+    need(`weapons/${id}/img/${w.id}.webp`);
+    ok(['light', 'grey', 'dark'].includes(weaponSkins[id]?.[w.id]?.paper), `weapon ${id}/${w.id} has no measured backdrop`);
+  }
   need(`bots/${id}/data/weapons/grips.json`);
   const s = read(`sounds/${id}/data/sounds.json`);
   const files = [...s.tracks, ...s.sfx, ...s.announcer, ...s.voicePacks.flatMap((p) => p.lines)].flatMap((x) => [x.audio, ...Object.values(x.voices || {})]);
   files.filter(Boolean).forEach((f) => need(join(`sounds/${id}`, f)));
   if (id !== 'ut99') read(`bots/${id}/data/voices.json`).packs.forEach((p) => p.lines.forEach((l) => need(join(`bots/${id}`, l.audio))));
 }
+armory.weapons.forEach((w) => w.sfx.forEach((s) => need(s.audio.replace(/^\//, ''))));
 read('sounds/data/hub-index.json').announcerShowdown.forEach((r) => Object.values(r.clips).forEach((f) => need(join('sounds', f))));
 ok(!missing.length, `${missing.length} files are missing: ${missing.slice(0, 5).join(', ')}`);
 
@@ -56,7 +64,7 @@ async function visit(name, address, opts, use) {
   await p.close();
 }
 const DESK = { width: 1440, height: 900 }, PHONE = { width: 390, height: 844, mobile: true }, SMALL = { width: 320, height: 640, mobile: true };
-const routes = ['/', '/bots/', '/sounds/', ...ERAS.flatMap((e) => [`/bots/${e.id}/`, `/sounds/${e.id}/`])];
+const routes = ['/', '/bots/', '/weapons/', '/sounds/', ...ERAS.flatMap((e) => [`/bots/${e.id}/`, `/weapons/${e.id}/`, `/sounds/${e.id}/`])];
 const jobs = [];
 const job = (...a) => jobs.push(() => visit(...a));
 
@@ -152,6 +160,8 @@ job('search', '/', DESK, async (p, check) => {
   const find = async (q) => p.run(`(async()=>{const i=document.querySelector('#find input');i.value=${JSON.stringify(q)};i.dispatchEvent(new Event('input',{bubbles:true}));return ${until(`document.querySelector('#find li b')?.textContent`)}})()`);
   check(/Foregone/.test(await find('play foregone')), 'finds no Foregone Destruction');
   check(/Reaper/.test(await find('reaper')), 'finds no Reaper');
+  check(/Flak Cannon/.test(await find('flak cannon')), 'finds no Flak Cannon');
+  await find('reaper');
   await p.run(`document.querySelector('#find li a').click()`);
   check(await p.run(until(`document.querySelector('.view').dataset.shown==='reaper'`)), 'does not open the result');
   check(await p.run(`!document.querySelector('#find').open`), 'stays open');
@@ -159,6 +169,27 @@ job('search', '/', DESK, async (p, check) => {
 job('wall', '/bots/', DESK, async (p, check) => {
   const n = await p.run(`(()=>{const i=document.querySelector('#search input');i.value='malcolm';i.dispatchEvent(new Event('input',{bubbles:true}));return [document.querySelectorAll('.wall .tile').length,document.querySelectorAll('.wall .tile:not([hidden])').length]})()`);
   check(n[0] === 387 && n[1] > 1 && n[1] < 10, `filter shows ${n}`);
+  const squad = await p.run(`(()=>{const v=document.querySelector('.squad-verdict')?.textContent;document.querySelector('[data-preset="random"]').click();return v&&document.querySelectorAll('.squad-slot').length===8})()`);
+  check(squad, '4v4 squad builder missing or broken');
+});
+job('armory', '/weapons/', DESK, async (p, check) => {
+  const n = await p.run(`(()=>{const i=document.querySelector('#search input');i.value='flak';i.dispatchEvent(new Event('input',{bubbles:true}));return [document.querySelectorAll('.w-wall .w-tile').length,document.querySelectorAll('.w-wall .w-tile:not([hidden])').length]})()`);
+  check(n[0] === 83 && n[1] === 6, `weapon filter shows ${n}`);
+  const lin = await p.run(`(()=>{document.querySelector('[data-l="1"]').click();return document.querySelectorAll('.w-line-up .lin-card').length})()`);
+  check(lin === 6, `lineage shows ${lin} cards`);
+});
+job('weapon studio ut99', '/weapons/ut99/', DESK, async (p, check) => {
+  const first = await p.run(until(`document.querySelector('.view').dataset.shown`));
+  check(first === 'shock-rifle', `expected shock-rifle, got ${first}`);
+  const moved = await p.run(`(()=>{const v1=document.querySelector('.b-lab .verdict').textContent;document.querySelector('[data-do=amp]').click();return v1!==document.querySelector('.b-lab .verdict').textContent})()`);
+  check(moved, 'ballistics calculator did not react to amp');
+  await p.run(`document.querySelector('[data-do=next]').click()`);
+  const next = await p.run(until(`(()=>{const s=document.querySelector('.view').dataset.shown;return s!==${JSON.stringify(first)}&&s})()`));
+  check(next, 'next weapon did not load');
+});
+job('sounds playlists', '/sounds/', DESK, async (p, check) => {
+  await p.run(`document.querySelector('[data-pl="1"]').click()`);
+  check(await p.run(until(`!document.querySelector('#player').hidden`)), 'playlist did not start player');
 });
 job('missing page', '/no-such-page/', DESK, null);
 

@@ -1,20 +1,24 @@
 /* Unreal Observatory: router, page colour and search. Pages are in views/. */
 import { backdrop, wear } from './paper.js';
-import { $, $$, esc, json, botUrl, splitName } from './ui.js';
+import { $, $$, esc, json, botUrl, weaponUrl, splitName } from './ui.js';
+import { era as eraOf } from './paper.js';
 import { startPlayer, clip, playSong, allSongs, stop } from './player.js';
 
 const VIEWS = {
   home: () => import('./views/home.js'),
   roster: () => import('./views/roster.js'),
   bots: () => import('./views/bots.js'),
+  armory: () => import('./views/armory.js'),
+  weapons: () => import('./views/weapons.js'),
   sounds: () => import('./views/sounds.js'),
   themes: () => import('./views/themes.js'),
 };
-const GAME = /^\/(bots|sounds)\/(unreal|ut99|ut2003|ut2004|ut3|ut4)\/$/;
+const GAME = /^\/(bots|weapons|sounds)\/(unreal|ut99|ut2003|ut2004|ut3|ut4)\/$/;
 function match(path) {
   const p = path.replace(/index\.html$/, '');
   if (p === '/') return { view: 'home' };
   if (p === '/bots/') return { view: 'roster' };
+  if (p === '/weapons/') return { view: 'armory' };
   if (p === '/sounds/') return { view: 'themes' };
   const m = GAME.exec(p);
   return m && { view: m[1], era: m[2] };
@@ -90,10 +94,11 @@ addEventListener('popstate', () => show(false));
 /* ---------- Search ---------- */
 let index;
 async function buildIndex() {
-  const [b, s, songs] = await Promise.all([json('/bots/data/hub-index.json'), json('/sounds/data/hub-index.json'), allSongs()]);
+  const [b, w, s, songs] = await Promise.all([json('/bots/data/hub-index.json'), json('/weapons/data/armory.json'), json('/sounds/data/hub-index.json'), allSongs()]);
   const col = Object.fromEntries(s.announcerColumns.map((c) => [c.id, `${c.era} announcer, ${c.voice}`]));
   index = [
     ...b.bots.map((x) => ({ t: splitName(x.name)[0], s: `${x.team}, ${x.eraLabel}`, k: `${x.name} ${x.team} ${x.eraLabel} ${x.era}`, href: botUrl(x.era, x.id) })),
+    ...w.weapons.map((x) => ({ t: x.name, s: `${x.role} weapon, ${eraOf(x.era).name}`, k: `${x.name} ${x.role} weapon ${eraOf(x.era).name} ${x.era}`, href: weaponUrl(x.era, x.id) })),
     ...songs.map((x, i) => ({ t: x.title, s: `${x.composer}, ${s.tracks[i].eraLabel}`, k: `${x.title} ${x.composer} ${s.tracks[i].eraLabel} ${s.tracks[i].maps.join(' ')} ${s.tracks[i].file}`, act: () => playSong(x, songs) })),
     ...s.announcerShowdown.flatMap((r) => Object.entries(r.clips).map(([c, f]) => ({ t: r.label, s: col[c], k: `${r.id} ${r.label} ${col[c]}`, act: () => clip(`/sounds/${f}`) }))),
     { t: 'Stop the music', s: 'Player', k: 'stop silence quiet', act: stop },

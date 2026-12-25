@@ -1,7 +1,7 @@
 /* /sounds/<game>/: the record player, then announcer, voices and weapons of one game. */
 import { backdrop, era as eraOf } from '../paper.js';
 import { $, $$, esc, json, at, eraNav, wave, ICON, clock, line, pick } from '../ui.js';
-import { song, toggle, state, same, playing, position, levels, scrubber, clip, pressClip, setSpeed, setEcho } from '../player.js';
+import { song, toggle, state, same, playing, position, levels, scrubber, clip, pressClip, setSpeed, setEcho, setBand } from '../player.js';
 import { trackRow, follow } from './themes.js';
 
 const KINDS = { event: 'Moments', multi: 'Kills in a row', spree: 'Without dying', match: 'The match', monster: 'Monsters', nali: 'Nali', ambient: 'Na Pali itself' };
@@ -22,7 +22,7 @@ export default async function sounds(root, { era, signal, colour, hash: firstHas
       <button class="big" aria-label="Play or pause"></button>
       <div class="scrub" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="100"></div>
       <div class="deck-foot"><span class="time"></span><span class="on-maps"></span>
-        <div class="options"><span>Speed</span>${[0.8, 1, 1.1, 1.25].map((v) => `<button data-speed="${v}">${v}×</button>`).join('')}<button data-do="echo">Arena echo</button></div></div></section>
+        <div class="options"><span>Speed</span>${[0.8, 1, 1.1, 1.25].map((v) => `<button data-speed="${v}">${v}×</button>`).join('')}<span class="opt-sep">Mix</span>${[['all', 'Full'], ['bass', 'Bass'], ['mid', 'Mid'], ['high', 'High']].map(([k, l]) => `<button data-band="${k}">${l}</button>`).join('')}<button data-do="echo">Arena echo</button></div></div></section>
     <section class="list"><h2>${songs.length} tracks from ${esc(e.long)}</h2>
       <div class="filters"><label>Find <input type="search" placeholder="Title or map" autocomplete="off"></label>
         <label>Composer <select><option value="">All</option>${composers.map((c) => `<option>${esc(c)}</option>`).join('')}</select></label><span class="count" role="status"></span></div>
@@ -55,6 +55,7 @@ export default async function sounds(root, { era, signal, colour, hash: firstHas
     }
     $('.big', deck).innerHTML = same(shown, state.track) && playing() ? ICON.pause : ICON.play;
     $$('[data-speed]', deck).forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.speed) === state.speed));
+    $$('[data-band]', deck).forEach((b) => b.setAttribute('aria-pressed', b.dataset.band === state.band));
     $('[data-do=echo]', deck).setAttribute('aria-pressed', state.echo);
   };
   document.addEventListener('music', face, { signal });
@@ -143,6 +144,7 @@ export default async function sounds(root, { era, signal, colour, hash: firstHas
     const x = b.dataset;
     if (b.classList.contains('big')) toggle(shown, queue());
     if (x.speed) setSpeed(Number(x.speed));
+    if (x.band) setBand(x.band);
     if (x.shout) shout(x.shout);
     if (x.voice) { voice = x.voice; $$('[data-voice]', root).forEach((v) => v.setAttribute('aria-pressed', v === b)); shout('godlike'); }
     if (x.pack) { pack = Number(x.pack); arguing++; showPack(); }
@@ -151,7 +153,15 @@ export default async function sounds(root, { era, signal, colour, hash: firstHas
     if (x.do === 'frag') frag();
     if (x.do === 'duel') argue();
     if (x.do === 'wander') wander(b);
-    if (x.film) $('.film-box', root).innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${x.film}?autoplay=1" title="${esc($('b', b).textContent)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+    if (x.film) {
+      const box = $('.film-box', root);
+      const was = b.getAttribute('aria-pressed') === 'true';
+      $$('[data-film]', root).forEach((f) => f.setAttribute('aria-pressed', 'false'));
+      if (was) { box.innerHTML = ''; return; }
+      b.setAttribute('aria-pressed', 'true');
+      box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${x.film}?autoplay=1" title="${esc($('b', b).textContent)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   });
   if (!wild) {
     const keys = new Map(d.announcer.filter((a) => a.hotkey).map((a) => [String(a.hotkey), a.id]));

@@ -26,6 +26,7 @@ export const store = {
 
 // Which paper a character gets. The wall always uses the automatic choice, the studio follows the visitor's.
 export const skins = () => json('/bots/data/skins.json');
+export const weaponSkins = () => json('/weapons/data/skins.json');
 export const autoTone = (table, era, id) => table[era]?.[id]?.paper || 'grey';
 export function studioPaper(table, era, id) {
   const want = store.get('paper', 'auto');
@@ -35,6 +36,8 @@ export function studioPaper(table, era, id) {
 
 export const figure = (era, id) => `/bots/${era}/img/figures/${id}.webp`;
 export const botUrl = (era, id) => `/bots/${era}/#bot=${id}`;
+export const weaponImg = (era, id) => `/weapons/${era}/img/${id}.webp`;
+export const weaponUrl = (era, id) => `/weapons/${era}/#weapon=${id}`;
 // "Gina (Prisoner 849)" reads better as a name and a line below it.
 export const splitName = (name) => {
   const m = /^(.*?)\s*\((.*)\)$/.exec(name);
@@ -46,6 +49,13 @@ export function tile(table, era, bot, { game = false } = {}) {
   return `<a class="tile" href="${botUrl(era, bot.id)}" data-key="${esc(`${bot.name} ${bot.team} ${e.name}`.toLowerCase())}" data-team="${esc(bot.team)}" data-era="${era}"
     style="${paperStyle(backdrop(era, autoTone(table, era, bot.id)))}"><img src="${figure(era, bot.id)}" width="300" height="400" loading="lazy" alt="">
     <span>${esc(splitName(bot.name)[0])}${game ? `<small>${e.name}, ${e.year}</small>` : ''}</span></a>`;
+}
+
+export function weaponTile(table, era, w, { game = false } = {}) {
+  const e = eraOf(era);
+  return `<a class="tile w-tile" href="${weaponUrl(era, w.id)}" data-key="${esc(`${w.name} ${w.role} ${e.name} ${e.year}`.toLowerCase())}" data-role="${esc(w.role)}" data-era="${era}"
+    style="${paperStyle(backdrop(era, autoTone(table, era, w.id)))}"><img src="${weaponImg(era, w.id)}" width="420" height="280" loading="lazy" alt="">
+    <span>${esc(w.name)}<small>${game ? `${e.name}, ${e.year}` : esc(w.role)}</small></span></a>`;
 }
 
 // A waveform as one path, so a row of them stays cheap.

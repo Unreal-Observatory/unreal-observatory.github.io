@@ -2,10 +2,11 @@
 
 **https://unreal-observatory.github.io/**
 
-All 387 bots and monsters and 182 pieces of music from six Unreal games: Unreal, Unreal Tournament, UT2003, UT2004, UT3 and UT4.
+All 387 bots and monsters, 83 weapons and 182 unique pieces of music (216 across six games) from six Unreal games: Unreal, Unreal Tournament, UT2003, UT2004, UT3 and UT4.
 
-- `/bots/<game>/`: every character in 3D with poses, voice, hitbox and team colours, every weapon of the game to put in its hand, a line-up, a comparison and small models of how the bots think. UT99 also has a recorded duel between Loque and Xan with everything they were thinking.
-- `/sounds/<game>/`: the soundtrack in full, the announcer, the voices and the weapons. The music keeps playing while you move around the site.
+- `/bots/<game>/`: every character in 3D with poses, voice, hitbox and team colours, every weapon of the game to put in its hand, a line-up, a 1v1 comparison, a 4v4 squad builder and small models of how the bots think. UT99 also has a recorded duel between Loque and Xan with everything they were thinking.
+- `/weapons/<game>/`: all 83 weapons in 3D with turntable inspection, firing sounds, cross-game lineages, bot favourites and a live damage/TTK calculator.
+- `/sounds/<game>/`: the soundtrack in full, curated radio playlists, a live 3-band mix isolator, the announcer, the voices and the weapons. The music keeps playing while you move around the site.
 - Press `/` or `Ctrl+K` to search everything.
 
 ## The backdrop follows the skin
@@ -20,6 +21,8 @@ Plain HTML, CSS and JavaScript modules, no build tools and no dependencies. The 
 | --- | --- |
 | `node scripts/build-pages.mjs` | Writes the HTML file of every address. Run it after every change to scripts or styles, it also renews their version number. |
 | `node scripts/render-figures.mjs [game ...]` | Renders the still picture of every character and measures how bright its skin is. |
+| `node scripts/build-armory.mjs` | Writes `weapons/data/armory.json` and checks every weapon and SFX reference. |
+| `node scripts/render-weapons.mjs [game ...]` | Renders the still picture of every weapon and measures its paper tone. |
 | `node scripts/render-og.mjs` | Renders the preview pictures for shared links. |
 | `node scripts/check-site.mjs` | Opens every page on a desktop and on two phones and uses it like a visitor (about half a minute). |
 

@@ -27,7 +27,7 @@ export default async function bots(root, { era, signal, colour, hash: firstHash,
       <canvas tabindex="0" role="img"></canvas>
       <div class="who"></div>
       <div class="dials">
-        <fieldset class="poses"><legend>Pose</legend><div></div></fieldset>
+        <fieldset class="poses" hidden><legend>Pose</legend><div></div></fieldset>
         <fieldset class="weapon"><legend id="weapon">Weapon in hand</legend><div><select aria-labelledby="weapon"><option value="">Empty hands</option>${arms.weapons.map((w) => `<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select></div></fieldset>
         <fieldset class="paper"><legend>Backdrop</legend><div>${PAPERS.map(([k, l]) => `<button data-paper="${k}">${l}</button>`).join('')}<label class="own">Own colour <input type="color" value="#7a2e2a"></label></div></fieldset>
         <fieldset><legend>Look</legend><div>${LOOKS.map(([k, l]) => `<button data-look="${k}">${l}</button>`).join('')}</div></fieldset>
@@ -85,7 +85,9 @@ export default async function bots(root, { era, signal, colour, hash: firstHash,
   const poses = (fig) => {
     const ready = inHand() && fig.poses.find((p) => p.held && p.id === inHand().pose);
     const all = [...(ready ? [ready] : []), ...fig.poses.filter((p) => !p.held)];
-    $('.poses div', root).innerHTML = all.map((p) => `<button data-pose="${esc(p.id)}">${esc(p.label || p.id)}</button>`).join('');
+    const box = $('.poses', root);
+    box.hidden = !all.length;
+    $('div', box).innerHTML = all.map((p) => `<button data-pose="${esc(p.id)}">${esc(p.label || p.id)}</button>`).join('');
     buttons();
   };
   const arm = async () => {

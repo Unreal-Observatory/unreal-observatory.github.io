@@ -650,6 +650,46 @@ export function held(gun, mesh, index) {
 
 export const loadGun = (url) => once(meshes, url, async () => parseBVM(await bytes(url)));
 
+// Standalone weapon display: orient each game's local grip coordinates so the barrel points along +X and top faces +Y.
+const GUN_TURN = {
+  unreal: (x, y, z) => [x, z, -y],
+  ut99: (x, y, z) => [x, z, -y],
+  ut2003: (x, y, z) => [-y, z, x],
+  ut2004: (x, y, z) => [-y, z, x],
+  ut3: (x, y, z) => [z, y, x],
+  ut4: (x, y, z) => [z, y, x],
+};
+
+export function gunStill(gun, era) {
+  if (gun._display) return gun._display;
+  const raw = frame(gun, 0).pos;
+  const turn = GUN_TURN[era] || ((x, y, z) => [x, y, z]);
+  const pos = new Float32Array(raw.length);
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+  for (let i = 0; i < raw.length; i += 3) {
+    const [nx, ny, nz] = turn(raw[i], raw[i + 1], raw[i + 2]);
+    pos[i] = nx; pos[i + 1] = ny; pos[i + 2] = nz;
+    if (nx < x0) x0 = nx; if (nx > x1) x1 = nx;
+    if (ny < y0) y0 = ny; if (ny > y1) y1 = ny;
+    if (nz < z0) z0 = nz; if (nz > z1) z1 = nz;
+  }
+  const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+  const span = Math.max(0.1, x1 - x0, y1 - y0, z1 - z0);
+  // Normalize every weapon to a comfortable ~1.25m studio length so pistols and Redeemers frame cleanly.
+  const k = 1.25 / span;
+  for (let i = 0; i < pos.length; i += 3) {
+    pos[i] = (pos[i] - cx) * k;
+    pos[i + 1] = (pos[i + 1] - y0) * k;
+    pos[i + 2] = (pos[i + 2] - cz) * k;
+  }
+  const height = Math.max(0.12, (y1 - y0) * k);
+  const radius = Math.max(0.18, Math.hypot((x1 - x0) * k, (z1 - z0) * k) / 2);
+  const tmp = { _idx: gun._idx, _weld: null };
+  const nrm = smoothNormals(tmp, pos);
+  gun._display = { pos, nrm, foot: { floor: 0, height, cx: 0, cz: 0, radius } };
+  return gun._display;
+}
+
 // Hands of the 1998 and 1999 figures: twelve numbers for every frame (three axes and the place).
 // For the later games: how much a body's grip differs from the human one, only where it does.
 export async function loadGrips(mesh, url) {

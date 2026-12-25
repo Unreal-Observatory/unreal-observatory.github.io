@@ -1,7 +1,7 @@
 /* Home: one character from each game, side by side, each on its own paper. */
 import { Painter, FRONT, fit } from '../stage.js';
 import { ERAS, backdrop, paperStyle } from '../paper.js';
-import { $, $$, esc, json, skins, autoTone, figure, botUrl, splitName, wave, pick, ICON, clock } from '../ui.js';
+import { $, $$, esc, json, skins, weaponSkins, autoTone, figure, botUrl, weaponTile, splitName, wave, pick, ICON, clock } from '../ui.js';
 import { song, toggle, state, same, playing } from '../player.js';
 
 // A different line-up on every visit.
@@ -14,23 +14,25 @@ const CAST = {
   ut4: ['ironskull-garog', 'blacklegion-loque', 'blacklegion-necroth', 'blacklegion-raven'],
 };
 
+const SHOW_GUNS = [['unreal', 'asmd'], ['ut99', 'shock-rifle'], ['ut2003', 'lightning-gun'], ['ut2004', 'flak-cannon'], ['ut3', 'redeemer'], ['ut4', 'flak-cannon']];
+
 export default async function home(root, { signal, colour, attach }) {
-  const [table, hub, sounds, legends] = await Promise.all([
-    skins(), json('/bots/data/hub-index.json'), json('/sounds/data/hub-index.json'), json('/bots/data/legends.json'),
+  const [table, wtable, hub, armory, sounds, legends] = await Promise.all([
+    skins(), weaponSkins(), json('/bots/data/hub-index.json'), json('/weapons/data/armory.json'), json('/sounds/data/hub-index.json'), json('/bots/data/legends.json'),
   ]);
   colour(backdrop('ut2003', 'dark'));
   const bots = new Map(hub.bots.map((b) => [`${b.era}/${b.id}`, b]));
+  const gunBy = new Map(armory.weapons.map((w) => [`${w.era}/${w.id}`, w]));
   const cast = ERAS.map((e) => {
     const id = pick(CAST[e.id].filter((i) => bots.has(`${e.id}/${i}`)));
     return { e, bot: bots.get(`${e.id}/${id}`), paper: backdrop(e.id, autoTone(table, e.id, id)) };
   });
-  const tracks = Object.fromEntries(sounds.eras.map((s) => [s.id, s.tracks]));
   const menus = sounds.evolutions.find((v) => v.id === 'main-menus').versions.map((v) => song(v.era, v, '/sounds/'));
 
   root.innerHTML = `
     <div class="intro">
       <h1>Unreal Observatory</h1>
-      <p>${hub.totals.bots} fighters and monsters and ${sounds.totals.uniqueTracks} pieces of music from six Unreal games. Turn them, pose them, hear them talk, and put the music on.</p>
+      <p>${hub.totals.bots} fighters and monsters, ${armory.totals.weapons} weapons and ${sounds.totals.uniqueTracks} unique pieces of music from six Unreal games. Turn them, pose them, hear them talk, and put the music on.</p>
     </div>
     <div class="cast">
       ${cast.map(({ e, bot, paper }) => `<a class="band" href="${botUrl(e.id, bot.id)}" style="${paperStyle(paper)}">
@@ -41,12 +43,17 @@ export default async function home(root, { signal, colour, attach }) {
     </div>
     <section class="themes-row" id="music">
       <h2>Six title screens</h2>
-      <p>The theme each game greeted you with. All ${sounds.totals.uniqueTracks} tracks are in <a href="/sounds/">Sounds</a>.</p>
+      <p>The theme each game greeted you with. All ${sounds.totals.uniqueTracks} unique tracks (${sounds.totals.trackSlots} across six games) are in <a href="/sounds/">Sounds</a>.</p>
       <div class="strips">${menus.map((t, i) => {
         const e = ERAS.find((x) => x.id === t.era);
         return `<button class="strip" data-i="${i}" style="${paperStyle(backdrop(e.id, i % 2 ? 'grey' : 'dark'))}"><span class="ic">${ICON.play}</span>
           <b>${esc(t.title)}</b><span>${esc(t.composer)}, ${e.year}</span>${wave(t.wave)}<span class="time">${clock(t.duration)}</span></button>`;
       }).join('')}</div>
+    </section>
+    <section class="armory-row" id="armory">
+      <h2>The armory</h2>
+      <p>All ${armory.totals.weapons} weapons in 3D, with fire sounds, damage calculators and cross-game lineages in <a href="/weapons/">Weapons</a>.</p>
+      <div class="wall w-wall home-guns">${SHOW_GUNS.map(([era, id]) => weaponTile(wtable, era, gunBy.get(`${era}/${id}`), { game: true })).join('')}</div>
     </section>
     <section class="returning" id="returning">
       <h2>They came back</h2>

@@ -1,7 +1,7 @@
 /* /sounds/: every track of every game, theme remakes and the announcers next to each other. */
 import { ERAS, backdrop, paperStyle, era as eraOf } from '../paper.js';
 import { $, $$, esc, json, eraNav, wave, ICON, clock } from '../ui.js';
-import { song, toggle, state, same, playing, clip, pressClip } from '../player.js';
+import { song, playSong, toggle, state, same, playing, clip, pressClip, setShuffle } from '../player.js';
 
 export const trackRow = (t, i, { game = false } = {}) => `<li class="track" data-i="${i}" data-key="${esc(`${t.title} ${t.composer} ${eraOf(t.era).name} ${eraOf(t.era).year} ${t.maps.map((m) => m.name || m).join(' ')}`.toLowerCase())}">
   <button class="go"><span class="ic">${ICON.play}</span><b>${esc(t.title)}</b><span class="by">${esc(t.composer)}${game ? `, ${eraOf(t.era).name}` : ''}</span>${wave(t.wave)}<span class="time">${clock(t.duration)}</span></button></li>`;
@@ -24,9 +24,22 @@ export default async function themes(root, { signal, colour }) {
   const all = hub.tracks.map((t) => song(t.era, t, '/sounds/'));
   const remakes = hub.evolutions.map((v) => ({ ...v, songs: v.versions.map((x) => song(x.era, x, '/sounds/')) }));
   const flat = remakes.flatMap((r) => r.songs);
+  const menus = remakes.find((v) => v.id === 'main-menus')?.songs || [];
+  const playlists = [
+    { id: 'shuffle', name: 'Shuffle all six games', note: 'Random order across every era', shuffle: true, tracks: all },
+    { id: 'menus', name: 'Six title screens', note: 'Every main menu theme, 1998 to 2016', tracks: menus },
+    { id: 'vandenbos', name: 'Michiel van den Bos', note: 'Unreal, UT99 & UT4 classics', tracks: all.filter((t) => /van den bos/i.test(t.composer)) },
+    { id: 'brandon', name: 'Alexander Brandon', note: 'Unreal, UT99 & UT4 highlights', tracks: all.filter((t) => /brandon/i.test(t.composer)) },
+    { id: 'riepl', name: 'Kevin Riepl & Starsky Partridge', note: 'UT2003 & UT2004 arena energy', tracks: all.filter((t) => /riepl|partridge/i.test(t.composer)) },
+    { id: 'kyd', name: 'Jesper Kyd & Rom Di Prisco', note: 'UT3 orchestral & industrial', tracks: all.filter((t) => /kyd|di prisco/i.test(t.composer)) },
+  ].filter((p) => p.tracks.length);
+  const mins = (list) => `${Math.round(list.reduce((s, t) => s + (t.duration || 0), 0) / 60)} min`;
   root.innerHTML = `${eraNav('sounds')}
-    <div class="head"><h1>${hub.totals.uniqueTracks} pieces of music, start to finish</h1>
-      <p>The full soundtracks of six Unreal games. The announcers, voices and weapons are on each game's own page.</p></div>
+    <div class="head"><h1>${hub.totals.uniqueTracks} unique pieces of music, start to finish</h1>
+      <p>The full soundtracks of six Unreal games (${hub.totals.trackSlots} track slots across all six games, with 34 UT2003 themes carried into UT2004). The announcers, voices and weapons are on each game's own page.</p></div>
+    <section class="playlists" id="playlists"><h2>Put something on</h2>
+      <p>Pick a radio queue — the player stays pinned at the bottom while you browse bots or weapons.</p>
+      <div class="pl-grid">${playlists.map((p, i) => `<button class="pl-card" data-pl="${i}"><span class="ic">${ICON.play}</span><b>${esc(p.name)}</b><span>${esc(p.note)}</span><small>${p.tracks.length} tracks · ${mins(p.tracks)}</small></button>`).join('')}</div></section>
     <section class="remakes" id="evolution"><h2>The same tune, years later</h2>
       ${remakes.map((r) => `<div class="remake"><h3>${esc(r.title.replace(/\s*\(.*\)$/, ''))}</h3><div class="strips">${r.songs.map((t) => {
         const e = eraOf(t.era);
@@ -51,7 +64,14 @@ export default async function themes(root, { signal, colour }) {
   });
   let run = 0;
   root.addEventListener('click', async (e) => {
-    const s = e.target.closest('.remakes .track'), t = e.target.closest('.all-tracks .track'), c = e.target.closest('[data-clip]'), r = e.target.closest('[data-row]');
+    const pl = e.target.closest('[data-pl]'), s = e.target.closest('.remakes .track'), t = e.target.closest('.all-tracks .track'), c = e.target.closest('[data-clip]'), r = e.target.closest('[data-row]');
+    if (pl) {
+      const p = playlists[Number(pl.dataset.pl)];
+      setShuffle(!!p.shuffle);
+      const start = p.shuffle ? p.tracks[Math.floor(Math.random() * p.tracks.length)] : p.tracks[0];
+      playSong(start, p.tracks);
+      return;
+    }
     if (s) { const v = flat[s.dataset.i]; toggle(v, remakes.find((x) => x.songs.includes(v)).songs); }
     if (t) toggle(all[t.dataset.i], rows.filter((x) => !x.hidden).map((x) => all[x.dataset.i]));
     if (c) { run++; pressClip(c); }

@@ -3,7 +3,7 @@
  * Stage   = one figure with camera, poses and pointer control (Bots page).
  * The backdrop itself is CSS; the canvas is transparent and only adds figure and shadow.
  */
-import { loadMesh, loadGun, loadGrips, frame, held, footing, mat4Mul, mat4Perspective, mat4LookAt } from './meshes.js';
+import { loadMesh, loadGun, loadGrips, gunStill, frame, held, footing, mat4Mul, mat4Perspective, mat4LookAt } from './meshes.js';
 
 const FOV = (28 * Math.PI) / 180;
 // Idle poses are not all built facing the same way; this turns each game to the same three-quarter view.
@@ -170,6 +170,35 @@ export class Painter {
     return fig;
   }
 
+  /* Standalone weapon figure for the Armory studio and portraits. */
+  async loadWeapon(weapon, era) {
+    const gl = this.gl, base = `/bots/${era}/`;
+    const [mesh, img] = await Promise.all([
+      loadGun(`${base}data/weapons/${weapon.id}.bvm`),
+      picture(`${base}img/weapons/${weapon.id}.webp`),
+    ]);
+    const still = gunStill(mesh, era);
+    const fig = {
+      isWeapon: true, weapon, era, mesh,
+      uv: this.buffer(mesh._uv),
+      slot: this.buffer(mesh._slot || new Float32Array(mesh._uv.length / 2)),
+      face: 0,
+      idx: this.buffer(mesh._idx, gl.ELEMENT_ARRAY_BUFFER),
+      wire: null,
+      posA: this.buffer(still.pos), posB: this.buffer(still.pos),
+      nrmA: this.buffer(still.nrm), nrmB: this.buffer(still.nrm),
+      fa: 0, fb: 0,
+      type: mesh._idx instanceof Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT,
+      tex: this.texture(img),
+      poses: [{ id: 'still', label: 'Display', fps: 1, loop: true, frames: [0] }],
+      pose: { id: 'still', label: 'Display', fps: 1, loop: true, frames: [0] },
+      time: 0, yaw: -0.45, lift: 0.24,
+      foot: still.foot,
+      size: { height: still.foot.height, radius: still.foot.radius },
+    };
+    return fig;
+  }
+
   texture(img) {
     const gl = this.gl, tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -271,6 +300,7 @@ export class Painter {
   }
 
   frames(fig) {
+    if (fig.isWeapon) return 0;
     const gl = this.gl, f = fig.pose.frames, n = f.length;
     const i = Math.floor(fig.time) % n;
     const j = fig.pose.loop === false ? Math.min(i + 1, n - 1) : (i + 1) % n;
@@ -499,6 +529,31 @@ export class Stage {
     return fig;
   }
 
+  async showWeapon(weapon, era) {
+    const token = ++this.token;
+    this.canvas.style.opacity = 0;
+    let fig;
+    try {
+      fig = await this.paint.loadWeapon(weapon, era);
+    } catch (err) {
+      if (token === this.token) throw err;
+      return null;
+    }
+    if (token !== this.token || this.dead) { this.paint.release(fig); return null; }
+    const old = this.fig;
+    this.front = -0.42;
+    this.base = `/bots/${era}/`;
+    fig.yaw = this.spin && old ? old.yaw : this.front;
+    this.pitch = 0.14;
+    this.paint.release(old);
+    this.fig = fig;
+    this.aim = null;
+    this.now = null;
+    this.tick(0);
+    this.canvas.style.opacity = 1;
+    return fig;
+  }
+
   /* Weapon into the hand and the figure into the pose that goes with it; null puts it away again. */
   async arm(weapon) {
     const fig = this.fig;
@@ -587,11 +642,12 @@ export class Stage {
     const c = document.createElement('canvas');
     c.width = w; c.height = h;
     const other = new Painter(c);
-    return other.load(this.fig.bot, this.base || '').then(async (f) => {
-      if (this.fig.gun) await other.arm(f, this.fig.gun.weapon, this.base);
+    const load = this.fig.isWeapon ? other.loadWeapon(this.fig.weapon, this.fig.era) : other.load(this.fig.bot, this.base || '');
+    return load.then(async (f) => {
+      if (!this.fig.isWeapon && this.fig.gun) await other.arm(f, this.fig.gun.weapon, this.base);
       const from = this.fig;
       f.yaw = from.yaw;
-      other.setPose(f, from.pose.id);
+      if (!this.fig.isWeapon) other.setPose(f, from.pose.id);
       f.time = from.time;
       const gl = other.gl;
       other.dpr = 1;
