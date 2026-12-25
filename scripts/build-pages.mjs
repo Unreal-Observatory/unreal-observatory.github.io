@@ -21,7 +21,7 @@ const version = crypto.createHash('sha256').update(files.map((f) => fs.readFileS
 const pages = [
   { to: '/', title: 'Unreal Observatory', desc: `${bots.bots} fighters and monsters, ${weapons.weapons} weapons and ${music.totals.uniqueTracks} unique pieces of music from six Unreal games, 1998 to 2016. Turn them, pose them, hear them talk, and put the music on.`, img: '/bots/img/og.jpg', c: ['ut2003', 'dark'] },
   { to: '/bots/', title: `All ${bots.bots} bots and monsters`, desc: `Every opponent from Unreal, UT99, UT2003, UT2004, UT3 and UT4 in 3D, with poses, voices, 4v4 squad builder and their real bot settings.`, img: '/bots/img/og.jpg', c: ['ut3', 'grey'] },
-  { to: '/weapons/', title: `All ${weapons.weapons} weapons`, desc: `Every third-person weapon across six Unreal games in 3D, with fire sounds, damage calculators and cross-game weapon lineages.`, img: '/bots/img/og.jpg', c: ['ut99', 'dark'] },
+  { to: '/weapons/', title: `All ${weapons.weapons} weapons`, desc: `Every third-person weapon across six Unreal games in 3D, with fire sounds, damage calculators and cross-game weapon lineages.`, img: '/weapons/img/og.jpg', c: ['ut99', 'dark'] },
   { to: '/sounds/', title: 'Music from six Unreal games', desc: `All ${music.totals.uniqueTracks} unique pieces of music (${music.totals.trackSlots} across six games) in full, plus announcers, ${music.totals.voiceLines} voice lines and the weapon sounds.`, img: '/sounds/img/og.jpg', c: ['ut2003', 'dark'] },
   ...ERAS.map((e) => {
     const n = read(`bots/${e.id}/data/bots.json`).bots.length;
@@ -29,7 +29,7 @@ const pages = [
   }),
   ...ERAS.map((e) => {
     const n = read(`bots/${e.id}/data/weapons.json`).weapons.length;
-    return { to: `/weapons/${e.id}/`, title: `${e.long}: ${n} weapons in 3D`, desc: `All ${n} weapons of ${e.long} (${e.year}) in 3D: inspect every model, hear its firing sounds, see which bots favour it and test shots-to-frag.`, img: `/bots/${e.id}/img/og.jpg`, c: [e.id, 'grey'] };
+    return { to: `/weapons/${e.id}/`, title: `${e.long}: ${n} weapons in 3D`, desc: `All ${n} weapons of ${e.long} (${e.year}) in 3D: inspect every model, hear its firing sounds, see which bots favour it and test shots-to-frag.`, img: `/weapons/${e.id}/img/og.jpg`, c: [e.id, 'grey'] };
   }),
   ...ERAS.map((e) => {
     const t = music.eras.find((x) => x.id === e.id);
@@ -38,7 +38,7 @@ const pages = [
 ];
 
 const shell = (p, body, extra = '') => {
-  const full = p.to === '/' ? 'Unreal Observatory: bots and music from six Unreal games' : `${p.title} | Unreal Observatory`;
+  const full = p.to === '/' ? 'Unreal Observatory: bots, weapons and music from six Unreal games' : `${p.title} | Unreal Observatory`;
   const b = backdrop(...p.c);
   return `<!doctype html>
 <html lang="en" style="${paperStyle(b)};color-scheme:${b.bright ? 'light' : 'dark'}">

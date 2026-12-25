@@ -18,8 +18,21 @@ export default async function bots(root, { era, signal, colour, hash: firstHash,
   const [table, data, hub, arms] = await Promise.all([skins(), json(`${base}data/bots.json`), json('/bots/data/hub-index.json'), json(`${base}data/weapons.json`)]);
   const list = data.bots, byId = new Map(list.map((b) => [b.id, b]));
   const extra = new Map(hub.bots.filter((b) => b.era === era).map((b) => [b.id, b]));
-  const wanted = (h) => /^#bot=(.+)$/.exec(decodeURIComponent(h || ''))?.[1];
-  let bot = byId.get(wanted(firstHash)) || byId.get(START[era]) || list[0];
+  const wanted = (h) => {
+    const raw = decodeURIComponent(h || '');
+    return /^#bot=([^&]+)/.exec(raw)?.[1] || '';
+  };
+  const wantedWeapon = (h) => {
+    const raw = decodeURIComponent(h || '');
+    const fromHash = /(?:^#|[&])weapon=([^&]+)/.exec(raw)?.[1];
+    return fromHash || new URLSearchParams(location.search).get('weapon') || '';
+  };
+  const initialWeaponId = wantedWeapon(firstHash);
+  const initialWeapon = arms.weapons.find((w) => w.id === initialWeaponId) || null;
+  let bot = byId.get(wanted(firstHash))
+    || (initialWeapon && arms.bots ? byId.get(arms.bots[0]) : null)
+    || byId.get(START[era])
+    || list[0];
 
   root.innerHTML = `${eraNav('bots', era)}
     <section class="studio" id="studio">
@@ -79,7 +92,8 @@ export default async function bots(root, { era, signal, colour, hash: firstHash,
     press('[data-pose]', (b) => b.dataset.pose === stage.fig?.pose.id);
   };
   // The choice stays while you go through the characters. The monsters of Unreal fight with what they were born with.
-  let weapon = null;
+  let weapon = initialWeapon;
+  if (weapon) $('.weapon select', root).value = weapon.id;
   const armed = (b) => !arms.bots || arms.bots.includes(b.id);
   const inHand = () => (armed(bot) ? weapon : null);
   const poses = (fig) => {
@@ -224,16 +238,29 @@ export default async function bots(root, { era, signal, colour, hash: firstHash,
   });
 
   const others = list.filter((b) => b !== bot);
-  versus($('.versus', root), hub.bots, table, [`${era}/${bot.id}`, `${era}/${others[Math.min(4, others.length - 1)].id}`]);
+  versus($('.versus', root), hub.bots, table, [`${era}/${bot.id}`, `${era}/${others[Math.min(4, others.length - 1)].id}`], signal);
   minds($('.minds', root), era, signal);
   if (era === 'ut99') { replay($('.replay', root), signal); roster99($('.ledger', root), data.practiceRoster); }
 
   await select(bot, { scroll: 'jump' });
   const hash = (h, first) => {
+    const wid = wantedWeapon(h);
+    const nextWeapon = wid ? arms.weapons.find((w) => w.id === wid) || null : null;
+    if (!first && nextWeapon && nextWeapon !== weapon) {
+      weapon = nextWeapon;
+      $('.weapon select', root).value = weapon.id;
+    }
     const id = wanted(h);
     if (id && byId.has(id)) {
       if (!first && byId.get(id) !== bot) select(byId.get(id));
+      else if (!first && nextWeapon) arm();
       if (!first) $('.studio', root).scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    if (!first && nextWeapon) {
+      if (!armed(bot) && arms.bots?.length && byId.has(arms.bots[0])) select(byId.get(arms.bots[0]));
+      else arm();
+      $('.studio', root).scrollIntoView({ behavior: 'smooth' });
       return;
     }
     const el = document.getElementById({ '#film': 'mind-replay' }[h] || h.slice(1));

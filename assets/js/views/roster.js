@@ -38,8 +38,8 @@ export default async function roster(root, { signal, colour }) {
     count.textContent = words.length ? (n ? `${n} found` : 'Nobody by that name') : '';
   };
   input.addEventListener('input', filter, { signal });
-  versus($('.versus', root), hub.bots, table, ['ut99/boss-boss-xan', 'ut2003/malcolm']);
-  squadMatchup($('.squads', root), hub.bots, table);
+  versus($('.versus', root), hub.bots, table, ['ut99/boss-boss-xan', 'ut2003/malcolm'], signal);
+  squadMatchup($('.squads', root), hub.bots, table, signal);
   const hash = (h) => {
     document.getElementById(h.slice(1))?.scrollIntoView();
     if (h === '#search') input.focus();

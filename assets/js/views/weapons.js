@@ -175,7 +175,12 @@ export default async function weapons(root, { era, signal, colour, hash: firstHa
     $('.fans-note', root).textContent = fans.length
       ? `${fans.length} ${fans.length === 1 ? 'bot lists' : 'bots list'} the ${cur.name} as a favourite in ${e.name}.`
       : `No ${e.name} bot sets the ${cur.name} as its single favourite — most bots adapt to whatever they pick up.`;
-    $('.fan-list', root).innerHTML = fans.slice(0, 14).map((b) => `<a class="fan-pill" href="${botUrl(era, b.id)}">${esc(splitName(b.name)[0])}</a>`).join('');
+    $('.fan-list', root).innerHTML = fans.slice(0, 14).map((b) => `<a class="fan-pill" href="${botUrl(era, b.id)}&amp;weapon=${encodeURIComponent(cur.id)}">${esc(splitName(b.name)[0])}</a>`).join('');
+    const studioLink = $('.fans-link a', root);
+    if (studioLink) {
+      studioLink.href = `/bots/${era}/?weapon=${encodeURIComponent(cur.id)}`;
+      studioLink.textContent = `Hold the ${cur.name} in the ${e.name} Studio →`;
+    }
 
     paint();
     if (!stage.ok) return;

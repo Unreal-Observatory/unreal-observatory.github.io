@@ -103,6 +103,22 @@ main + footer { margin-top: clamp(4rem, 9vw, 8rem); }
 .squad-presets { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin-top: 1.25rem; }
 .squad-presets button { font: 600 1.05rem var(--head); padding: .35rem 0; border-bottom: 2px solid color-mix(in oklab, var(--ink) 35%, transparent); color: var(--soft); }
 .squad-presets button:hover { color: var(--ink); border-color: var(--ink); }
+.v-bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.5rem; margin-top: 1.15rem; }
+.v-bar button { font: 600 1.02rem var(--head); padding: .3rem 0; border-bottom: 2px solid color-mix(in oklab, var(--ink) 32%, transparent); color: var(--soft); }
+.v-bar button:hover { color: var(--ink); border-color: var(--ink); }
+.v-bar button:disabled { opacity: .55; cursor: progress; }
+.v-said { font: 600 1.08rem var(--head); color: var(--ink); }
+.squad-stage { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin: 1.35rem calc(var(--pad) * -1) 0; min-height: clamp(16rem, 34vh, 25rem); overflow: hidden; }
+.squad-side { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.squad-side.is-red { background: radial-gradient(85% 75% at 50% 44%, #5a161b, #2c0b10 62%, #130407); color: #faf2f1; }
+.squad-side.is-blue { background: radial-gradient(85% 75% at 50% 44%, #143470, #091b40 62%, #040c1f); color: #eef4ff; }
+.squad-vs { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 2.8rem; height: 2.8rem; display: grid; place-items: center; border-radius: 50%; background: rgba(7, 10, 18, .88); color: #fff; font: 700 1.1rem var(--head); letter-spacing: .04em; border: 1px solid rgba(255, 255, 255, .24); pointer-events: none; }
+.sq-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sq-slot { position: relative; display: block; overflow: hidden; text-decoration: none; color: inherit; min-height: clamp(16rem, 34vh, 25rem); }
+.sq-slot img { position: absolute; left: 50%; bottom: 16%; height: 74%; width: auto; max-width: 96%; object-fit: contain; transform: translateX(-50%); transition: opacity .35s; }
+.sq-slot.live img { opacity: 0; }
+.sq-slot > span { position: absolute; z-index: 1; inset: auto 0 0; padding: .45rem .55rem; text-align: center; font: 600 .95rem/1.15 var(--head); text-shadow: 0 2px 10px rgba(0, 0, 0, .55); }
+.sq-slot small { display: block; font: 400 .78rem/1.25 var(--body); opacity: .78; }
 .squad-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 26rem) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: start; margin-top: 1.75rem; }
 .squad-col h3 { margin-bottom: .75rem; }
 .squad-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
@@ -212,7 +228,11 @@ legend { padding: 0; font: 600 1rem var(--head); margin-bottom: .15rem; }
 .film a:focus-visible { outline-offset: -4px; }
 
 /* Side by side */
-.pair { display: grid; grid-template-columns: minmax(0, 22rem) minmax(16rem, 1fr) minmax(0, 22rem); gap: clamp(1rem, 4vw, 4rem); align-items: end; margin-top: 2rem; }
+.pair { position: relative; display: grid; grid-template-columns: minmax(0, 22rem) minmax(16rem, 1fr) minmax(0, 22rem); gap: clamp(1rem, 4vw, 4rem); align-items: end; margin-top: 1.5rem; }
+.v-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.one .tile.live img { opacity: 0; }
+.one .tile > span { z-index: 2; }
+.one .tile { display: block; }
 .one select { width: 100%; min-width: 0; margin-bottom: 1rem; }
 .one .tile span { font-size: 1.4rem; padding: 1rem; }
 .bars { align-self: center; }
@@ -399,6 +419,10 @@ footer nav { display: grid; gap: .4rem; align-content: start; }
   .pair { grid-template-columns: 1fr 1fr; }
   .pair .bars { grid-column: 1 / -1; grid-row: 2; }
   .squad-grid { grid-template-columns: 1fr; }
+  .squad-stage { grid-template-columns: 1fr; min-height: 0; }
+  .squad-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sq-slot { min-height: 13rem; }
+  .squad-vs { width: 2.3rem; height: 2.3rem; font-size: .95rem; }
   .home-guns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .one .tile img { padding-bottom: 24%; }
   .strip { grid-template-columns: 1.3rem 1fr auto; height: auto; min-height: 4.4rem; padding-block: .7rem; gap: .1rem 1rem; }

@@ -94,7 +94,7 @@ export default async function home(root, { signal, colour, attach }) {
   /* The six live figures share one canvas and turn a little towards the pointer. */
   const box = $('.cast', root), canvas = $('canvas', box), bands = $$('.band', box);
   const paint = new Painter(canvas);
-  if (!paint.ok) return { title: 'Bots and music from six Unreal games' };
+  if (!paint.ok) return { title: 'Bots, weapons and music from six Unreal games' };
   const figs = cast.map(() => null);
   cast.forEach(async ({ e, bot }, i) => {
     try {
@@ -129,5 +129,5 @@ export default async function home(root, { signal, colour, attach }) {
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
-  return { title: 'Bots and music from six Unreal games' };
+  return { title: 'Bots, weapons and music from six Unreal games' };
 }
