@@ -6,33 +6,39 @@
       "lines": [
         {
           "id": "merc_male-0",
-          "label": "You Suck B!",
-          "text": "You Suck B!",
+          "label": "Duck faster next time.",
+          "text": "Duck faster next time.",
           "audio": "audio/merc_male-0.mp3"
         },
         {
           "id": "merc_male-1",
-          "label": "You Suck!",
-          "text": "You Suck!",
+          "label": "Try turning the safety",
+          "text": "Try turning the safety off.",
           "audio": "audio/merc_male-1.mp3"
         },
         {
           "id": "merc_male-2",
-          "label": "You Make Easy Prey!",
-          "text": "You Make Easy Prey!",
+          "label": "Not even close.",
+          "text": "Not even close.",
           "audio": "audio/merc_male-2.mp3"
         },
         {
           "id": "merc_male-3",
-          "label": "You Die Too Easily!",
-          "text": "You Die Too Easily!",
+          "label": "Just hold still and I'",
+          "text": "Just hold still and I'll make it quick.",
           "audio": "audio/merc_male-3.mp3"
         },
         {
           "id": "merc_male-4",
-          "label": "Yeah Bitch!",
-          "text": "Yeah Bitch!",
+          "label": "You die too easily.",
+          "text": "You die too easily.",
           "audio": "audio/merc_male-4.mp3"
+        },
+        {
+          "id": "merc_male-5",
+          "label": "And stay down.",
+          "text": "And stay down.",
+          "audio": "audio/merc_male-5.mp3"
         }
       ]
     },
@@ -42,69 +48,39 @@
       "lines": [
         {
           "id": "merc_female-0",
-          "label": "Oh Yeah!",
-          "text": "Oh Yeah!",
+          "label": "Not even close.",
+          "text": "Not even close.",
           "audio": "audio/merc_female-0.mp3"
         },
         {
           "id": "merc_female-1",
-          "label": "You Make Easy Prey!",
-          "text": "You Make Easy Prey!",
+          "label": "Try turning the safety",
+          "text": "Try turning the safety off.",
           "audio": "audio/merc_female-1.mp3"
         },
         {
           "id": "merc_female-2",
-          "label": "You Die Too Easily!",
-          "text": "You Die Too Easily!",
+          "label": "Duck faster next time.",
+          "text": "Duck faster next time.",
           "audio": "audio/merc_female-2.mp3"
         },
         {
           "id": "merc_female-3",
-          "label": "Yeah Bitch!",
-          "text": "Yeah Bitch!",
+          "label": "Just hold still and I'",
+          "text": "Just hold still and I'll make it quick.",
           "audio": "audio/merc_female-3.mp3"
         },
         {
           "id": "merc_female-4",
-          "label": "Take Em Down!",
-          "text": "Take Em Down!",
+          "label": "Step aside.",
+          "text": "Step aside.",
           "audio": "audio/merc_female-4.mp3"
-        }
-      ]
-    },
-    {
-      "id": "alien_male",
-      "label": "Gen Mo'Kai Alien",
-      "lines": [
-        {
-          "id": "alien_male-0",
-          "label": "Boom!",
-          "text": "Boom!",
-          "audio": "audio/alien_male-0.mp3"
         },
         {
-          "id": "alien_male-1",
-          "label": "Bow Down!",
-          "text": "Bow Down!",
-          "audio": "audio/alien_male-1.mp3"
-        },
-        {
-          "id": "alien_male-2",
-          "label": "Die!",
-          "text": "Die!",
-          "audio": "audio/alien_male-2.mp3"
-        },
-        {
-          "id": "alien_male-3",
-          "label": "Die Bitch!",
-          "text": "Die Bitch!",
-          "audio": "audio/alien_male-3.mp3"
-        },
-        {
-          "id": "alien_male-4",
-          "label": "Die Human!",
-          "text": "Die Human!",
-          "audio": "audio/alien_male-4.mp3"
+          "id": "merc_female-5",
+          "label": "And stay down.",
+          "text": "And stay down.",
+          "audio": "audio/merc_female-5.mp3"
         }
       ]
     },
@@ -114,33 +90,39 @@
       "lines": [
         {
           "id": "jugg_male-0",
-          "label": "And stay down!",
-          "text": "And stay down!",
+          "label": "Life is pain, get over",
+          "text": "Life is pain, get over it.",
           "audio": "audio/jugg_male-0.mp3"
         },
         {
           "id": "jugg_male-1",
-          "label": "Anyoneelsewantsome!",
-          "text": "Anyoneelsewantsome!",
+          "label": "Right between the eyes",
+          "text": "Right between the eyes.",
           "audio": "audio/jugg_male-1.mp3"
         },
         {
           "id": "jugg_male-2",
-          "label": "Boom!",
-          "text": "Boom!",
+          "label": "Tag 'em and bag 'em.",
+          "text": "Tag 'em and bag 'em.",
           "audio": "audio/jugg_male-2.mp3"
         },
         {
           "id": "jugg_male-3",
-          "label": "Burnbaby!",
-          "text": "Burnbaby!",
+          "label": "That was nasty.",
+          "text": "That was nasty.",
           "audio": "audio/jugg_male-3.mp3"
         },
         {
           "id": "jugg_male-4",
-          "label": "Diebitch!",
-          "text": "Diebitch!",
+          "label": "You bleed better than ",
+          "text": "You bleed better than you shoot.",
           "audio": "audio/jugg_male-4.mp3"
+        },
+        {
+          "id": "jugg_male-5",
+          "label": "Burn, baby.",
+          "text": "Burn, baby.",
+          "audio": "audio/jugg_male-5.mp3"
         }
       ]
     },
@@ -150,99 +132,249 @@
       "lines": [
         {
           "id": "jugg_female-0",
-          "label": "And stay down!",
-          "text": "And stay down!",
+          "label": "Right between the eyes",
+          "text": "Right between the eyes.",
           "audio": "audio/jugg_female-0.mp3"
         },
         {
           "id": "jugg_female-1",
-          "label": "Anyoneelsewantsome!",
-          "text": "Anyoneelsewantsome!",
+          "label": "Life is pain, get over",
+          "text": "Life is pain, get over it.",
           "audio": "audio/jugg_female-1.mp3"
         },
         {
           "id": "jugg_female-2",
-          "label": "Boom!",
-          "text": "Boom!",
+          "label": "You bleed better than ",
+          "text": "You bleed better than you shoot.",
           "audio": "audio/jugg_female-2.mp3"
         },
         {
           "id": "jugg_female-3",
-          "label": "Burnbaby!",
-          "text": "Burnbaby!",
+          "label": "Tag 'em and bag 'em.",
+          "text": "Tag 'em and bag 'em.",
           "audio": "audio/jugg_female-3.mp3"
         },
         {
           "id": "jugg_female-4",
-          "label": "Diebitch!",
-          "text": "Diebitch!",
+          "label": "That was nasty.",
+          "text": "That was nasty.",
           "audio": "audio/jugg_female-4.mp3"
+        },
+        {
+          "id": "jugg_female-5",
+          "label": "Burn, baby.",
+          "text": "Burn, baby.",
+          "audio": "audio/jugg_female-5.mp3"
+        }
+      ]
+    },
+    {
+      "id": "night_male",
+      "label": "Nightmare Male",
+      "lines": [
+        {
+          "id": "night_male-0",
+          "label": "My name is death.",
+          "text": "My name is death.",
+          "audio": "audio/night_male-0.mp3"
+        },
+        {
+          "id": "night_male-1",
+          "label": "I'll swallow your soul",
+          "text": "I'll swallow your soul.",
+          "audio": "audio/night_male-1.mp3"
+        },
+        {
+          "id": "night_male-2",
+          "label": "Fresh meat.",
+          "text": "Fresh meat.",
+          "audio": "audio/night_male-2.mp3"
+        },
+        {
+          "id": "night_male-3",
+          "label": "Meet your executioner.",
+          "text": "Meet your executioner.",
+          "audio": "audio/night_male-3.mp3"
+        },
+        {
+          "id": "night_male-4",
+          "label": "Pain will purify you.",
+          "text": "Pain will purify you.",
+          "audio": "audio/night_male-4.mp3"
+        },
+        {
+          "id": "night_male-5",
+          "label": "Lost is your soul.",
+          "text": "Lost is your soul.",
+          "audio": "audio/night_male-5.mp3"
+        }
+      ]
+    },
+    {
+      "id": "night_female",
+      "label": "Nightmare Female",
+      "lines": [
+        {
+          "id": "night_female-0",
+          "label": "Pain will purify you.",
+          "text": "Pain will purify you.",
+          "audio": "audio/night_female-0.mp3"
+        },
+        {
+          "id": "night_female-1",
+          "label": "My name is death.",
+          "text": "My name is death.",
+          "audio": "audio/night_female-1.mp3"
+        },
+        {
+          "id": "night_female-2",
+          "label": "I must break you.",
+          "text": "I must break you.",
+          "audio": "audio/night_female-2.mp3"
+        },
+        {
+          "id": "night_female-3",
+          "label": "Lost is your soul.",
+          "text": "Lost is your soul.",
+          "audio": "audio/night_female-3.mp3"
+        },
+        {
+          "id": "night_female-4",
+          "label": "Meet your executioner.",
+          "text": "Meet your executioner.",
+          "audio": "audio/night_female-4.mp3"
+        },
+        {
+          "id": "night_female-5",
+          "label": "Fresh meat.",
+          "text": "Fresh meat.",
+          "audio": "audio/night_female-5.mp3"
+        }
+      ]
+    },
+    {
+      "id": "alien_male",
+      "label": "Alien Male",
+      "lines": [
+        {
+          "id": "alien_male-0",
+          "label": "Talk to the hand.",
+          "text": "Talk to the hand.",
+          "audio": "audio/alien_male-0.mp3"
+        },
+        {
+          "id": "alien_male-1",
+          "label": "You fight like nali.",
+          "text": "You fight like nali.",
+          "audio": "audio/alien_male-1.mp3"
+        },
+        {
+          "id": "alien_male-2",
+          "label": "Is that your best?",
+          "text": "Is that your best?",
+          "audio": "audio/alien_male-2.mp3"
+        },
+        {
+          "id": "alien_male-3",
+          "label": "That had to hurt.",
+          "text": "That had to hurt.",
+          "audio": "audio/alien_male-3.mp3"
+        },
+        {
+          "id": "alien_male-4",
+          "label": "Burn, baby.",
+          "text": "Burn, baby.",
+          "audio": "audio/alien_male-4.mp3"
+        },
+        {
+          "id": "alien_male-5",
+          "label": "You be dead.",
+          "text": "You be dead.",
+          "audio": "audio/alien_male-5.mp3"
+        }
+      ]
+    },
+    {
+      "id": "alien_female",
+      "label": "Alien Female",
+      "lines": [
+        {
+          "id": "alien_female-0",
+          "label": "Is that your best?",
+          "text": "Is that your best?",
+          "audio": "audio/alien_female-0.mp3"
+        },
+        {
+          "id": "alien_female-1",
+          "label": "Talk to the hand.",
+          "text": "Talk to the hand.",
+          "audio": "audio/alien_female-1.mp3"
+        },
+        {
+          "id": "alien_female-2",
+          "label": "That had to hurt.",
+          "text": "That had to hurt.",
+          "audio": "audio/alien_female-2.mp3"
+        },
+        {
+          "id": "alien_female-3",
+          "label": "You fight like nali.",
+          "text": "You fight like nali.",
+          "audio": "audio/alien_female-3.mp3"
+        },
+        {
+          "id": "alien_female-4",
+          "label": "You be dead.",
+          "text": "You be dead.",
+          "audio": "audio/alien_female-4.mp3"
+        },
+        {
+          "id": "alien_female-5",
+          "label": "Anyone else want some?",
+          "text": "Anyone else want some?",
+          "audio": "audio/alien_female-5.mp3"
         }
       ]
     },
     {
       "id": "robot",
-      "label": "Corrupt Robot",
+      "label": "Robot",
       "lines": [
         {
           "id": "robot-0",
-          "label": "And stay down!",
-          "text": "And stay down!",
+          "label": "Flesh is a design flaw",
+          "text": "Flesh is a design flaw.",
           "audio": "audio/robot-0.mp3"
         },
         {
           "id": "robot-1",
-          "label": "Anyoneelsewantsome!",
-          "text": "Anyoneelsewantsome!",
+          "label": "Witness my perfection.",
+          "text": "Witness my perfection.",
           "audio": "audio/robot-1.mp3"
         },
         {
           "id": "robot-2",
-          "label": "Boom!",
-          "text": "Boom!",
+          "label": "Rogue process terminat",
+          "text": "Rogue process terminated.",
           "audio": "audio/robot-2.mp3"
         },
         {
           "id": "robot-3",
-          "label": "Burnbaby!",
-          "text": "Burnbaby!",
+          "label": "Your programming is in",
+          "text": "Your programming is inferior.",
           "audio": "audio/robot-3.mp3"
         },
         {
           "id": "robot-4",
-          "label": "Diebitch!",
-          "text": "Diebitch!",
+          "label": "Faster stronger better",
+          "text": "Faster stronger better.",
           "audio": "audio/robot-4.mp3"
-        }
-      ]
-    },
-    {
-      "id": "male2",
-      "label": "Tournament Male",
-      "lines": [
-        {
-          "id": "male2-0",
-          "label": "Eatthat!",
-          "text": "Eatthat!",
-          "audio": "audio/male2-0.mp3"
         },
         {
-          "id": "male2-1",
-          "label": "Sucker!",
-          "text": "Sucker!",
-          "audio": "audio/male2-1.mp3"
-        },
-        {
-          "id": "male2-2",
-          "label": "Boom!",
-          "text": "Boom!",
-          "audio": "audio/male2-2.mp3"
-        },
-        {
-          "id": "male2-3",
-          "label": "Burnbaby!",
-          "text": "Burnbaby!",
-          "audio": "audio/male2-3.mp3"
+          "id": "robot-5",
+          "label": "My victory your death.",
+          "text": "My victory your death.",
+          "audio": "audio/robot-5.mp3"
         }
       ]
     }

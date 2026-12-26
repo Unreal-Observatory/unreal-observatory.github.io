@@ -55,6 +55,34 @@ for (const b of read('bots/data/hub-index.json').bots.filter((x) => x.era === 'u
 read('sounds/data/hub-index.json').announcerShowdown.forEach((r) => Object.values(r.clips).forEach((f) => need(join('sounds', f))));
 ok(!missing.length, `${missing.length} files are missing: ${missing.slice(0, 5).join(', ')}`);
 
+/* ---------- Characters: the overview agrees with the games, and every cross reference is real ---------- */
+const hub = read('bots/data/hub-index.json'), returning = read('bots/data/returning.json');
+const cast = new Map(ERAS.flatMap(({ id }) => read(`bots/${id}/data/bots.json`).bots.map((b) => [`${id}/${b.id}`, b])));
+ok(hub.bots.length === cast.size && hub.totals.bots === cast.size, `the overview lists ${hub.bots.length} of ${cast.size} characters`);
+for (const h of hub.bots) {
+  const b = cast.get(`${h.era}/${h.id}`);
+  ok(b && b.name === h.name && b.team === h.team && b.bio.startsWith(h.bio), `${h.era}/${h.id} differs from its game's data`);
+}
+for (const [k, b] of cast) {
+  ok(b.bio && !/extracted from|Official Unreal|Official UT/.test(b.bio) && Array.isArray(b.specs), `${k} has no proper text`);
+  for (const f of [b.meshFile, ...(b.parts || []).map((p) => p.meshFile)].filter(Boolean)) ok(has(`bots/${k.split('/')[0]}/${f}`), `${k}: ${f} is missing`);
+}
+const known = (k) => ok(cast.has(k), `cross reference to ${k}, which does not exist`);
+const inGroup = new Map();
+returning.same.forEach((g, i) => {
+  g.forEach((k) => { known(k); ok(!inGroup.has(k), `${k} is in two groups`); inGroup.set(k, i); });
+  ok(g.length > 1 && new Set(g.map((k) => k.split('/')[0])).size === g.length, `${g} is not one character per game`);
+});
+returning.name.forEach(([a, b]) => { known(a); known(b); ok(!inGroup.has(a) || inGroup.get(a) !== inGroup.get(b), `${a} and ${b} are both the same and not the same`); });
+/* Two characters of the same name are either the same or marked as different, never left open. */
+const plain = (k) => cast.get(k).name.toLowerCase().replace(/[^a-z0-9]/g, ''), names = Map.groupBy(cast.keys(), plain), root = (k) => inGroup.get(k) ?? k;
+const apart = new Set(returning.name.flatMap(([a, b]) => [`${root(a)}|${root(b)}`, `${root(b)}|${root(a)}`]));
+for (const l of names.values()) for (const a of l) for (const b of l) if (a.split('/')[0] < b.split('/')[0]) ok(root(a) === root(b) || apart.has(`${root(a)}|${root(b)}`), `nobody decided if ${a} and ${b} are the same`);
+for (const l of read('bots/data/legends.json').legends) {
+  const g = l.appearances.map((a) => `${a.era}/${a.id}`);
+  ok(returning.same.some((s) => s.join() === g.join()), `${l.name} on the home page is not a returning character`);
+}
+
 /* ---------- Pages ---------- */
 const { server, url } = await serve();
 const chrome = await browser();
@@ -158,6 +186,8 @@ for (const { id } of ERAS) {
 const link = (address, js, what) => job(`link ${address}`, address, DESK, async (p, check) => check(await p.run(until(js)), what));
 const atTop = (s) => `(()=>{const r=document.querySelector('${s}')?.getBoundingClientRect();return r&&r.height>50&&Math.abs(r.top)<400})()`;
 link('/bots/#bot=boss-boss-xan', `location.pathname==='/bots/ut99/'&&document.querySelector('.view').dataset.shown==='boss-boss-xan'`, 'does not open Xan');
+link('/bots/ut4/#bot=ironguard-lauren', `document.querySelectorAll('.kin a').length===4&&/stand-in/.test(document.querySelector('.note').textContent)`, 'does not link the other four Laurens');
+link('/bots/ut3/#bot=othello', `/different character/.test(document.querySelector('.kin').textContent)`, 'does not say that this is another Othello');
 link('/bots/ut3/#bot=reaper', `document.querySelector('.view').dataset.shown==='reaper'`, 'does not open Reaper');
 for (const h of ['mind-replay', 'brain-lab', 'yearbook', 'versus', 'ledger']) link(`/bots/#${h}`, atTop(`#${h}`), 'does not jump to its section');
 link('/bots/#search', `document.activeElement.matches('input[type=search]')`, 'search is not ready to type');
@@ -181,7 +211,7 @@ job('search', '/', DESK, async (p, check) => {
 });
 job('wall', '/bots/', DESK, async (p, check) => {
   const n = await p.run(`(()=>{const i=document.querySelector('#search input');i.value='malcolm';i.dispatchEvent(new Event('input',{bubbles:true}));return [document.querySelectorAll('.wall .tile').length,document.querySelectorAll('.wall .tile:not([hidden])').length]})()`);
-  check(n[0] === 387 && n[1] > 1 && n[1] < 10, `filter shows ${n}`);
+  check(n[0] === hub.bots.length && n[1] > 1 && n[1] < 10, `filter shows ${n}`);
   const squad = await p.run(`(()=>{const v=document.querySelector('.squad-verdict')?.textContent;document.querySelector('[data-preset="random"]').click();return v&&document.querySelectorAll('.squad-slot').length===8})()`);
   check(squad, '4v4 squad builder missing or broken');
 });

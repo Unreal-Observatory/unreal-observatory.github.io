@@ -17,8 +17,8 @@ const CAST = {
 const SHOW_GUNS = [['unreal', 'asmd'], ['ut99', 'shock-rifle'], ['ut2003', 'lightning-gun'], ['ut2004', 'flak-cannon'], ['ut3', 'redeemer'], ['ut4', 'flak-cannon']];
 
 export default async function home(root, { signal, colour, attach }) {
-  const [table, wtable, hub, armory, sounds, legends] = await Promise.all([
-    skins(), weaponSkins(), json('/bots/data/hub-index.json'), json('/weapons/data/armory.json'), json('/sounds/data/hub-index.json'), json('/bots/data/legends.json'),
+  const [table, wtable, hub, armory, sounds, legends, back] = await Promise.all([
+    skins(), weaponSkins(), json('/bots/data/hub-index.json'), json('/weapons/data/armory.json'), json('/sounds/data/hub-index.json'), json('/bots/data/legends.json'), json('/bots/data/returning.json'),
   ]);
   colour(backdrop('ut2003', 'dark'));
   const bots = new Map(hub.bots.map((b) => [`${b.era}/${b.id}`, b]));
@@ -57,7 +57,7 @@ export default async function home(root, { signal, colour, attach }) {
     </section>
     <section class="returning" id="returning">
       <h2>They came back</h2>
-      <p>Twelve characters who appear in more than one game. Pick one to see the years go by.</p>
+      <p>${back.same.length} characters appear in more than one game. Pick one of these ${legends.legends.length} to see the years go by. Every character page links to its other appearances.</p>
       <div class="names">${legends.legends.map((l, i) => `<button data-l="${i}">${esc(l.name)}</button>`).join('')}</div>
       <div class="line-up"></div>
     </section>
@@ -73,10 +73,10 @@ export default async function home(root, { signal, colour, attach }) {
     line.innerHTML = l.appearances.map((a) => {
       const e = ERAS.find((x) => x.id === a.era);
       return `<a class="tile" href="${botUrl(a.era, a.id)}" style="${paperStyle(backdrop(a.era, autoTone(table, a.era, a.id)))}"><img src="${figure(a.era, a.id)}" width="300" height="400" alt="">
-        <span>${esc(splitName(a.name)[0])}<small>${e.name}, ${e.year}</small></span></a>`;
+        <span>${esc(splitName(bots.get(`${a.era}/${a.id}`).name)[0])}<small>${e.name}, ${e.year}</small></span></a>`;
     }).join('');
   };
-  legend(1);
+  legend(0);
   root.addEventListener('click', (e) => {
     const l = e.target.closest('[data-l]'), t = e.target.closest('.strip');
     if (l) legend(Number(l.dataset.l));

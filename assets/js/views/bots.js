@@ -1,7 +1,7 @@
 /* /bots/<game>/: the studio, the game's line-up, and how its bots think. */
 import { Stage, MODES } from '../stage.js';
 import { era as eraOf, css } from '../paper.js';
-import { $, $$, esc, json, at, store, skins, studioPaper, figure, tile, splitName, eraNav, ICON, line, pick } from '../ui.js';
+import { $, $$, esc, json, at, store, skins, studioPaper, figure, botUrl, tile, splitName, eraNav, ICON, line, pick } from '../ui.js';
 import { clip } from '../player.js';
 import { versus } from './versus.js';
 import { minds, replay, roster99 } from './minds.js';
@@ -15,8 +15,17 @@ const tidy = (s) => { const t = String(s).toLowerCase(); return t[0].toUpperCase
 
 export default async function bots(root, { era, signal, colour, hash: firstHash, attach }) {
   const e = eraOf(era), base = `/bots/${era}/`;
-  const [table, data, hub, arms] = await Promise.all([skins(), json(`${base}data/bots.json`), json('/bots/data/hub-index.json'), json(`${base}data/weapons.json`)]);
+  const [table, data, hub, arms, back] = await Promise.all([skins(), json(`${base}data/bots.json`), json('/bots/data/hub-index.json'), json(`${base}data/weapons.json`), json('/bots/data/returning.json')]);
   const list = data.bots, byId = new Map(list.map((b) => [b.id, b]));
+  // The same character in the other games, and characters that only share the name.
+  const everyone = new Map(hub.bots.map((b) => [`${b.era}/${b.id}`, b]));
+  const links = (keys) => keys.map((k) => { const b = everyone.get(k); return `<a href="${botUrl(b.era, b.id)}">${esc(splitName(b.name)[0])} (${eraOf(b.era).name})</a>`; }).join(', ');
+  const relatives = (id) => {
+    const group = (k) => back.same.find((g) => g.includes(k)) || [k], mine = group(`${era}/${id}`);
+    const same = mine.filter((k) => k !== `${era}/${id}`);
+    const other = back.name.flatMap(([a, b]) => (mine.includes(a) ? group(b) : mine.includes(b) ? group(a) : []));
+    return `${same.length ? `<p class="kin">Also in other games: ${links(same)}</p>` : ''}${other.length ? `<p class="kin">Same name, different character: ${links(other)}</p>` : ''}`;
+  };
   const extra = new Map(hub.bots.filter((b) => b.era === era).map((b) => [b.id, b]));
   const wanted = (h) => {
     const raw = decodeURIComponent(h || '');
@@ -139,12 +148,13 @@ export default async function bots(root, { era, signal, colour, hash: firstHash,
     h.textContent = name;
     h.style.setProperty('--n', Math.max(4, name.length));
     document.title = `${name}, ${e.name} | Unreal Observatory`;
-    const facts = bot.specs || [['Skin', `${bot.skin} / ${bot.face}`], ...(bot.ai ? [['Fights with', bot.ai.favWeapon], ['Accuracy', Number(bot.ai.accuracy).toFixed(2)], ['Combat style', Number(bot.ai.combatStyle).toFixed(2)]] : [])];
-    const told = facts.filter(([k, v]) => !(/^faction/i.test(k) && String(v).includes(bot.team))).slice(0, 4);
+    const told = bot.specs.filter(([k, v]) => !(/^faction/i.test(k) && String(v).includes(bot.team))).slice(0, 4);
     const s = extra.get(bot.id)?.stats || {}, axes = bot.radar ? data.radarAxes.map((a, i) => [a, bot.radar[i]]) : [['Accuracy', s.accuracy], ['Aggression', s.aggression], ['Tactics', s.tactics], ['Movement', s.mobility], ['Awareness', s.awareness]];
     $('.who', root).innerHTML = `<p class="team">${esc(more ? `${more}, ${bot.team}` : bot.team)}</p>
       <button class="say" hidden>${ICON.play}<q></q></button>
       ${bot.bio ? `<p class="bio">${esc(bot.bio.replace(/ — /g, ', '))}</p>` : ''}
+      ${bot.note ? `<p class="note">${esc(bot.note)}</p>` : ''}
+      ${relatives(bot.id)}
       <div class="traits">${axes.map(([l, v]) => `<div><span>${esc(l)}</span><i style="--v:${Math.round((v || 0) * 100)}%"></i></div>`).join('')}</div>
       <dl>${told.map(([k, v]) => `<div><dt>${esc(tidy(k))}</dt><dd>${esc(String(v).replace('Adaptive (All)', 'Any weapon'))}</dd></div>`).join('')}</dl>`;
     $$('.film a', root).forEach((a) => {

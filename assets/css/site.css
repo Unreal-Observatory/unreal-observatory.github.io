@@ -200,6 +200,9 @@ i[style*='--v'] { display: block; height: .5rem; background: linear-gradient(var
 .say q { quotes: '“' '”'; border-bottom: 2px solid color-mix(in oklab, var(--ink) 40%, transparent); }
 .say:hover q, .say.on q { border-color: var(--ink); }
 .bio { font-size: .97rem; line-height: 1.5; max-height: 7.6em; overflow: auto; color: var(--ink); }
+.note, .kin { font-size: .92rem; line-height: 1.45; color: var(--soft); }
+.who .note, .who .kin { margin-top: .5rem; }
+.kin a { color: var(--ink); }
 .traits { display: grid; gap: .15rem; margin: .8rem 0; font-size: .92rem; }
 .traits div { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: .8rem; }
 .who dl { margin: 0; display: grid; gap: .2rem; font-size: .92rem; }

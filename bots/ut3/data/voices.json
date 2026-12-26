@@ -1,242 +1,254 @@
 {
   "packs": [
     {
-      "id": "reaper",
-      "label": "Reaper (Ronin)",
+      "id": "default_m",
+      "label": "Default Male",
       "lines": [
         {
-          "id": "reaper-0",
-          "label": "And Stay Down!",
-          "text": "And Stay Down!",
-          "audio": "audio/reaper-0.mp3"
+          "id": "default_m-0",
+          "label": "And stay down.",
+          "text": "And stay down.",
+          "audio": "audio/default_m-0.mp3"
         },
         {
-          "id": "reaper-1",
-          "label": "Anyone Out There!",
-          "text": "Anyone Out There!",
-          "audio": "audio/reaper-1.mp3"
+          "id": "default_m-1",
+          "label": "Welcome to basic train",
+          "text": "Welcome to basic training.",
+          "audio": "audio/default_m-1.mp3"
         },
         {
-          "id": "reaper-2",
-          "label": "APast Wrong Righted!",
-          "text": "APast Wrong Righted!",
-          "audio": "audio/reaper-2.mp3"
+          "id": "default_m-2",
+          "label": "Death warrant enforced",
+          "text": "Death warrant enforced.",
+          "audio": "audio/default_m-2.mp3"
         },
         {
-          "id": "reaper-3",
-          "label": "Bio Hazard!",
-          "text": "Bio Hazard!",
-          "audio": "audio/reaper-3.mp3"
-        }
-      ]
-    },
-    {
-      "id": "malcolm",
-      "label": "Malcolm (Champion)",
-      "lines": [
-        {
-          "id": "malcolm-0",
-          "label": "MALCOLM BETRAYAL 01!",
-          "text": "MALCOLM BETRAYAL 01!",
-          "audio": "audio/malcolm-0.mp3"
+          "id": "default_m-3",
+          "label": "Who wants some?",
+          "text": "Who wants some?",
+          "audio": "audio/default_m-3.mp3"
         },
         {
-          "id": "malcolm-1",
-          "label": "MALCOLM BETRAYAL 02!",
-          "text": "MALCOLM BETRAYAL 02!",
-          "audio": "audio/malcolm-1.mp3"
+          "id": "default_m-4",
+          "label": "I'm on fire.",
+          "text": "I'm on fire.",
+          "audio": "audio/default_m-4.mp3"
         },
         {
-          "id": "malcolm-2",
-          "label": "MALCOLM BETRAYAL 03!",
-          "text": "MALCOLM BETRAYAL 03!",
-          "audio": "audio/malcolm-2.mp3"
-        },
-        {
-          "id": "malcolm-3",
-          "label": "MALCOLM BRIEFING 01!",
-          "text": "MALCOLM BRIEFING 01!",
-          "audio": "audio/malcolm-3.mp3"
-        }
-      ]
-    },
-    {
-      "id": "lauren",
-      "label": "Lauren (Iron Guard)",
-      "lines": [
-        {
-          "id": "lauren-0",
-          "label": "And Stay Down!",
-          "text": "And Stay Down!",
-          "audio": "audio/lauren-0.mp3"
-        },
-        {
-          "id": "lauren-1",
-          "label": "ANew Low!",
-          "text": "ANew Low!",
-          "audio": "audio/lauren-1.mp3"
-        },
-        {
-          "id": "lauren-2",
-          "label": "Are You Even Trying!",
-          "text": "Are You Even Trying!",
-          "audio": "audio/lauren-2.mp3"
-        },
-        {
-          "id": "lauren-3",
-          "label": "Are You Kidding Me!",
-          "text": "Are You Kidding Me!",
-          "audio": "audio/lauren-3.mp3"
-        }
-      ]
-    },
-    {
-      "id": "bishop",
-      "label": "Bishop (Ronin)",
-      "lines": [
-        {
-          "id": "bishop-0",
-          "label": "ABrief Moment Of Silen",
-          "text": "ABrief Moment Of Silence!",
-          "audio": "audio/bishop-0.mp3"
-        },
-        {
-          "id": "bishop-1",
-          "label": "Absolution For The Sou",
-          "text": "Absolution For The Souls Of The Wretched!",
-          "audio": "audio/bishop-1.mp3"
-        },
-        {
-          "id": "bishop-2",
-          "label": "AMartyr For My Cause!",
-          "text": "AMartyr For My Cause!",
-          "audio": "audio/bishop-2.mp3"
-        },
-        {
-          "id": "bishop-3",
-          "label": "And He Taketh Away!",
-          "text": "And He Taketh Away!",
-          "audio": "audio/bishop-3.mp3"
+          "id": "default_m-5",
+          "label": "Try that again.",
+          "text": "Try that again.",
+          "audio": "audio/default_m-5.mp3"
         }
       ]
     },
     {
       "id": "jester",
-      "label": "Jester (Ronin)",
+      "label": "Jester",
       "lines": [
         {
           "id": "jester-0",
-          "label": "And Another Thank You ",
-          "text": "And Another Thank You Very Much!",
+          "label": "That's one more for th",
+          "text": "That's one more for the girl.",
           "audio": "audio/jester-0.mp3"
         },
         {
           "id": "jester-1",
-          "label": "And ILook Good Doing I",
-          "text": "And ILook Good Doing It Too!",
+          "label": "And I look good doing ",
+          "text": "And I look good doing it, too.",
           "audio": "audio/jester-1.mp3"
         },
         {
           "id": "jester-2",
-          "label": "And Stay Down!",
-          "text": "And Stay Down!",
+          "label": "Is that your best?",
+          "text": "Is that your best?",
           "audio": "audio/jester-2.mp3"
         },
         {
           "id": "jester-3",
-          "label": "Anyone Out There!",
-          "text": "Anyone Out There!",
+          "label": "That's one for the cam",
+          "text": "That's one for the cameras.",
           "audio": "audio/jester-3.mp3"
+        },
+        {
+          "id": "jester-4",
+          "label": "Better luck next time.",
+          "text": "Better luck next time.",
+          "audio": "audio/jester-4.mp3"
+        },
+        {
+          "id": "jester-5",
+          "label": "Beaten by a girl.",
+          "text": "Beaten by a girl.",
+          "audio": "audio/jester-5.mp3"
+        }
+      ]
+    },
+    {
+      "id": "lauren",
+      "label": "Lauren",
+      "lines": [
+        {
+          "id": "lauren-0",
+          "label": "You can't handle a rea",
+          "text": "You can't handle a real woman.",
+          "audio": "audio/lauren-0.mp3"
+        },
+        {
+          "id": "lauren-1",
+          "label": "Still not as good as m",
+          "text": "Still not as good as me.",
+          "audio": "audio/lauren-1.mp3"
+        },
+        {
+          "id": "lauren-2",
+          "label": "I'm sorry, did I break",
+          "text": "I'm sorry, did I break your concentration?",
+          "audio": "audio/lauren-2.mp3"
+        },
+        {
+          "id": "lauren-3",
+          "label": "Try turning the safety",
+          "text": "Try turning the safety off.",
+          "audio": "audio/lauren-3.mp3"
+        },
+        {
+          "id": "lauren-4",
+          "label": "You bleed better than ",
+          "text": "You bleed better than you shoot.",
+          "audio": "audio/lauren-4.mp3"
+        },
+        {
+          "id": "lauren-5",
+          "label": "Are you even trying?",
+          "text": "Are you even trying?",
+          "audio": "audio/lauren-5.mp3"
+        }
+      ]
+    },
+    {
+      "id": "reaper",
+      "label": "Reaper",
+      "lines": [
+        {
+          "id": "reaper-0",
+          "label": "Never saw it coming.",
+          "text": "Never saw it coming.",
+          "audio": "audio/reaper-0.mp3"
+        },
+        {
+          "id": "reaper-1",
+          "label": "For the fallen.",
+          "text": "For the fallen.",
+          "audio": "audio/reaper-1.mp3"
+        },
+        {
+          "id": "reaper-2",
+          "label": "Do not push me.",
+          "text": "Do not push me.",
+          "audio": "audio/reaper-2.mp3"
+        },
+        {
+          "id": "reaper-3",
+          "label": "There's more where tha",
+          "text": "There's more where that came from.",
+          "audio": "audio/reaper-3.mp3"
+        },
+        {
+          "id": "reaper-4",
+          "label": "Out of my way.",
+          "text": "Out of my way.",
+          "audio": "audio/reaper-4.mp3"
+        },
+        {
+          "id": "reaper-5",
+          "label": "Bringing it home.",
+          "text": "Bringing it home.",
+          "audio": "audio/reaper-5.mp3"
         }
       ]
     },
     {
       "id": "othello",
-      "label": "Othello (Ronin)",
+      "label": "Othello",
       "lines": [
         {
           "id": "othello-0",
-          "label": "And Stay Down!",
-          "text": "And Stay Down!",
+          "label": "Now that's what I'm ta",
+          "text": "Now that's what I'm talking 'bout.",
           "audio": "audio/othello-0.mp3"
         },
         {
           "id": "othello-1",
-          "label": "Aww Yeah!",
-          "text": "Aww Yeah!",
+          "label": "Man, I could do this a",
+          "text": "Man, I could do this all day.",
           "audio": "audio/othello-1.mp3"
         },
         {
           "id": "othello-2",
-          "label": "Bam!",
-          "text": "Bam!",
+          "label": "That just ain't right.",
+          "text": "That just ain't right.",
           "audio": "audio/othello-2.mp3"
         },
         {
           "id": "othello-3",
-          "label": "Beat Down!",
-          "text": "Beat Down!",
+          "label": "You want some of me?",
+          "text": "You want some of me?",
           "audio": "audio/othello-3.mp3"
+        },
+        {
+          "id": "othello-4",
+          "label": "Stand up and fight.",
+          "text": "Stand up and fight.",
+          "audio": "audio/othello-4.mp3"
+        },
+        {
+          "id": "othello-5",
+          "label": "Beat down.",
+          "text": "Beat down.",
+          "audio": "audio/othello-5.mp3"
         }
       ]
     },
     {
-      "id": "ig_male",
-      "label": "Iron Guard Male",
+      "id": "bishop",
+      "label": "Bishop",
       "lines": [
         {
-          "id": "ig_male-0",
-          "label": "And Stay Down!",
-          "text": "And Stay Down!",
-          "audio": "audio/ig_male-0.mp3"
+          "id": "bishop-0",
+          "label": "He guides my hand.",
+          "text": "He guides my hand.",
+          "audio": "audio/bishop-0.mp3"
         },
         {
-          "id": "ig_male-1",
-          "label": "Bad News!",
-          "text": "Bad News!",
-          "audio": "audio/ig_male-1.mp3"
+          "id": "bishop-1",
+          "label": "And He taketh away.",
+          "text": "And He taketh away.",
+          "audio": "audio/bishop-1.mp3"
         },
         {
-          "id": "ig_male-2",
-          "label": "Biohazard!",
-          "text": "Biohazard!",
-          "audio": "audio/ig_male-2.mp3"
+          "id": "bishop-2",
+          "label": "Meet your maker.",
+          "text": "Meet your maker.",
+          "audio": "audio/bishop-2.mp3"
         },
         {
-          "id": "ig_male-3",
-          "label": "Damn Im Good!",
-          "text": "Damn Im Good!",
-          "audio": "audio/ig_male-3.mp3"
-        }
-      ]
-    },
-    {
-      "id": "ig_female",
-      "label": "Iron Guard Female",
-      "lines": [
-        {
-          "id": "ig_female-0",
-          "label": "A Effort IGFemale Deat",
-          "text": "A Effort IGFemale Death01!",
-          "audio": "audio/ig_female-0.mp3"
+          "id": "bishop-3",
+          "label": "His justice is swift.",
+          "text": "His justice is swift.",
+          "audio": "audio/bishop-3.mp3"
         },
         {
-          "id": "ig_female-1",
-          "label": "A Effort IGFemale Deat",
-          "text": "A Effort IGFemale Death02!",
-          "audio": "audio/ig_female-1.mp3"
+          "id": "bishop-4",
+          "label": "I am but an instrument",
+          "text": "I am but an instrument of death.",
+          "audio": "audio/bishop-4.mp3"
         },
         {
-          "id": "ig_female-2",
-          "label": "A Effort IGFemale Deat",
-          "text": "A Effort IGFemale Death03!",
-          "audio": "audio/ig_female-2.mp3"
-        },
-        {
-          "id": "ig_female-3",
-          "label": "A Effort IGFemale Deat",
-          "text": "A Effort IGFemale Death Insant01!",
-          "audio": "audio/ig_female-3.mp3"
+          "id": "bishop-5",
+          "label": "There is no mercy for ",
+          "text": "There is no mercy for your kind.",
+          "audio": "audio/bishop-5.mp3"
         }
       ]
     },
@@ -246,147 +258,165 @@
       "lines": [
         {
           "id": "necris_m-0",
-          "label": "Acknowledged!",
-          "text": "Acknowledged!",
+          "label": "I am the death bringer",
+          "text": "I am the death bringer.",
           "audio": "audio/necris_m-0.mp3"
         },
         {
           "id": "necris_m-1",
-          "label": "Affirmative!",
-          "text": "Affirmative!",
+          "label": "My blood is black.",
+          "text": "My blood is black.",
           "audio": "audio/necris_m-1.mp3"
         },
         {
           "id": "necris_m-2",
-          "label": "Area Secure!",
-          "text": "Area Secure!",
+          "label": "Welcome to my pain.",
+          "text": "Welcome to my pain.",
           "audio": "audio/necris_m-2.mp3"
         },
         {
           "id": "necris_m-3",
-          "label": "Enemy Flag Carrier!",
-          "text": "Enemy Flag Carrier!",
+          "label": "Life is weakness.",
+          "text": "Life is weakness.",
           "audio": "audio/necris_m-3.mp3"
+        },
+        {
+          "id": "necris_m-4",
+          "label": "Death sets you free.",
+          "text": "Death sets you free.",
+          "audio": "audio/necris_m-4.mp3"
+        },
+        {
+          "id": "necris_m-5",
+          "label": "Pain will purify you.",
+          "text": "Pain will purify you.",
+          "audio": "audio/necris_m-5.mp3"
         }
       ]
     },
     {
-      "id": "necris_f",
-      "label": "Necris Female",
+      "id": "akasha",
+      "label": "Akasha",
       "lines": [
         {
-          "id": "necris_f-0",
-          "label": "Bring Forth The Rain O",
-          "text": "Bring Forth The Rain Of Blood!",
-          "audio": "audio/necris_f-0.mp3"
+          "id": "akasha-0",
+          "label": "Your soul is mine.",
+          "text": "Your soul is mine.",
+          "audio": "audio/akasha-0.mp3"
         },
         {
-          "id": "necris_f-1",
-          "label": "IAm The Death Bringer!",
-          "text": "IAm The Death Bringer!",
-          "audio": "audio/necris_f-1.mp3"
+          "id": "akasha-1",
+          "label": "Darkness awaits.",
+          "text": "Darkness awaits.",
+          "audio": "audio/akasha-1.mp3"
         },
         {
-          "id": "necris_f-2",
-          "label": "IShall Burn The Flesh ",
-          "text": "IShall Burn The Flesh From Your Soul!",
-          "audio": "audio/necris_f-2.mp3"
+          "id": "akasha-2",
+          "label": "I am forever.",
+          "text": "I am forever.",
+          "audio": "audio/akasha-2.mp3"
         },
         {
-          "id": "necris_f-3",
-          "label": "Nice!",
-          "text": "Nice!",
-          "audio": "audio/necris_f-3.mp3"
+          "id": "akasha-3",
+          "label": "Let the darkness embra",
+          "text": "Let the darkness embrace you.",
+          "audio": "audio/akasha-3.mp3"
+        },
+        {
+          "id": "akasha-4",
+          "label": "My victory is inevitab",
+          "text": "My victory is inevitable.",
+          "audio": "audio/akasha-4.mp3"
+        },
+        {
+          "id": "akasha-5",
+          "label": "Nanoblack, sustain me.",
+          "text": "Nanoblack, sustain me.",
+          "audio": "audio/akasha-5.mp3"
         }
       ]
     },
     {
       "id": "krall",
-      "label": "Krall Warrior",
+      "label": "Krall",
       "lines": [
         {
           "id": "krall-0",
-          "label": "Angry Roar alt!",
-          "text": "Angry Roar alt!",
+          "label": "For tribe.",
+          "text": "For tribe.",
           "audio": "audio/krall-0.mp3"
         },
         {
           "id": "krall-1",
-          "label": "Bleed!",
-          "text": "Bleed!",
+          "label": "Hunter becomes prey.",
+          "text": "Hunter becomes prey.",
           "audio": "audio/krall-1.mp3"
         },
         {
           "id": "krall-2",
-          "label": "Die Enemy!",
-          "text": "Die Enemy!",
+          "label": "It fears us.",
+          "text": "It fears us.",
           "audio": "audio/krall-2.mp3"
         },
         {
           "id": "krall-3",
-          "label": "For Tribe!",
-          "text": "For Tribe!",
+          "label": "Smell burning meat, ma",
+          "text": "Smell burning meat, make hungry.",
           "audio": "audio/krall-3.mp3"
+        },
+        {
+          "id": "krall-4",
+          "label": "Fresh meat.",
+          "text": "Fresh meat.",
+          "audio": "audio/krall-4.mp3"
+        },
+        {
+          "id": "krall-5",
+          "label": "It has no escape.",
+          "text": "It has no escape.",
+          "audio": "audio/krall-5.mp3"
         }
       ]
     },
     {
-      "id": "corrupt_m",
-      "label": "Liandri Corrupt",
+      "id": "robot",
+      "label": "Liandri",
       "lines": [
         {
-          "id": "corrupt_m-0",
-          "label": "Accessing Life Paramet",
-          "text": "Accessing Life Parameters!",
-          "audio": "audio/corrupt_m-0.mp3"
+          "id": "robot-0",
+          "label": "The time for flesh has",
+          "text": "The time for flesh has ended.",
+          "audio": "audio/robot-0.mp3"
         },
         {
-          "id": "corrupt_m-1",
-          "label": "Attaching Screenshot!",
-          "text": "Attaching Screenshot!",
-          "audio": "audio/corrupt_m-1.mp3"
+          "id": "robot-1",
+          "label": "Blame the coders.",
+          "text": "Blame the coders.",
+          "audio": "audio/robot-1.mp3"
         },
         {
-          "id": "corrupt_m-2",
-          "label": "IAm Humanity Upgraded!",
-          "text": "IAm Humanity Upgraded!",
-          "audio": "audio/corrupt_m-2.mp3"
+          "id": "robot-2",
+          "label": "I am the alpha and ome",
+          "text": "I am the alpha and omega.",
+          "audio": "audio/robot-2.mp3"
         },
         {
-          "id": "corrupt_m-3",
-          "label": "Next Time Do Better!",
-          "text": "Next Time Do Better!",
-          "audio": "audio/corrupt_m-3.mp3"
-        }
-      ]
-    },
-    {
-      "id": "corrupt_e",
-      "label": "Corrupt Enigma",
-      "lines": [
-        {
-          "id": "corrupt_e-0",
-          "label": "All Vectors Projected ",
-          "text": "All Vectors Projected Successfully!",
-          "audio": "audio/corrupt_e-0.mp3"
+          "id": "robot-3",
+          "label": "Increment death count.",
+          "text": "Increment death count.",
+          "audio": "audio/robot-3.mp3"
         },
         {
-          "id": "corrupt_e-1",
-          "label": "Another Flawed Design!",
-          "text": "Another Flawed Design!",
-          "audio": "audio/corrupt_e-1.mp3"
+          "id": "robot-4",
+          "label": "Another flawed design.",
+          "text": "Another flawed design.",
+          "audio": "audio/robot-4.mp3"
         },
         {
-          "id": "corrupt_e-2",
-          "label": "Begin Search Routine!",
-          "text": "Begin Search Routine!",
-          "audio": "audio/corrupt_e-2.mp3"
-        },
-        {
-          "id": "corrupt_e-3",
-          "label": "Blame The Coders!",
-          "text": "Blame The Coders!",
-          "audio": "audio/corrupt_e-3.mp3"
+          "id": "robot-5",
+          "label": "End of line.",
+          "text": "End of line.",
+          "audio": "audio/robot-5.mp3"
         }
       ]
     }

@@ -1,146 +1,44 @@
 {
   "packs": [
     {
-      "id": "male01",
-      "label": "Thunder Crash Male",
-      "lines": [
-        {
-          "id": "male01-0",
-          "label": "Death01!",
-          "text": "Death01!",
-          "audio": "audio/male01-0.mp3"
-        },
-        {
-          "id": "male01-1",
-          "label": "Death02!",
-          "text": "Death02!",
-          "audio": "audio/male01-1.mp3"
-        },
-        {
-          "id": "male01-2",
-          "label": "Death03!",
-          "text": "Death03!",
-          "audio": "audio/male01-2.mp3"
-        }
-      ]
-    },
-    {
-      "id": "female01",
-      "label": "Female Contender",
-      "lines": [
-        {
-          "id": "female01-0",
-          "label": "Death01!",
-          "text": "Death01!",
-          "audio": "audio/female01-0.mp3"
-        },
-        {
-          "id": "female01-1",
-          "label": "Death02!",
-          "text": "Death02!",
-          "audio": "audio/female01-1.mp3"
-        },
-        {
-          "id": "female01-2",
-          "label": "Death04!",
-          "text": "Death04!",
-          "audio": "audio/female01-2.mp3"
-        }
-      ]
-    },
-    {
-      "id": "skaarj01",
-      "label": "Skaarj Warrior",
-      "lines": [
-        {
-          "id": "skaarj01-0",
-          "label": "Death01!",
-          "text": "Death01!",
-          "audio": "audio/skaarj01-0.mp3"
-        },
-        {
-          "id": "skaarj01-1",
-          "label": "Death02!",
-          "text": "Death02!",
-          "audio": "audio/skaarj01-1.mp3"
-        },
-        {
-          "id": "skaarj01-2",
-          "label": "Death03!",
-          "text": "Death03!",
-          "audio": "audio/skaarj01-2.mp3"
-        }
-      ]
-    },
-    {
-      "id": "robot",
-      "label": "Corrupt Robot",
-      "lines": [
-        {
-          "id": "robot-0",
-          "label": "Death03!",
-          "text": "Death03!",
-          "audio": "audio/robot-0.mp3"
-        },
-        {
-          "id": "robot-1",
-          "label": "Jump Double01!",
-          "text": "Jump Double01!",
-          "audio": "audio/robot-1.mp3"
-        },
-        {
-          "id": "robot-2",
-          "label": "Jump Double02!",
-          "text": "Jump Double02!",
-          "audio": "audio/robot-2.mp3"
-        },
-        {
-          "id": "robot-3",
-          "label": "Land01!",
-          "text": "Land01!",
-          "audio": "audio/robot-3.mp3"
-        },
-        {
-          "id": "robot-4",
-          "label": "Land Small03!",
-          "text": "Land Small03!",
-          "audio": "audio/robot-4.mp3"
-        }
-      ]
-    },
-    {
       "id": "necris_m",
       "label": "Necris Male",
       "lines": [
         {
           "id": "necris_m-0",
-          "label": "And stay down!",
-          "text": "And stay down!",
+          "label": "My name is death.",
+          "text": "My name is death.",
           "audio": "audio/necris_m-0.mp3"
         },
         {
           "id": "necris_m-1",
-          "label": "Boom!",
-          "text": "Boom!",
+          "label": "I'll swallow your soul",
+          "text": "I'll swallow your soul.",
           "audio": "audio/necris_m-1.mp3"
         },
         {
           "id": "necris_m-2",
-          "label": "Burnbaby!",
-          "text": "Burnbaby!",
+          "label": "Meet your executioner.",
+          "text": "Meet your executioner.",
           "audio": "audio/necris_m-2.mp3"
         },
         {
           "id": "necris_m-3",
-          "label": "Eatthat!",
-          "text": "Eatthat!",
+          "label": "Pain will purify you.",
+          "text": "Pain will purify you.",
           "audio": "audio/necris_m-3.mp3"
         },
         {
           "id": "necris_m-4",
-          "label": "Loser!",
-          "text": "Loser!",
+          "label": "Lost is your soul.",
+          "text": "Lost is your soul.",
           "audio": "audio/necris_m-4.mp3"
+        },
+        {
+          "id": "necris_m-5",
+          "label": "Fresh meat.",
+          "text": "Fresh meat.",
+          "audio": "audio/necris_m-5.mp3"
         }
       ]
     },
@@ -150,99 +48,81 @@
       "lines": [
         {
           "id": "necris_f-0",
-          "label": "And stay down!",
-          "text": "And stay down!",
+          "label": "Pain will purify you.",
+          "text": "Pain will purify you.",
           "audio": "audio/necris_f-0.mp3"
         },
         {
           "id": "necris_f-1",
-          "label": "Boom!",
-          "text": "Boom!",
+          "label": "My name is death.",
+          "text": "My name is death.",
           "audio": "audio/necris_f-1.mp3"
         },
         {
           "id": "necris_f-2",
-          "label": "Burnbaby!",
-          "text": "Burnbaby!",
+          "label": "Lost is your soul.",
+          "text": "Lost is your soul.",
           "audio": "audio/necris_f-2.mp3"
         },
         {
           "id": "necris_f-3",
-          "label": "Eatthat!",
-          "text": "Eatthat!",
+          "label": "I must break you!",
+          "text": "I must break you!",
           "audio": "audio/necris_f-3.mp3"
         },
         {
           "id": "necris_f-4",
-          "label": "Loser!",
-          "text": "Loser!",
+          "label": "Meet your executioner.",
+          "text": "Meet your executioner.",
           "audio": "audio/necris_f-4.mp3"
+        },
+        {
+          "id": "necris_f-5",
+          "label": "Is that your best?",
+          "text": "Is that your best?",
+          "audio": "audio/necris_f-5.mp3"
         }
       ]
     },
     {
-      "id": "merc_m",
-      "label": "Iron Guard Merc",
+      "id": "thundercrash",
+      "label": "Thunder Crash",
       "lines": [
         {
-          "id": "merc_m-0",
-          "label": "Boom!",
-          "text": "Boom!",
-          "audio": "audio/merc_m-0.mp3"
+          "id": "thundercrash-0",
+          "label": "Try turning the safety",
+          "text": "Try turning the safety off.",
+          "audio": "audio/thundercrash-0.mp3"
         },
         {
-          "id": "merc_m-1",
-          "label": "Burnbaby!",
-          "text": "Burnbaby!",
-          "audio": "audio/merc_m-1.mp3"
+          "id": "thundercrash-1",
+          "label": "Duck faster next time.",
+          "text": "Duck faster next time.",
+          "audio": "audio/thundercrash-1.mp3"
         },
         {
-          "id": "merc_m-2",
-          "label": "Eatthat!",
-          "text": "Eatthat!",
-          "audio": "audio/merc_m-2.mp3"
+          "id": "thundercrash-2",
+          "label": "Not even close.",
+          "text": "Not even close.",
+          "audio": "audio/thundercrash-2.mp3"
         },
         {
-          "id": "merc_m-3",
-          "label": "Loser!",
-          "text": "Loser!",
-          "audio": "audio/merc_m-3.mp3"
+          "id": "thundercrash-3",
+          "label": "Just hold still and I'",
+          "text": "Just hold still and I'll make it quick.",
+          "audio": "audio/thundercrash-3.mp3"
         },
         {
-          "id": "merc_m-4",
-          "label": "Myhouse!",
-          "text": "Myhouse!",
-          "audio": "audio/merc_m-4.mp3"
-        }
-      ]
-    },
-    {
-      "id": "jugg_m",
-      "label": "Heavy Juggernaut",
-      "lines": [
-        {
-          "id": "jugg_m-0",
-          "label": "Attack their base!",
-          "text": "Attack their base!",
-          "audio": "audio/jugg_m-0.mp3"
+          "id": "thundercrash-4",
+          "label": "You die too easily.",
+          "text": "You die too easily.",
+          "audio": "audio/thundercrash-4.mp3"
         },
         {
-          "id": "jugg_m-1",
-          "label": "Ive got your back!",
-          "text": "Ive got your back!",
-          "audio": "audio/jugg_m-1.mp3"
-        },
-        {
-          "id": "jugg_m-2",
-          "label": "Life is pain get over ",
-          "text": "Life is pain get over it!",
-          "audio": "audio/jugg_m-2.mp3"
-        },
-        {
-          "id": "jugg_m-3",
-          "label": "Under heavy attack!",
-          "text": "Under heavy attack!",
-          "audio": "audio/jugg_m-3.mp3"
+          "id": "thundercrash-5",
+          "label": "Step aside.",
+          "text": "Step aside.",
+          "audio": "audio/thundercrash-5.mp3"
         }
       ]
     }

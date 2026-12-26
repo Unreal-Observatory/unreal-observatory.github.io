@@ -1,134 +1,146 @@
 {
   "packs": [
     {
-      "id": "male",
-      "label": "Human Male (Unreal)",
-      "lines": [
-        {
-          "id": "male-0",
-          "label": "Combat vocalization",
-          "text": "Combat vocalization",
-          "audio": "audio/male-0.mp3"
-        },
-        {
-          "id": "male-1",
-          "label": "Battle grunt",
-          "text": "Battle grunt",
-          "audio": "audio/male-1.mp3"
-        },
-        {
-          "id": "male-2",
-          "label": "Vault / dodge effort",
-          "text": "Vault / dodge effort",
-          "audio": "audio/male-2.mp3"
-        }
-      ]
-    },
-    {
       "id": "female",
-      "label": "Human Female (Unreal)",
+      "label": "Female player",
       "lines": [
         {
           "id": "female-0",
-          "label": "Combat vocalization",
-          "text": "Combat vocalization",
+          "label": "Gets hit",
+          "text": "Gets hit",
           "audio": "audio/female-0.mp3"
         },
         {
+          "id": "female-1",
+          "label": "Gets hit hard",
+          "text": "Gets hit hard",
+          "audio": "audio/female-1.mp3"
+        },
+        {
           "id": "female-2",
-          "label": "Vault effort",
-          "text": "Vault effort",
+          "label": "Dies",
+          "text": "Dies",
           "audio": "audio/female-2.mp3"
         }
       ]
     },
     {
+      "id": "male",
+      "label": "Male player",
+      "lines": [
+        {
+          "id": "male-0",
+          "label": "Gets hit",
+          "text": "Gets hit",
+          "audio": "audio/male-0.mp3"
+        },
+        {
+          "id": "male-1",
+          "label": "Gets hit hard",
+          "text": "Gets hit hard",
+          "audio": "audio/male-1.mp3"
+        },
+        {
+          "id": "male-2",
+          "label": "Dies",
+          "text": "Dies",
+          "audio": "audio/male-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "trooper",
+      "label": "Skaarj (player)",
+      "lines": [
+        {
+          "id": "trooper-0",
+          "label": "Gets hit",
+          "text": "Gets hit",
+          "audio": "audio/trooper-0.mp3"
+        },
+        {
+          "id": "trooper-1",
+          "label": "Gets hit hard",
+          "text": "Gets hit hard",
+          "audio": "audio/trooper-1.mp3"
+        },
+        {
+          "id": "trooper-2",
+          "label": "Dies",
+          "text": "Dies",
+          "audio": "audio/trooper-2.mp3"
+        }
+      ]
+    },
+    {
       "id": "skaarj",
-      "label": "Skaarj Warrior",
+      "label": "Skaarj",
       "lines": [
         {
           "id": "skaarj-0",
-          "label": "Skaarj hunting hiss",
-          "text": "Skaarj hunting hiss",
+          "label": "Sees you",
+          "text": "Sees you",
           "audio": "audio/skaarj-0.mp3"
         },
         {
+          "id": "skaarj-1",
+          "label": "Threatens you",
+          "text": "Threatens you",
+          "audio": "audio/skaarj-1.mp3"
+        },
+        {
+          "id": "skaarj-2",
+          "label": "Walks around",
+          "text": "Walks around",
+          "audio": "audio/skaarj-2.mp3"
+        },
+        {
           "id": "skaarj-3",
-          "label": "Skaarj leap",
-          "text": "Skaarj leap",
+          "label": "Gets hit",
+          "text": "Gets hit",
           "audio": "audio/skaarj-3.mp3"
+        },
+        {
+          "id": "skaarj-4",
+          "label": "Gets hit hard",
+          "text": "Gets hit hard",
+          "audio": "audio/skaarj-4.mp3"
+        },
+        {
+          "id": "skaarj-5",
+          "label": "Dies",
+          "text": "Dies",
+          "audio": "audio/skaarj-5.mp3"
         }
       ]
     },
     {
-      "id": "queen",
+      "id": "skaarj-queen",
       "label": "Skaarj Queen",
       "lines": [
         {
-          "id": "queen-0",
-          "label": "Queen shriek!",
-          "text": "Queen shriek!",
-          "audio": "audio/queen-0.mp3"
+          "id": "skaarj-queen-0",
+          "label": "Sees you",
+          "text": "Sees you",
+          "audio": "audio/skaarj-queen-0.mp3"
         },
         {
-          "id": "queen-1",
-          "label": "Hive command roar",
-          "text": "Hive command roar",
-          "audio": "audio/queen-1.mp3"
-        }
-      ]
-    },
-    {
-      "id": "brute",
-      "label": "Brute / Behemoth",
-      "lines": [
-        {
-          "id": "brute-2",
-          "label": "Armored grunt",
-          "text": "Armored grunt",
-          "audio": "audio/brute-2.mp3"
-        }
-      ]
-    },
-    {
-      "id": "krall",
-      "label": "Krall",
-      "lines": [
-        {
-          "id": "krall-0",
-          "label": "Krall war chant!",
-          "text": "Krall war chant!",
-          "audio": "audio/krall-0.mp3"
+          "id": "skaarj-queen-1",
+          "label": "Threatens you",
+          "text": "Threatens you",
+          "audio": "audio/skaarj-queen-1.mp3"
         },
         {
-          "id": "krall-1",
-          "label": "Staff strike hiss",
-          "text": "Staff strike hiss",
-          "audio": "audio/krall-1.mp3"
-        }
-      ]
-    },
-    {
-      "id": "mercenary",
-      "label": "Mercenary",
-      "lines": [
-        {
-          "id": "mercenary-0",
-          "label": "Mercenary radio bark",
-          "text": "Mercenary radio bark",
-          "audio": "audio/mercenary-0.mp3"
+          "id": "skaarj-queen-2",
+          "label": "Walks around",
+          "text": "Walks around",
+          "audio": "audio/skaarj-queen-2.mp3"
         },
         {
-          "id": "mercenary-1",
-          "label": "Armored comm chatter",
-          "text": "Armored comm chatter",
-          "audio": "audio/mercenary-1.mp3"
-        },
-        {
-          "id": "mercenary-2",
-          "label": "Suit decompression",
-          "text": "Suit decompression",
-          "audio": "audio/mercenary-2.mp3"
+          "id": "skaarj-queen-3",
+          "label": "Dies",
+          "text": "Dies",
+          "audio": "audio/skaarj-queen-3.mp3"
         }
       ]
     },
@@ -138,27 +150,39 @@
       "lines": [
         {
           "id": "titan-0",
-          "label": "Titan earth-shaking roar",
-          "text": "Titan earth-shaking roar!",
+          "label": "Sees you",
+          "text": "Sees you",
           "audio": "audio/titan-0.mp3"
         },
         {
           "id": "titan-1",
-          "label": "Colossal slam",
-          "text": "Colossal slam",
+          "label": "Threatens you",
+          "text": "Threatens you",
           "audio": "audio/titan-1.mp3"
         },
         {
           "id": "titan-2",
-          "label": "Titan bellow",
-          "text": "Titan bellow",
+          "label": "Walks around",
+          "text": "Walks around",
           "audio": "audio/titan-2.mp3"
         },
         {
           "id": "titan-3",
-          "label": "Seismic footstep",
-          "text": "Seismic footstep",
+          "label": "Gets hit",
+          "text": "Gets hit",
           "audio": "audio/titan-3.mp3"
+        },
+        {
+          "id": "titan-4",
+          "label": "Gets hit hard",
+          "text": "Gets hit hard",
+          "audio": "audio/titan-4.mp3"
+        },
+        {
+          "id": "titan-5",
+          "label": "Dies",
+          "text": "Dies",
+          "audio": "audio/titan-5.mp3"
         }
       ]
     },
@@ -168,15 +192,159 @@
       "lines": [
         {
           "id": "warlord-0",
-          "label": "Warlord demonic laugh!",
-          "text": "Warlord demonic laugh!",
+          "label": "Sees you",
+          "text": "Sees you",
           "audio": "audio/warlord-0.mp3"
         },
         {
           "id": "warlord-1",
-          "label": "Warlord threat roar",
-          "text": "Warlord threat roar",
+          "label": "Threatens you",
+          "text": "Threatens you",
           "audio": "audio/warlord-1.mp3"
+        },
+        {
+          "id": "warlord-2",
+          "label": "Walks around",
+          "text": "Walks around",
+          "audio": "audio/warlord-2.mp3"
+        },
+        {
+          "id": "warlord-3",
+          "label": "Gets hit",
+          "text": "Gets hit",
+          "audio": "audio/warlord-3.mp3"
+        },
+        {
+          "id": "warlord-4",
+          "label": "Gets hit hard",
+          "text": "Gets hit hard",
+          "audio": "audio/warlord-4.mp3"
+        },
+        {
+          "id": "warlord-5",
+          "label": "Dies",
+          "text": "Dies",
+          "audio": "audio/warlord-5.mp3"
+        }
+      ]
+    },
+    {
+      "id": "brute",
+      "label": "Brute",
+      "lines": [
+        {
+          "id": "brute-0",
+          "label": "Sees you",
+          "text": "Sees you",
+          "audio": "audio/brute-0.mp3"
+        },
+        {
+          "id": "brute-1",
+          "label": "Threatens you",
+          "text": "Threatens you",
+          "audio": "audio/brute-1.mp3"
+        },
+        {
+          "id": "brute-2",
+          "label": "Walks around",
+          "text": "Walks around",
+          "audio": "audio/brute-2.mp3"
+        },
+        {
+          "id": "brute-3",
+          "label": "Is afraid",
+          "text": "Is afraid",
+          "audio": "audio/brute-3.mp3"
+        },
+        {
+          "id": "brute-4",
+          "label": "Gets hit",
+          "text": "Gets hit",
+          "audio": "audio/brute-4.mp3"
+        },
+        {
+          "id": "brute-5",
+          "label": "Dies",
+          "text": "Dies",
+          "audio": "audio/brute-5.mp3"
+        }
+      ]
+    },
+    {
+      "id": "krall",
+      "label": "Krall",
+      "lines": [
+        {
+          "id": "krall-0",
+          "label": "Sees you",
+          "text": "Sees you",
+          "audio": "audio/krall-0.mp3"
+        },
+        {
+          "id": "krall-1",
+          "label": "Threatens you",
+          "text": "Threatens you",
+          "audio": "audio/krall-1.mp3"
+        },
+        {
+          "id": "krall-2",
+          "label": "Gets hit",
+          "text": "Gets hit",
+          "audio": "audio/krall-2.mp3"
+        },
+        {
+          "id": "krall-3",
+          "label": "Gets hit hard",
+          "text": "Gets hit hard",
+          "audio": "audio/krall-3.mp3"
+        },
+        {
+          "id": "krall-4",
+          "label": "Dies",
+          "text": "Dies",
+          "audio": "audio/krall-4.mp3"
+        }
+      ]
+    },
+    {
+      "id": "mercenary",
+      "label": "Mercenary",
+      "lines": [
+        {
+          "id": "mercenary-0",
+          "label": "Sees you",
+          "text": "Sees you",
+          "audio": "audio/mercenary-0.mp3"
+        },
+        {
+          "id": "mercenary-1",
+          "label": "Threatens you",
+          "text": "Threatens you",
+          "audio": "audio/mercenary-1.mp3"
+        },
+        {
+          "id": "mercenary-2",
+          "label": "Walks around",
+          "text": "Walks around",
+          "audio": "audio/mercenary-2.mp3"
+        },
+        {
+          "id": "mercenary-3",
+          "label": "Gets hit",
+          "text": "Gets hit",
+          "audio": "audio/mercenary-3.mp3"
+        },
+        {
+          "id": "mercenary-4",
+          "label": "Gets hit hard",
+          "text": "Gets hit hard",
+          "audio": "audio/mercenary-4.mp3"
+        },
+        {
+          "id": "mercenary-5",
+          "label": "Dies",
+          "text": "Dies",
+          "audio": "audio/mercenary-5.mp3"
         }
       ]
     },
@@ -186,15 +354,129 @@
       "lines": [
         {
           "id": "gasbag-0",
-          "label": "Gasbag belch attack",
-          "text": "Gasbag belch attack",
+          "label": "Sees you",
+          "text": "Sees you",
           "audio": "audio/gasbag-0.mp3"
         },
         {
           "id": "gasbag-1",
-          "label": "Gasbag groan",
-          "text": "Gasbag groan",
+          "label": "Threatens you",
+          "text": "Threatens you",
           "audio": "audio/gasbag-1.mp3"
+        },
+        {
+          "id": "gasbag-2",
+          "label": "Walks around",
+          "text": "Walks around",
+          "audio": "audio/gasbag-2.mp3"
+        },
+        {
+          "id": "gasbag-3",
+          "label": "Is afraid",
+          "text": "Is afraid",
+          "audio": "audio/gasbag-3.mp3"
+        },
+        {
+          "id": "gasbag-4",
+          "label": "Gets hit",
+          "text": "Gets hit",
+          "audio": "audio/gasbag-4.mp3"
+        },
+        {
+          "id": "gasbag-5",
+          "label": "Dies",
+          "text": "Dies",
+          "audio": "audio/gasbag-5.mp3"
+        }
+      ]
+    },
+    {
+      "id": "slith",
+      "label": "Slith",
+      "lines": [
+        {
+          "id": "slith-0",
+          "label": "Sees you",
+          "text": "Sees you",
+          "audio": "audio/slith-0.mp3"
+        },
+        {
+          "id": "slith-1",
+          "label": "Threatens you",
+          "text": "Threatens you",
+          "audio": "audio/slith-1.mp3"
+        },
+        {
+          "id": "slith-2",
+          "label": "Walks around",
+          "text": "Walks around",
+          "audio": "audio/slith-2.mp3"
+        },
+        {
+          "id": "slith-3",
+          "label": "Is afraid",
+          "text": "Is afraid",
+          "audio": "audio/slith-3.mp3"
+        },
+        {
+          "id": "slith-4",
+          "label": "Gets hit",
+          "text": "Gets hit",
+          "audio": "audio/slith-4.mp3"
+        },
+        {
+          "id": "slith-5",
+          "label": "Gets hit hard",
+          "text": "Gets hit hard",
+          "audio": "audio/slith-5.mp3"
+        },
+        {
+          "id": "slith-6",
+          "label": "Dies",
+          "text": "Dies",
+          "audio": "audio/slith-6.mp3"
+        }
+      ]
+    },
+    {
+      "id": "tentacle",
+      "label": "Tentacle",
+      "lines": [
+        {
+          "id": "tentacle-0",
+          "label": "Sees you",
+          "text": "Sees you",
+          "audio": "audio/tentacle-0.mp3"
+        },
+        {
+          "id": "tentacle-1",
+          "label": "Threatens you",
+          "text": "Threatens you",
+          "audio": "audio/tentacle-1.mp3"
+        },
+        {
+          "id": "tentacle-2",
+          "label": "Walks around",
+          "text": "Walks around",
+          "audio": "audio/tentacle-2.mp3"
+        },
+        {
+          "id": "tentacle-3",
+          "label": "Is afraid",
+          "text": "Is afraid",
+          "audio": "audio/tentacle-3.mp3"
+        },
+        {
+          "id": "tentacle-4",
+          "label": "Gets hit",
+          "text": "Gets hit",
+          "audio": "audio/tentacle-4.mp3"
+        },
+        {
+          "id": "tentacle-5",
+          "label": "Dies",
+          "text": "Dies",
+          "audio": "audio/tentacle-5.mp3"
         }
       ]
     },
@@ -204,21 +486,45 @@
       "lines": [
         {
           "id": "pupae-0",
-          "label": "Pupae hiss",
-          "text": "Pupae hiss",
+          "label": "Sees you",
+          "text": "Sees you",
           "audio": "audio/pupae-0.mp3"
         },
         {
           "id": "pupae-1",
-          "label": "Pupae ambush shriek",
-          "text": "Pupae ambush shriek",
+          "label": "Threatens you",
+          "text": "Threatens you",
           "audio": "audio/pupae-1.mp3"
         },
         {
           "id": "pupae-2",
-          "label": "Chitinous scuttle",
-          "text": "Chitinous scuttle",
+          "label": "Walks around",
+          "text": "Walks around",
           "audio": "audio/pupae-2.mp3"
+        },
+        {
+          "id": "pupae-3",
+          "label": "Is afraid",
+          "text": "Is afraid",
+          "audio": "audio/pupae-3.mp3"
+        },
+        {
+          "id": "pupae-4",
+          "label": "Gets hit",
+          "text": "Gets hit",
+          "audio": "audio/pupae-4.mp3"
+        },
+        {
+          "id": "pupae-5",
+          "label": "Gets hit hard",
+          "text": "Gets hit hard",
+          "audio": "audio/pupae-5.mp3"
+        },
+        {
+          "id": "pupae-6",
+          "label": "Dies",
+          "text": "Dies",
+          "audio": "audio/pupae-6.mp3"
         }
       ]
     },
@@ -228,21 +534,81 @@
       "lines": [
         {
           "id": "manta-0",
-          "label": "Manta wing cry",
-          "text": "Manta wing cry",
+          "label": "Sees you",
+          "text": "Sees you",
           "audio": "audio/manta-0.mp3"
         },
         {
           "id": "manta-1",
-          "label": "Manta screech",
-          "text": "Manta screech",
+          "label": "Threatens you",
+          "text": "Threatens you",
           "audio": "audio/manta-1.mp3"
         },
         {
           "id": "manta-2",
-          "label": "Manta hiss",
-          "text": "Manta hiss",
+          "label": "Is afraid",
+          "text": "Is afraid",
           "audio": "audio/manta-2.mp3"
+        },
+        {
+          "id": "manta-3",
+          "label": "Gets hit",
+          "text": "Gets hit",
+          "audio": "audio/manta-3.mp3"
+        },
+        {
+          "id": "manta-4",
+          "label": "Dies",
+          "text": "Dies",
+          "audio": "audio/manta-4.mp3"
+        }
+      ]
+    },
+    {
+      "id": "fly",
+      "label": "Razor Fly",
+      "lines": [
+        {
+          "id": "fly-0",
+          "label": "Gets hit",
+          "text": "Gets hit",
+          "audio": "audio/fly-0.mp3"
+        },
+        {
+          "id": "fly-1",
+          "label": "Gets hit hard",
+          "text": "Gets hit hard",
+          "audio": "audio/fly-1.mp3"
+        },
+        {
+          "id": "fly-2",
+          "label": "Dies",
+          "text": "Dies",
+          "audio": "audio/fly-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "devilfish",
+      "label": "Devilfish",
+      "lines": [
+        {
+          "id": "devilfish-0",
+          "label": "Gets hit",
+          "text": "Gets hit",
+          "audio": "audio/devilfish-0.mp3"
+        },
+        {
+          "id": "devilfish-1",
+          "label": "Gets hit hard",
+          "text": "Gets hit hard",
+          "audio": "audio/devilfish-1.mp3"
+        },
+        {
+          "id": "devilfish-2",
+          "label": "Dies",
+          "text": "Dies",
+          "audio": "audio/devilfish-2.mp3"
         }
       ]
     },
@@ -252,99 +618,183 @@
       "lines": [
         {
           "id": "nali-0",
-          "label": "Nali greeting call",
-          "text": "Nali greeting call",
+          "label": "Sees you",
+          "text": "Sees you",
           "audio": "audio/nali-0.mp3"
         },
         {
           "id": "nali-1",
-          "label": "Nali prayer sigh",
-          "text": "Nali prayer sigh",
+          "label": "Greets you",
+          "text": "Greets you",
           "audio": "audio/nali-1.mp3"
         },
         {
           "id": "nali-2",
-          "label": "Nali lament",
-          "text": "Nali lament",
+          "label": "Walks around",
+          "text": "Walks around",
           "audio": "audio/nali-2.mp3"
+        },
+        {
+          "id": "nali-3",
+          "label": "Is afraid",
+          "text": "Is afraid",
+          "audio": "audio/nali-3.mp3"
+        },
+        {
+          "id": "nali-4",
+          "label": "Gets hit",
+          "text": "Gets hit",
+          "audio": "audio/nali-4.mp3"
+        },
+        {
+          "id": "nali-5",
+          "label": "Gets hit hard",
+          "text": "Gets hit hard",
+          "audio": "audio/nali-5.mp3"
+        },
+        {
+          "id": "nali-6",
+          "label": "Dies",
+          "text": "Dies",
+          "audio": "audio/nali-6.mp3"
         }
       ]
     },
     {
-      "id": "cow",
+      "id": "nalicow",
       "label": "Nali Cow",
       "lines": [
         {
-          "id": "cow-0",
-          "label": "Nali Cow moo",
-          "text": "Nali Cow moo",
-          "audio": "audio/cow-0.mp3"
+          "id": "nalicow-0",
+          "label": "Moos",
+          "text": "Moos",
+          "audio": "audio/nalicow-0.mp3"
         },
         {
-          "id": "cow-1",
-          "label": "Na Pali herd call",
-          "text": "Na Pali herd call",
-          "audio": "audio/cow-1.mp3"
-        }
-      ]
-    },
-    {
-      "id": "squid",
-      "label": "Devilfish",
-      "lines": [
+          "id": "nalicow-1",
+          "label": "Moos",
+          "text": "Moos",
+          "audio": "audio/nalicow-1.mp3"
+        },
         {
-          "id": "squid-0",
-          "label": "Devilfish snap",
-          "text": "Devilfish snap",
-          "audio": "audio/squid-0.mp3"
+          "id": "nalicow-2",
+          "label": "Gets hit",
+          "text": "Gets hit",
+          "audio": "audio/nalicow-2.mp3"
+        },
+        {
+          "id": "nalicow-3",
+          "label": "Gets hit hard",
+          "text": "Gets hit hard",
+          "audio": "audio/nalicow-3.mp3"
+        },
+        {
+          "id": "nalicow-4",
+          "label": "Dies",
+          "text": "Dies",
+          "audio": "audio/nalicow-4.mp3"
         }
       ]
     },
     {
       "id": "marine",
-      "label": "UMS Space Marine (RTNP)",
+      "label": "UMS Marine",
       "lines": [
         {
           "id": "marine-0",
-          "label": "UMS Marine combat call",
-          "text": "UMS Marine combat call",
+          "label": "Gets hit",
+          "text": "Gets hit",
           "audio": "audio/marine-0.mp3"
         },
         {
           "id": "marine-1",
-          "label": "Target locked!",
-          "text": "Target locked!",
+          "label": "Gets hit hard",
+          "text": "Gets hit hard",
           "audio": "audio/marine-1.mp3"
         },
         {
           "id": "marine-2",
-          "label": "Hostile sighted!",
-          "text": "Hostile sighted!",
+          "label": "Dies",
+          "text": "Dies",
           "audio": "audio/marine-2.mp3"
         }
       ]
     },
     {
       "id": "spinner",
-      "label": "Spinner / Predator (RTNP)",
+      "label": "Spinner",
       "lines": [
         {
           "id": "spinner-0",
-          "label": "Alien ambush hiss",
-          "text": "Alien ambush hiss",
+          "label": "Sees you",
+          "text": "Sees you",
           "audio": "audio/spinner-0.mp3"
         },
         {
           "id": "spinner-1",
-          "label": "Mandible snap",
-          "text": "Mandible snap",
+          "label": "Threatens you",
+          "text": "Threatens you",
           "audio": "audio/spinner-1.mp3"
         },
         {
           "id": "spinner-2",
-          "label": "Chitin shriek",
-          "text": "Chitin shriek",
+          "label": "Gets hit",
+          "text": "Gets hit",
           "audio": "audio/spinner-2.mp3"
+        },
+        {
+          "id": "spinner-3",
+          "label": "Gets hit hard",
+          "text": "Gets hit hard",
+          "audio": "audio/spinner-3.mp3"
+        },
+        {
+          "id": "spinner-4",
+          "label": "Dies",
+          "text": "Dies",
+          "audio": "audio/spinner-4.mp3"
+        }
+      ]
+    },
+    {
+      "id": "predator",
+      "label": "Predator",
+      "lines": [
+        {
+          "id": "predator-0",
+          "label": "Sees you",
+          "text": "Sees you",
+          "audio": "audio/predator-0.mp3"
+        },
+        {
+          "id": "predator-1",
+          "label": "Walks around",
+          "text": "Walks around",
+          "audio": "audio/predator-1.mp3"
+        },
+        {
+          "id": "predator-2",
+          "label": "Is afraid",
+          "text": "Is afraid",
+          "audio": "audio/predator-2.mp3"
+        },
+        {
+          "id": "predator-3",
+          "label": "Gets hit",
+          "text": "Gets hit",
+          "audio": "audio/predator-3.mp3"
+        },
+        {
+          "id": "predator-4",
+          "label": "Gets hit hard",
+          "text": "Gets hit hard",
+          "audio": "audio/predator-4.mp3"
+        },
+        {
+          "id": "predator-5",
+          "label": "Dies",
+          "text": "Dies",
+          "audio": "audio/predator-5.mp3"
         }
       ]
     }

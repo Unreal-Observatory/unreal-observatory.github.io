@@ -92,7 +92,7 @@ export function versus(root, bots, table, [a, b], signal) {
   const key = (x) => `${x.era}/${x.id}`, by = new Map(bots.map((x) => [key(x), x]));
   const games = ERAS.filter((e) => bots.some((x) => x.era === e.id));
   const options = (sel) => games.map((e) => `<optgroup label="${e.long}">${bots.filter((x) => x.era === e.id).map((x) => `<option value="${key(x)}"${key(x) === sel ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
-  root.innerHTML = `<h2>Side by side</h2><p>Compare any two fighters live in 3D, with their real game stats scaled from 0 to 100.</p>
+  root.innerHTML = `<h2>Side by side</h2><p>Compare any two fighters live in 3D, with their stats from the game files scaled from 0 to 100. Where a game sets no value of its own, the bar stands at the middle.</p>
     <div class="v-bar"><button data-do="taunt">Taunt each other</button><button data-do="armed" aria-pressed="true">Armed with favourites</button><button data-do="poster">Save showdown PNG</button><span class="v-said" role="status"></span></div>
     <div class="pair"><div class="one" data-side="0"></div><div class="bars"></div><div class="one" data-side="1"></div><canvas class="v-canvas" aria-hidden="true"></canvas></div>`;
 
@@ -298,7 +298,7 @@ const PRESETS = [
   {
     name: 'UT99 Legends vs UT4 Black Legion',
     red: ['ut99/boss-boss-xan', 'ut99/soldier-blkt-malcom', 'ut99/sgirl-army-lauren', 'ut99/commando-goth-grail'],
-    blue: ['ut4/blacklegion-loque', 'ut4/blacklegion-necroth', 'ut4/blacklegion-raven', 'ut4/ironskull-garog'],
+    blue: ['ut4/blacklegion-loque', 'ut4/blacklegion-necroth', 'ut4/blacklegion-raven', 'ut4/blacklegion-malakai'],
   },
   {
     name: 'Na Pali Monsters vs UT2004 All-Stars',
@@ -306,7 +306,7 @@ const PRESETS = [
     blue: ['ut2004/xan', 'ut2004/malcolm', 'ut2004/lauren', 'ut2004/clanlord'],
   },
   {
-    name: 'UT2003 Champions vs UT3 Ronin & Necris',
+    name: 'UT2003 All-Stars vs UT3 All-Stars',
     red: ['ut2003/gorge', 'ut2003/malcolm', 'ut2003/brock', 'ut2003/sapphire'],
     blue: ['ut3/reaper', 'ut3/akasha', 'ut3/lauren', 'ut3/matrix'],
   },

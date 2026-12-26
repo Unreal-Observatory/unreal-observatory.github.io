@@ -2,7 +2,7 @@
 
 **https://unreal-observatory.github.io/**
 
-All 387 bots and monsters, 83 weapons and 182 unique pieces of music (216 across six games) from six Unreal games: Unreal, Unreal Tournament, UT2003, UT2004, UT3 and UT4.
+All 391 bots and monsters, 83 weapons and 182 unique pieces of music (216 across six games) from six Unreal games: Unreal, Unreal Tournament, UT2003, UT2004, UT3 and UT4.
 
 - `/bots/<game>/`: every character in 3D with poses, voice, hitbox and team colours, every weapon of the game to put in its hand, a line-up, a 1v1 comparison, a 4v4 squad builder and small models of how the bots think. UT99 also has a recorded duel between Loque and Xan with everything they were thinking.
 - `/weapons/<game>/`: all 83 weapons in 3D with turntable inspection, firing sounds, cross-game lineages, bot favourites and a live damage/TTK calculator.
