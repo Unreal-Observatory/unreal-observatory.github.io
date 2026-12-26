@@ -199,7 +199,7 @@ export function versus(root, bots, table, [a, b], signal) {
       const two = now.map((k) => by.get(k));
       const glCanvas = document.createElement('canvas');
       glCanvas.width = W; glCanvas.height = H;
-      const off = new Painter(glCanvas);
+      const off = new Painter(glCanvas, { preserveDrawingBuffer: true });
       const out = document.createElement('canvas');
       out.width = W; out.height = H;
       const ctx = out.getContext('2d');
@@ -216,7 +216,8 @@ export function versus(root, bots, table, [a, b], signal) {
       if (off.ok) {
         const loaded = await Promise.all(two.map((x, i) => loadFigure(off, x.era, x.id, { armed, faceDir: i === 0 ? -0.48 : 0.48 })));
         off.dpr = 1;
-        off.gl.viewport(0, 0, W, H);
+        off.gl.disable(off.gl.SCISSOR_TEST);
+        off.gl.viewport(0, 0, off.gl.drawingBufferWidth, off.gl.drawingBufferHeight);
         off.gl.clearColor(0, 0, 0, 0);
         off.gl.clear(off.gl.COLOR_BUFFER_BIT | off.gl.DEPTH_BUFFER_BIT | off.gl.STENCIL_BUFFER_BIT);
         loaded.forEach((res, i) => {
@@ -226,7 +227,8 @@ export function versus(root, bots, table, [a, b], signal) {
           const dist = fit(f, W / 2, H * 0.84, 0.76, 0.84);
           off.draw(f, { rect: [i * (W / 2), H * 0.06, W / 2, H * 0.84], look: halfP[i], shift: [0, 0.02], cam: { pitch: 0.05, dist, y: fh / 2 } });
         });
-        ctx.drawImage(glCanvas, 0, 0);
+        const layer = off.readCanvas();
+        if (layer) ctx.drawImage(layer, 0, 0, W, H);
         loaded.forEach((r) => r?.fig && off.release(r.fig));
         off.gl.getExtension('WEBGL_lose_context')?.loseContext();
       }
@@ -450,7 +452,7 @@ export function squadMatchup(root, bots, table, signal) {
     try {
       const glCanvas = document.createElement('canvas');
       glCanvas.width = W; glCanvas.height = H;
-      const off = new Painter(glCanvas);
+      const off = new Painter(glCanvas, { preserveDrawingBuffer: true });
       const out = document.createElement('canvas');
       out.width = W; out.height = H;
       const ctx = out.getContext('2d');
@@ -467,7 +469,8 @@ export function squadMatchup(root, bots, table, signal) {
       if (off.ok) {
         const loaded = await Promise.all(flat.map(({ ti, x }) => loadFigure(off, x.era, x.id, { armed, faceDir: ti === 0 ? -0.36 : 0.36 })));
         off.dpr = 1;
-        off.gl.viewport(0, 0, W, H);
+        off.gl.disable(off.gl.SCISSOR_TEST);
+        off.gl.viewport(0, 0, off.gl.drawingBufferWidth, off.gl.drawingBufferHeight);
         off.gl.clearColor(0, 0, 0, 0);
         off.gl.clear(off.gl.COLOR_BUFFER_BIT | off.gl.DEPTH_BUFFER_BIT | off.gl.STENCIL_BUFFER_BIT);
         const padX = 48, gapCenter = 76;
@@ -487,7 +490,8 @@ export function squadMatchup(root, bots, table, signal) {
             cam: { pitch: 0.04, dist, y: fh / 2 },
           });
         });
-        ctx.drawImage(glCanvas, 0, 0);
+        const layer = off.readCanvas();
+        if (layer) ctx.drawImage(layer, 0, 0, W, H);
         loaded.forEach((r) => r?.fig && off.release(r.fig));
         off.gl.getExtension('WEBGL_lose_context')?.loseContext();
       }

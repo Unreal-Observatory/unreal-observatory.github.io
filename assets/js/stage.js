@@ -123,9 +123,9 @@ const picture = (src) => new Promise((res) => {
 export const MODES = { lit: 0, holo: 1, wire: 2, hitbox: 3, retro: 4 };
 
 export class Painter {
-  constructor(canvas) {
+  constructor(canvas, opts = {}) {
     this.canvas = canvas;
-    const want = { alpha: true, antialias: true, stencil: true, premultipliedAlpha: false };
+    const want = { alpha: true, antialias: true, stencil: true, premultipliedAlpha: false, ...opts };
     this.gl = canvas.getContext('webgl2', want) || canvas.getContext('webgl', want);
     if (!this.gl) return;
     const gl = this.gl;
@@ -324,9 +324,10 @@ export class Painter {
     const gl = this.gl, k = this.dpr;
     const [x, y, w, h] = view.rect.map((v) => Math.round(v * k));
     if (w < 2 || h < 2) return;
-    gl.viewport(x, this.canvas.height - y - h, w, h);
+    const ch = gl.drawingBufferHeight;
+    gl.viewport(x, ch - y - h, w, h);
     gl.enable(gl.SCISSOR_TEST);
-    gl.scissor(x, this.canvas.height - y - h, w, h);
+    gl.scissor(x, ch - y - h, w, h);
 
     const { cam, look } = view;
     const mode = view.mode || 0;
@@ -419,6 +420,47 @@ export class Painter {
     }
     if (mode === 3) this.hitbox(fig, vp, look);
     gl.disable(gl.SCISSOR_TEST);
+  }
+
+  /* Copies the current WebGL drawing buffer into a plain 2D canvas via readPixels so screenshots
+   * never depend on browser-specific ctx.drawImage(webglCanvas) / loseContext timing. */
+  readCanvas() {
+    const gl = this.gl;
+    if (!gl || gl.isContextLost()) return null;
+    const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight;
+    if (w < 1 || h < 1) return null;
+    gl.finish();
+    const raw = new Uint8Array(w * h * 4);
+    gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, raw);
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d');
+    const img = ctx.createImageData(w, h);
+    const dst = img.data;
+    const row = w * 4;
+    for (let y = 0; y < h; y++) {
+      const s = (h - 1 - y) * row, d = y * row;
+      for (let x = 0; x < row; x += 4) {
+        const a = raw[s + x + 3];
+        if (!a) continue;
+        if (a === 255) {
+          dst[d + x] = raw[s + x];
+          dst[d + x + 1] = raw[s + x + 1];
+          dst[d + x + 2] = raw[s + x + 2];
+          dst[d + x + 3] = 255;
+        } else {
+          // Painter.draw blends with SRC_ALPHA / ONE_MINUS_SRC_ALPHA and alpha ONE / ONE_MINUS_SRC_ALPHA,
+          // so translucent pixels in the framebuffer are premultiplied; unpremultiply for 2D ImageData.
+          const k = 255 / a;
+          dst[d + x] = Math.min(255, Math.round(raw[s + x] * k));
+          dst[d + x + 1] = Math.min(255, Math.round(raw[s + x + 1] * k));
+          dst[d + x + 2] = Math.min(255, Math.round(raw[s + x + 2] * k));
+          dst[d + x + 3] = a;
+        }
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    return cv;
   }
 
   useFlat(vp, model, lerp, rgba) {
@@ -639,40 +681,50 @@ export class Stage {
 
   // Portrait-format picture, with the backdrop painted in or as a cut-out.
   picture(paperCss, w = 1600, h = 2000) {
-    const c = document.createElement('canvas');
-    c.width = w; c.height = h;
-    const other = new Painter(c);
-    const load = this.fig.isWeapon ? other.loadWeapon(this.fig.weapon, this.fig.era) : other.load(this.fig.bot, this.base || '');
-    return load.then(async (f) => {
-      if (!this.fig.isWeapon && this.fig.gun) await other.arm(f, this.fig.gun.weapon, this.base);
-      const from = this.fig;
-      f.yaw = from.yaw;
-      if (!this.fig.isWeapon) other.setPose(f, from.pose.id);
-      f.time = from.time;
-      const gl = other.gl;
-      other.dpr = 1;
-      gl.viewport(0, 0, w, h);
+    const gl = this.paint.gl, f = this.fig;
+    if (!gl || !f || gl.isContextLost()) return Promise.resolve(null);
+    const c = this.canvas;
+    const prevW = c.width, prevH = c.height, prevDpr = this.paint.dpr;
+    const dims = gl.getParameter(gl.MAX_VIEWPORT_DIMS) || [4096, 4096];
+    const maxDim = Math.min(dims[0], dims[1], gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) || 4096);
+    const scale = Math.min(1, maxDim / Math.max(w, h));
+    const rw = Math.max(2, Math.round(w * scale)), rh = Math.max(2, Math.round(h * scale));
+    let layer = null;
+    try {
+      c.width = rw;
+      c.height = rh;
+      const bw = gl.drawingBufferWidth, bh = gl.drawingBufferHeight;
+      this.paint.dpr = 1;
+      gl.disable(gl.SCISSOR_TEST);
+      gl.viewport(0, 0, bw, bh);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
       const close = this.aim !== null;
-      const dist = (close ? Math.max(0.7, f.size.height * 0.62) : fit(f, w, h, 0.8, 0.86)) / this.zoom;
-      other.draw(f, {
-        rect: [0, 0, w, h], look: this.look, mode: this.mode, team: this.team, shift: [0, 0],
-        cam: { pitch: this.pitch, dist, y: this.now.y },
+      const H = f.size.height + (f.size.over || 0) + f.lift;
+      const dist = (close ? Math.max(0.7, f.size.height * 0.62) : fit(f, bw, bh, 0.8, 0.86)) / this.zoom;
+      const y = this.now ? this.now.y : (close ? this.aim : H / 2);
+      this.paint.draw(f, {
+        rect: [0, 0, bw, bh], look: this.look, mode: this.mode, team: this.team, shift: [0, 0],
+        cam: { pitch: this.pitch, dist, y },
       });
-      const out = document.createElement('canvas');
-      out.width = w; out.height = h;
-      const ctx = out.getContext('2d');
-      if (paperCss) {
-        const g = ctx.createRadialGradient(w / 2, h * 0.42, 0, w / 2, h * 0.42, h * 0.75);
-        paperCss.forEach((col, i) => g.addColorStop(i / (paperCss.length - 1), col));
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, w, h);
-      }
-      ctx.drawImage(c, 0, 0);
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
-      return new Promise((res) => out.toBlob(res, 'image/png'));
-    });
+      layer = this.paint.readCanvas();
+    } finally {
+      c.width = prevW;
+      c.height = prevH;
+      this.paint.dpr = prevDpr;
+      if (this.fig && c.clientWidth > 0 && c.clientHeight > 0) this.tick(0);
+    }
+    const out = document.createElement('canvas');
+    out.width = w; out.height = h;
+    const ctx = out.getContext('2d');
+    if (paperCss) {
+      const g = ctx.createRadialGradient(w / 2, h * 0.42, 0, w / 2, h * 0.42, h * 0.75);
+      paperCss.forEach((col, i) => g.addColorStop(i / (paperCss.length - 1), col));
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    }
+    if (layer) ctx.drawImage(layer, 0, 0, w, h);
+    return new Promise((res) => out.toBlob(res, 'image/png'));
   }
 
   destroy() {

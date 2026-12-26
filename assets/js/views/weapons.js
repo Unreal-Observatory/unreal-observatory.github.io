@@ -236,13 +236,18 @@ export default async function weapons(root, { era, signal, colour, hash: firstHa
     if (d.do === 'random') choose(pick(list.filter((x) => x !== cur)));
     if (d.do === 'picture' && stage.fig) {
       b.disabled = true;
-      const blob = await stage.picture([css(paper.pool), css(paper.paper), css(paper.edge)], 1920, 1280);
-      const l = document.createElement('a');
-      l.href = URL.createObjectURL(blob);
-      l.download = `${cur.id}-${era}.png`;
-      l.click();
-      setTimeout(() => URL.revokeObjectURL(l.href), 5000);
-      b.disabled = false;
+      try {
+        const blob = await stage.picture([css(paper.pool), css(paper.paper), css(paper.edge)], 1920, 1280);
+        if (blob) {
+          const l = document.createElement('a');
+          l.href = URL.createObjectURL(blob);
+          l.download = `${cur.id}-${era}.png`;
+          l.click();
+          setTimeout(() => URL.revokeObjectURL(l.href), 5000);
+        }
+      } finally {
+        b.disabled = false;
+      }
     }
     if (stage.ok) buttons();
   });

@@ -211,13 +211,18 @@ export default async function bots(root, { era, signal, colour, hash: firstHash,
     if (d.do === 'random') choose(pick(list.filter((x) => x !== bot)));
     if (d.do === 'picture' && stage.fig) {
       b.disabled = true;
-      const blob = await stage.picture([css(paper.pool), css(paper.paper), css(paper.edge)]);
-      const l = document.createElement('a');
-      l.href = URL.createObjectURL(blob);
-      l.download = `${bot.id}-${era}.png`;
-      l.click();
-      setTimeout(() => URL.revokeObjectURL(l.href), 5000);
-      b.disabled = false;
+      try {
+        const blob = await stage.picture([css(paper.pool), css(paper.paper), css(paper.edge)]);
+        if (blob) {
+          const l = document.createElement('a');
+          l.href = URL.createObjectURL(blob);
+          l.download = `${bot.id}-${era}.png`;
+          l.click();
+          setTimeout(() => URL.revokeObjectURL(l.href), 5000);
+        }
+      } finally {
+        b.disabled = false;
+      }
     }
     if (d.do === 'face') $('.hint', root).hidden = true;
     if (stage.ok) buttons();
