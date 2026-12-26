@@ -31,7 +31,7 @@ export default async function themes(root, { signal, colour }) {
     { id: 'vandenbos', name: 'Michiel van den Bos', note: 'Unreal, UT99 & UT4 classics', tracks: all.filter((t) => /van den bos/i.test(t.composer)) },
     { id: 'brandon', name: 'Alexander Brandon', note: 'Unreal, UT99 & UT4 highlights', tracks: all.filter((t) => /brandon/i.test(t.composer)) },
     { id: 'riepl', name: 'Kevin Riepl & Starsky Partridge', note: 'UT2003 & UT2004 arena energy', tracks: all.filter((t) => /riepl|partridge/i.test(t.composer)) },
-    { id: 'kyd', name: 'Jesper Kyd & Rom Di Prisco', note: 'UT3 orchestral & industrial', tracks: all.filter((t) => /kyd|di prisco/i.test(t.composer)) },
+    { id: 'kyd', name: 'Jesper Kyd & Rom Di Prisco', note: 'UT3 & UT4, orchestral and industrial', tracks: all.filter((t) => /kyd|di prisco/i.test(t.composer)) },
   ].filter((p) => p.tracks.length);
   const mins = (list) => `${Math.round(list.reduce((s, t) => s + (t.duration || 0), 0) / 60)} min`;
   root.innerHTML = `${eraNav('sounds')}

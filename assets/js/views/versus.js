@@ -18,7 +18,9 @@ async function fullBot(era, id) {
     botDataCache.set(era, Promise.all([
       json(`/bots/${era}/data/bots.json`),
       json(`/bots/${era}/data/weapons.json`),
-    ]).then(([d, arms]) => ({ byId: new Map(d.bots.map((b) => [b.id, b])), arms })));
+    ]).then(([d, arms]) => ({ byId: new Map(d.bots.map((b) => [b.id, b])), arms }))
+      // A failed download is not kept, so the next choice tries again.
+      .catch((err) => { botDataCache.delete(era); throw err; }));
   }
   const { byId, arms } = await botDataCache.get(era);
   return { full: byId.get(id), arms };

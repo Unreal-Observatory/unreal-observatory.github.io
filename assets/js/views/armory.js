@@ -27,16 +27,16 @@ export function weaponCompare(root, weapons, table, [a, b]) {
       t.innerHTML = `<img src="${weaponImg(w.era, w.id)}" width="420" height="280" alt=""><span>${esc(w.name)}<small>${esc(w.role)}, ${eraOf(w.era).name}</small></span>`;
     });
     const metrics = [
-      ['Primary dmg', two.map((w) => w.primary.dmg), 200],
-      ['Alt / combo', two.map((w) => (w.combo || w.alt).dmg), 250],
-      ['Primary DPS', two.map((w) => dps(w.primary)), 220],
-      ['Fire rate (/s)', two.map((w) => w.primary.rof), 15],
+      ['Primary dmg', two.map((w) => w.primary.dmg), 200, two.map((w) => w.primary.est)],
+      ['Alt / combo', two.map((w) => (w.combo || w.alt).dmg), 250, two.map((w) => (w.combo || w.alt).est)],
+      ['Primary DPS', two.map((w) => dps(w.primary)), 220, two.map((w) => w.primary.est)],
+      ['Fire rate (/s)', two.map((w) => w.primary.rof), 15, [false, false]],
     ];
-    const barRow = ([label, vals, cap]) => {
+    const barRow = ([label, vals, cap, est]) => {
       const hi = Math.max(cap, ...vals.map((v) => Math.min(v, 300)));
       const p = vals.map((v) => Math.min(100, Math.round((Math.min(v, hi) / hi) * 100)));
-      const fmt = (v) => (v >= 1000 ? '1-hit' : Number.isInteger(v) ? String(v) : v.toFixed(1));
-      return `<div class="duel"><b>${fmt(vals[0])}</b><i style="--v:${p[0]}%"></i><span>${label}</span><i style="--v:${p[1]}%"></i><b>${fmt(vals[1])}</b></div>`;
+      const fmt = (v, i) => (v >= 1000 ? '1-hit' : `${est[i] ? '≈' : ''}${Number.isInteger(v) ? v : v.toFixed(1)}`);
+      return `<div class="duel"><b>${fmt(vals[0], 0)}</b><i style="--v:${p[0]}%"></i><span>${label}</span><i style="--v:${p[1]}%"></i><b>${fmt(vals[1], 1)}</b></div>`;
     };
     const notes = two.map((w) => {
       const s = shots(w.primary.dmg, 100);

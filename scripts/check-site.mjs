@@ -39,6 +39,19 @@ for (const { id } of ERAS) {
   if (id !== 'ut99') read(`bots/${id}/data/voices.json`).packs.forEach((p) => p.lines.forEach((l) => need(join(`bots/${id}`, l.audio))));
 }
 armory.weapons.forEach((w) => w.sfx.forEach((s) => need(s.audio.replace(/^\//, ''))));
+/* Weapon figures: every mode has numbers, armour tiers go down to 0, and no spread disagrees with its own note. */
+for (const w of armory.weapons) {
+  for (const m of [w.primary, w.alt, w.combo].filter(Boolean)) ok(m.name && m.note && m.dmg >= 0 && m.rof > 0, `${w.era}/${w.id}: ${m.name} has no usable figures`);
+}
+for (const { id } of ERAS) {
+  const r = armory.armorRules[id];
+  ok(r?.types.length && r.types.every((t) => t.max > 0 && t.tiers.at(-1)[0] === 0 && t.tiers.every(([, s]) => s > 0 && s <= 1)), `${id}: armour rules are broken`);
+}
+/* The marine carries the Combat Assault Rifle, and "rifle" alone once made a sniper of them. */
+for (const b of read('bots/data/hub-index.json').bots.filter((x) => x.era === 'unreal')) {
+  const rifle = armory.weapons.filter((w) => w.era === 'unreal' && w.role === 'Precision' && w.fav.some((k) => b.favWeapon.toLowerCase().includes(k)));
+  ok(!/combat assault/i.test(b.favWeapon) || !rifle.length, `${b.id} is listed as a sniper`);
+}
 read('sounds/data/hub-index.json').announcerShowdown.forEach((r) => Object.values(r.clips).forEach((f) => need(join('sounds', f))));
 ok(!missing.length, `${missing.length} files are missing: ${missing.slice(0, 5).join(', ')}`);
 

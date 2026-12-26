@@ -24,10 +24,10 @@ export default async function bots(root, { era, signal, colour, hash: firstHash,
   };
   const wantedWeapon = (h) => {
     const raw = decodeURIComponent(h || '');
-    const fromHash = /(?:^#|[&])weapon=([^&]+)/.exec(raw)?.[1];
-    return fromHash || new URLSearchParams(location.search).get('weapon') || '';
+    return /(?:^#|[&])weapon=([^&]+)/.exec(raw)?.[1] || '';
   };
-  const initialWeaponId = wantedWeapon(firstHash);
+  // The weapon in ?weapon= counts once, when the page opens. Later choices must not be overruled by the old address.
+  const initialWeaponId = wantedWeapon(firstHash) || new URLSearchParams(location.search).get('weapon') || '';
   const initialWeapon = arms.weapons.find((w) => w.id === initialWeaponId) || null;
   let bot = byId.get(wanted(firstHash))
     || (initialWeapon && arms.bots ? byId.get(arms.bots[0]) : null)

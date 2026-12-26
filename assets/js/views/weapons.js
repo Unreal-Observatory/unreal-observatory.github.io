@@ -9,29 +9,42 @@ const LOOKS = [['lit', 'Studio'], ['holo', 'Hologram'], ['wire', 'Wireframe'], [
 const PAPERS = [['auto', 'Match the skin'], ...['light', 'grey', 'dark'].map((t) => [t, t[0].toUpperCase() + t.slice(1)])];
 const START = { unreal: 'asmd', ut99: 'shock-rifle', ut2003: 'shock-rifle', ut2004: 'flak-cannon', ut3: 'shock-rifle', ut4: 'flak-cannon' };
 
-function calcBallistics(dmg, rof, hp, armor, absorb, amp) {
+/* tiers: [armour points above this floor, share of the damage they take], highest floor first.
+ * Damage a tier has no points left for goes on to the next one, and at the end to the health. */
+export function calcBallistics(dmg, rof, hp, armor, tiers, amp) {
   if (!dmg || dmg <= 0) return { hit: 0, shots: 0, ttk: 0, dps: 0, hpLeft: hp, armorLeft: armor };
   const hit = Math.round(dmg * amp);
   const step = (h, a) => {
-    if (a <= 0) return [Math.max(0, h - hit), 0];
-    const soaked = Math.min(a, Math.round(hit * absorb));
-    return [Math.max(0, h - (hit - soaked)), Math.max(0, a - soaked)];
+    let rest = hit, soaked = 0;
+    for (const [floor, share] of tiers) {
+      if (a <= floor || rest <= 0) continue;
+      const want = Math.round(rest * share), took = Math.min(a - floor, want);
+      a -= took;
+      soaked += took;
+      if (took === want) break;
+      rest -= took / share;
+    }
+    return [Math.max(0, h - (hit - soaked)), a];
   };
   const [hp1, ar1] = step(hp, armor);
   let h = hp, a = armor, n = 0;
   while (h > 0 && n < 200) { [h, a] = step(h, a); n++; }
   const ttk = n > 1 && rof > 0 ? (n - 1) / rof : 0;
-  return { hit, shots: n, ttk, dps: Math.round(hit * (rof || 0)), hpLeft: hp1, armorLeft: ar1 };
+  return { hit, shots: n, ttk, dps: Math.round(dmg * amp * (rof || 0)), hpLeft: hp1, armorLeft: ar1 };
 }
+
+const soak = ({ tiers }) => [...new Set([tiers.at(-1)[1], tiers[0][1]])].map((v) => Math.round(v * 100)).join('–') + '%';
+const figure = (m) => `${m.est ? '≈ ' : ''}${m.dmg}`;
 
 export default async function weapons(root, { era, signal, colour, hash: firstHash, attach }) {
   const e = eraOf(era);
-  const [table, armory, botHub] = await Promise.all([
-    weaponSkins(), json('/weapons/data/armory.json'), json('/bots/data/hub-index.json'),
+  const [table, armory, botHub, arms] = await Promise.all([
+    weaponSkins(), json('/weapons/data/armory.json'), json('/bots/data/hub-index.json'), json(`/bots/${era}/data/weapons.json`),
   ]);
   const list = armory.weapons.filter((w) => w.era === era);
   const byId = new Map(list.map((w) => [w.id, w]));
-  const eraBots = botHub.bots.filter((b) => b.era === era);
+  // Monsters fight with claws and spells of their own, so only bodies that can hold a weapon count as fans of one.
+  const eraBots = botHub.bots.filter((b) => b.era === era && (!arms.bots || arms.bots.includes(b.id)));
   const rules = armory.armorRules[era];
   const wanted = (h) => /^#weapon=(.+)$/.exec(decodeURIComponent(h || ''))?.[1];
   let cur = byId.get(wanted(firstHash)) || byId.get(START[era]) || list[0];
@@ -54,13 +67,14 @@ export default async function weapons(root, { era, signal, colour, hash: firstHa
     </section>
     <section class="ballistics" id="ballistics">
       <h2>What it takes to frag</h2>
-      <p>Adjust target health, ${esc(rules.name.toLowerCase())} and damage amp to see shots to kill and time to kill for <strong class="b-name"></strong>.</p>
+      <p>Set the target’s health and armor (with the share of the damage it takes)${rules.amp ? ' and your damage amp' : ''} to see shots to kill and time to kill for <strong class="b-name"></strong>. Damage comes from the game’s own files and fire rates are rounded; ≈ marks figures that cannot be read there and are only close.</p>
       <div class="labs">
         <div class="lab b-lab">
           <div class="b-modes"></div>
           <label><span>Target health</span><output data-out="hp">100</output><input type="range" data-k="hp" min="10" max="${rules.maxHp}" step="5" value="100"></label>
-          <label><span>Armor / Shield</span><output data-out="armor">0</output><input type="range" data-k="armor" min="0" max="${rules.maxArmor}" step="10" value="0"></label>
-          <div class="b-toggles"><button data-do="amp" aria-pressed="false">UDamage (${rules.amp}×)</button><button data-do="belt" aria-pressed="false">Shield Belt (${Math.round(rules.beltAbsorb * 100)}% absorb)</button></div>
+          <div class="b-toggles" role="group" aria-label="Armor of the target"><button data-armor="-1" aria-pressed="true">No armor</button>${rules.types.map((t, i) => `<button data-armor="${i}" aria-pressed="false">${esc(t.name)} (${soak(t)})</button>`).join('')}</div>
+          <label class="b-armor" hidden><span>Armor points left</span><output data-out="armor">0</output><input type="range" data-k="armor" min="0" max="100" step="5" value="0"></label>
+          ${rules.amp ? `<div class="b-toggles"><button data-do="amp" aria-pressed="false">UDamage (${rules.amp}×)</button></div>` : ''}
           <p class="verdict" aria-live="polite"></p>
           <div class="meters"></div>
           <code class="b-note"></code>
@@ -92,7 +106,7 @@ export default async function weapons(root, { era, signal, colour, hash: firstHa
   frame();
 
   const press = (sel, on) => $$(sel, root).forEach((b) => b.setAttribute('aria-pressed', on(b)));
-  let paper, modeKey = 'primary', ampOn = false, beltOn = false;
+  let paper, modeKey = 'primary', ampOn = false, worn = -1;
   const paint = () => {
     paper = studioPaper(table, era, cur.id);
     stage.look = paper;
@@ -112,12 +126,13 @@ export default async function weapons(root, { era, signal, colour, hash: firstHa
     const lab = $('.b-lab', root);
     const m = cur[modeKey] || cur.primary;
     const hp = Number($('[data-k=hp]', lab).value);
-    const armor = Number($('[data-k=armor]', lab).value);
+    const suit = rules.types[worn];
+    const armor = suit ? Number($('[data-k=armor]', lab).value) : 0;
     $('[data-out=hp]', lab).textContent = `${hp} HP`;
-    $('[data-out=armor]', lab).textContent = `${armor}`;
-    const absorb = beltOn ? rules.beltAbsorb : rules.absorb;
+    $('.b-armor', lab).hidden = !suit;
+    if (suit) $('[data-out=armor]', lab).textContent = `${armor}`;
     const amp = ampOn ? rules.amp : 1;
-    const r = calcBallistics(m.dmg, m.rof, hp, armor, absorb, amp);
+    const r = calcBallistics(m.dmg, m.rof, hp, armor, suit?.tiers || [], amp);
     if (!r.hit) {
       $('.verdict', lab).textContent = 'Utility fire — deals no direct damage.';
       $('.meters', lab).innerHTML = '';
@@ -137,8 +152,8 @@ export default async function weapons(root, { era, signal, colour, hash: firstHa
     }
     $('.b-note', lab).textContent = `${m.name}: ${m.note}`;
     press('[data-mode]', (b) => b.dataset.mode === modeKey);
-    $('[data-do=amp]', lab).setAttribute('aria-pressed', ampOn);
-    $('[data-do=belt]', lab).setAttribute('aria-pressed', beltOn);
+    $('[data-do=amp]', lab)?.setAttribute('aria-pressed', ampOn);
+    press('[data-armor]', (b) => Number(b.dataset.armor) === worn);
   };
 
   async function select(next, { scroll = true } = {}) {
@@ -150,10 +165,10 @@ export default async function weapons(root, { era, signal, colour, hash: firstHa
     document.title = `${cur.name}, ${e.name} | Unreal Observatory`;
     const pDps = cur.primary.dmg > 0 ? Math.round(cur.primary.dmg * cur.primary.rof) : 0;
     const rows = [
-      ['Primary', `${cur.primary.name}${cur.primary.dmg ? ` · ${cur.primary.dmg} dmg (${cur.primary.rof}/s)` : ''}`],
-      ['Alt-fire', `${cur.alt.name}${cur.alt.dmg ? ` · ${cur.alt.dmg} dmg` : ''}`],
-      ...(cur.combo ? [['Combo', `${cur.combo.name} · ${cur.combo.dmg} dmg`]] : []),
-      ...(pDps ? [['Primary DPS', `${pDps} / sec`]] : []),
+      ['Primary', `${cur.primary.name}${cur.primary.dmg ? ` · ${figure(cur.primary)} dmg (${cur.primary.rof}/s)` : ''}`],
+      ['Alt-fire', `${cur.alt.name}${cur.alt.dmg ? ` · ${figure(cur.alt)} dmg` : ''}`],
+      ...(cur.combo ? [['Combo', `${cur.combo.name} · ${figure(cur.combo)} dmg`]] : []),
+      ...(pDps ? [['Primary DPS', `${cur.primary.est ? '≈ ' : ''}${pDps} / sec`]] : []),
     ];
     $('.who', root).innerHTML = `<p class="team">${esc(cur.role)} · ${esc(e.long)}</p>
       ${cur.sfx?.length ? `<div class="w-sfx">${cur.sfx.map((s) => `<button class="say w-say" data-clip="${esc(s.audio)}">${ICON.play}<span>${esc(s.label)}</span></button>`).join('')}</div>` : ''}
@@ -206,7 +221,13 @@ export default async function weapons(root, { era, signal, colour, hash: firstHa
     if (d.clip) { pressClip(b, { over: true }); return; }
     if (d.mode) { modeKey = d.mode; runBallistics(); return; }
     if (d.do === 'amp') { ampOn = !ampOn; runBallistics(); return; }
-    if (d.do === 'belt') { beltOn = !beltOn; runBallistics(); return; }
+    if (d.armor) {
+      worn = Number(d.armor);
+      const s = $('[data-k=armor]', root);
+      if (worn >= 0) { s.max = rules.types[worn].max; s.value = s.max; }
+      runBallistics();
+      return;
+    }
     if (d.paper) { store.set('paper', d.paper); paint(); }
     if (d.look) { stage.mode = MODES[d.look]; }
     if (d.do === 'spin') stage.spin = !stage.spin;
